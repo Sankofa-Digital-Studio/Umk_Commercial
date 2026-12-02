@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import {
   canShareFiles,
   shareOrDownloadDocument,
@@ -7,6 +7,11 @@ import {
 describe("iOS File Share & PDF Export Service", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
   it("checks canShareFiles capability accurately", () => {
@@ -45,7 +50,11 @@ describe("iOS File Share & PDF Export Service", () => {
     (navigator as any).canShare = undefined;
 
     const appendChildSpy = vi.spyOn(document.body, "appendChild");
-    const removeChildSpy = vi.spyOn(document.body, "removeChild");
+    vi.stubGlobal("URL", class extends URL {
+      static createObjectURL = vi.fn(() => "blob:synthetic-test");
+      static revokeObjectURL = vi.fn();
+    });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
 
     const result = await shareOrDownloadDocument({
       blob,
@@ -56,5 +65,6 @@ describe("iOS File Share & PDF Export Service", () => {
     expect(result.success).toBe(true);
     expect(result.sharedViaNative).toBe(false);
     expect(appendChildSpy).toHaveBeenCalled();
+    expect(click).toHaveBeenCalledOnce();
   });
 });

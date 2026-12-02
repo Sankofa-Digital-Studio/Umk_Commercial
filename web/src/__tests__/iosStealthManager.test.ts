@@ -71,7 +71,7 @@ describe("iOS Stealth & Safari Evasion Manager", () => {
     const mockSetValueAtTime = vi.fn();
     const mockExponentialRamp = vi.fn();
 
-    const mockAudioContext = vi.fn().mockImplementation(() => ({
+    const mockAudioContext = vi.fn().mockImplementation(function () { return {
       state: "running",
       currentTime: 0,
       createOscillator: () => ({
@@ -90,7 +90,7 @@ describe("iOS Stealth & Safari Evasion Manager", () => {
       }),
       destination: {},
       close: vi.fn(),
-    }));
+    }; });
 
     (window as any).AudioContext = mockAudioContext;
 

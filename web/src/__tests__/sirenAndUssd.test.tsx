@@ -42,7 +42,7 @@ describe("Audible Siren Deterrent & USSD Simulation", () => {
       close: vi.fn(),
     };
 
-    vi.stubGlobal("AudioContext", vi.fn(() => mockAudioContext));
+    vi.stubGlobal("AudioContext", vi.fn(function () { return mockAudioContext; }));
 
     const stopFn = startAudibleSiren();
     expect(isSirenActive()).toBe(true);
