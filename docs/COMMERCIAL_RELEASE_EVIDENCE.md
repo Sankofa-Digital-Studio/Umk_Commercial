@@ -38,3 +38,15 @@ Candidate results below were observed in the original working checkout. They sup
 | #45, offline PWA | Candidate web build passed. An earlier candidate run passed 262 web tests. Headless Chromium verified cold-offline behavior, service-worker installation and offline shell reload before the smoke run stopped in the deliberately failed navigation case. | Rerun the full browser smoke, including failed worker update and reconnect. Verify installed Android Chrome and iOS Safari workflows and hosted delivery acknowledgement with synthetic data. |
 
 Commercial release disposition remains **Hold**. Applicable outstanding gates include #46, #47, #45 and #50. Use #21 to tie candidate artifacts and rollback evidence to the release decision.
+
+## Resumed verification
+
+The workspace was rebuilt from the same main baseline. The web-only candidate has Git tree `22a542ea15b7ae24bc1389d0b9e9b8185f260a45`. The 262 tests in 35 files and the production build passed. The production dependency audit reported zero findings. The full audit reported four moderate build-tool findings, with zero high or critical findings. The original Chromium evidence covered initial registration and offline shell reload. The owner accepted that run for this pass and deferred remaining browser cases.
+
+### Three-pass review after item 4
+
+1. **Implementation.** The outbox authenticates entries, retains failed or unacknowledged entries and passes a stable identifier to the dispatcher. Expired SOS entries are not dispatched. The dashboard distinguishes server registration from a reported dispatch attempt, and avoids implying recipient delivery or an SMS fallback without evidence.
+2. **Verification.** Automated web coverage and build passed on the rebuilt candidate. Failed-update recovery and reconnect browser cases, physical Android and iOS PWA behavior, and hosted delivery remain unverified. Native Gradle could not resolve its distribution host in the local executor.
+3. **Dependencies.** The browser decision allows code review to proceed. Commercial release stays on hold for required native, device, hosting and legal evidence. Automatic review blocked publication of the native implementation files because the full files include sensitive embedded contact, authentication and test-fixture material. The web candidate does not depend on those files.
+
+Before marking #45 complete, run installed Android Chrome and iOS Safari with synthetic inputs. Record the device, software, candidate commit, test time and a redacted result for warm offline reload, interrupted update and reconnection. When testing hosted delivery, record the synthetic item identifier and the corresponding durable acknowledgement without capturing personal information.
