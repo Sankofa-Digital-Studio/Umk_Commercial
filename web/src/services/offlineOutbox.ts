@@ -1,18 +1,5 @@
-/**
- * Umkhuseli: The Protector
- * Zero-Knowledge Encrypted Offline Outbox & Load-Shedding Resilience Matrix
- *
- * During Stage 6 load-shedding and power blackouts, cellular towers in South Africa
- * frequently lose power and internet drops to zero.
- *
- * CRITICAL ADVERSARY & LEGAL SAFETY:
- * 1. Plaintext evidence is NEVER written to unencrypted browser storage (IndexedDB/LocalStorage).
- *    All incident drafts and SOS payloads are client-side encrypted with AES-256-GCM before queueing.
- * 2. An automatic 'online' listener drains the encrypted queue immediately when network restores.
- * 3. Provides instant zero-data offline emergency actions (zero-airtime USSD *120*7867# and SMS).
- */
+import { encryptData, decryptDataStrict } from "./crypto";
 
-import { encryptData, decryptData } from "./crypto";
 
 export interface OutboxItem {
   id: string;
@@ -25,6 +12,14 @@ export interface OutboxItem {
 export const OUTBOX_STORAGE_KEY = "pcalc_offline_outbox_v1";
 export const LEGACY_OUTBOX_STORAGE_KEY = "umkhuseli_offline_outbox_v1";
 
+const SOS_EXPIRY_MS = 72 * 60 * 60 * 1000;
+type Dispatcher = (
+  type: OutboxItem["type"],
+  payload: Record<string, unknown>,
+  itemId: string
+) => Promise<boolean>;
+let activeDrain: Promise<number> | undefined;
+
 /**
  * Checks if the device currently has active network connectivity
  */
@@ -36,17 +31,35 @@ export function isNetworkOnline(): boolean {
  * Retrieves all encrypted items from the offline outbox
  */
 export function getQueuedOutboxItems(): OutboxItem[] {
-  if (typeof window === "undefined" || !window.localStorage) {
-    return [];
-  }
   try {
-    const raw =
-      window.localStorage.getItem(OUTBOX_STORAGE_KEY) ||
-      window.localStorage.getItem(LEGACY_OUTBOX_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    return readOutbox();
   } catch {
     return [];
   }
+}
+
+function readOutbox(): OutboxItem[] {
+  const raw = window.localStorage.getItem(OUTBOX_STORAGE_KEY) ??
+    window.localStorage.getItem(LEGACY_OUTBOX_STORAGE_KEY);
+  if (raw === null) return [];
+  const parsed: unknown = JSON.parse(raw);
+  if (!Array.isArray(parsed) || !parsed.every((item: unknown) => {
+    if (!item || typeof item !== "object") return false;
+    const row = item as Partial<OutboxItem>;
+    return typeof row.id === "string" &&
+      (row.type === "SOS_BEACON" || row.type === "INCIDENT_VAULT") &&
+      typeof row.encryptedPayload === "string" &&
+      typeof row.createdAt === "string" &&
+      Number.isFinite(Date.parse(row.createdAt));
+  })) {
+    throw new Error("The offline outbox could not be read.");
+  }
+  return parsed;
+}
+
+function writeOutbox(items: OutboxItem[]): void {
+  window.localStorage.setItem(OUTBOX_STORAGE_KEY, JSON.stringify(items));
+  window.localStorage.removeItem(LEGACY_OUTBOX_STORAGE_KEY);
 }
 
 /**
@@ -88,58 +101,54 @@ export async function queueOfflineIncident(incident: Record<string, unknown>): P
 }
 
 function saveOutboxItem(item: OutboxItem): void {
-  const items = getQueuedOutboxItems();
-  items.push(item);
-  if (typeof window !== "undefined" && window.localStorage) {
-    window.localStorage.setItem(OUTBOX_STORAGE_KEY, JSON.stringify(items));
-    window.localStorage.removeItem(LEGACY_OUTBOX_STORAGE_KEY);
-  }
+  if (!item.encryptedPayload.startsWith("ENC:")) throw new Error("Outbox encryption unavailable.");
+  writeOutbox([...readOutbox(), item]);
 }
 
-/**
- * Clears or removes delivered items from outbox
- */
 export function removeOutboxItem(id: string): void {
-  const items = getQueuedOutboxItems().filter(i => i.id !== id);
-  if (typeof window !== "undefined" && window.localStorage) {
-    window.localStorage.setItem(OUTBOX_STORAGE_KEY, JSON.stringify(items));
-    window.localStorage.removeItem(LEGACY_OUTBOX_STORAGE_KEY);
-  }
+  writeOutbox(readOutbox().filter(item => item.id !== id));
 }
 
-/**
- * Drains the encrypted outbox when connectivity is restored
- */
-export async function drainOutbox(
-  dispatcher?: (type: "SOS_BEACON" | "INCIDENT_VAULT", payload: any) => Promise<boolean>
-): Promise<number> {
-  if (!isNetworkOnline()) return 0;
+/** Only remove an item after the dispatcher acknowledges its stable ID. */
+export function drainOutbox(dispatcher?: Dispatcher): Promise<number> {
+  if (!dispatcher || !isNetworkOnline()) return Promise.resolve(0);
+  if (activeDrain) return activeDrain;
+  const run = async (): Promise<number> => {
+    const drain = () => dispatchQueuedItems(dispatcher);
+    if (typeof navigator !== "undefined" && navigator.locks) {
+      return await navigator.locks.request(OUTBOX_STORAGE_KEY, { ifAvailable: true }, lock => lock ? drain() : 0);
+    }
+    return drain();
+  };
+  activeDrain = run().finally(() => { activeDrain = undefined; });
+  return activeDrain;
+}
 
-  const items = getQueuedOutboxItems();
-  if (items.length === 0) return 0;
-
-  let processedCount = 0;
-
-  for (const item of items) {
+async function dispatchQueuedItems(dispatcher: Dispatcher): Promise<number> {
+  let processed = 0;
+  const seen = new Set<string>();
+  for (const item of readOutbox()) {
+    if (!isNetworkOnline()) break;
+    if (seen.has(item.id) || item.status === "DELIVERED") continue;
+    seen.add(item.id);
+    if (item.type === "SOS_BEACON" && Date.now() - Date.parse(item.createdAt) >= SOS_EXPIRY_MS) continue;
+    let payload: unknown;
     try {
-      const decryptedJson = await decryptData(item.encryptedPayload);
-      const parsedPayload = JSON.parse(decryptedJson);
-
-      let success = true;
-      if (dispatcher) {
-        success = await dispatcher(item.type, parsedPayload);
-      }
-
-      if (success) {
-        removeOutboxItem(item.id);
-        processedCount++;
-      }
-    } catch (e) {
-      console.error(`Failed to process outbox item ${item.id}:`, e);
+      if (!item.encryptedPayload.startsWith("ENC:")) continue;
+      payload = JSON.parse(await decryptDataStrict(item.encryptedPayload));
+    } catch {
+      continue;
+    }
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) continue;
+    try {
+      if (!await dispatcher(item.type, payload as Record<string, unknown>, item.id)) break;
+      removeOutboxItem(item.id);
+      processed++;
+    } catch {
+      break;
     }
   }
-
-  return processedCount;
+  return processed;
 }
 
 /**

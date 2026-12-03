@@ -343,7 +343,8 @@ export const SafeHavenDashboard: React.FC<Props> = ({
       return;
     }
 
-    setSosStatus("Broadcasting distress beacon to SAPS 10111 & ICE guardians...");
+    const unconfirmed = "SOS submission was not confirmed. Use a direct contact option if you can.";
+    setSosStatus("Submitting SOS for processing…");
     try {
       const res = await dispatchServerSos({
         latitude: liveGps ? liveGps.lat : undefined,
@@ -352,16 +353,19 @@ export const SafeHavenDashboard: React.FC<Props> = ({
         areaName: identifiedAreaName || "South Africa",
         isDuress: false,
       });
-      if (res.success) {
-        setSosStatus(`Distress beacon broadcasted. Beacon ID: ${res.beaconId || "ONLINE"}`);
-        showToast("success", "Distress Broadcast Active", "Live GPS beacon dispatched.");
+      if (res.success && res.beaconId && res.dispatchedCount > 0) {
+        setSosStatus("The server reported a dispatch attempt. Recipient delivery is unconfirmed.");
+        showToast("info", "Dispatch Attempted", "Recipient delivery is unconfirmed.");
+      } else if (res.success && res.beaconId) {
+        setSosStatus("Beacon registered. No outbound dispatch was reported. Use a direct contact option if you can.");
+        showToast("warning", "Beacon Registered", "No outbound dispatch was reported.");
       } else {
-        setSosStatus("Beacon queued for transmission via cellular SMS fallback.");
-        showToast("warning", "Offline Fallback", "Beacon queued via SMS.");
+        setSosStatus(unconfirmed);
+        showToast("warning", "SOS Unconfirmed", unconfirmed);
       }
     } catch {
-      setSosStatus("Distress beacon queued locally in encrypted offline outbox.");
-      showToast("warning", "Network Offline", "Beacon saved to local outbox.");
+      setSosStatus(unconfirmed);
+      showToast("warning", "SOS Unconfirmed", unconfirmed);
     }
   };
 
