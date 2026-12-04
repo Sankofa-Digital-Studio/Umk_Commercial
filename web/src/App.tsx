@@ -56,10 +56,12 @@ export const App: React.FC = () => {
       if (typeof process !== "undefined" && process.env?.NODE_ENV === "test") {
         return false;
       }
-      const seen =
-        localStorage.getItem("pcalc_briefing_seen") === "true" ||
-        localStorage.getItem("umkhuseli_safety_briefing_seen") === "true";
-      return !seen;
+      try {
+        return localStorage.getItem("pcalc_briefing_seen") !== "true" &&
+          localStorage.getItem("umkhuseli_safety_briefing_seen") !== "true";
+      } catch {
+        return true;
+      }
     }
     return false;
   });
@@ -369,7 +371,7 @@ export const App: React.FC = () => {
     <div
       data-testid="root-panic-container"
       onClick={handleRootClick}
-      className="w-full min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-200"
+      className="w-full min-h-dvh bg-slate-50 dark:bg-slate-950 transition-colors duration-200"
     >
       {mode === "DECOY_CALCULATOR" && (
         <>
@@ -404,7 +406,7 @@ export const App: React.FC = () => {
             <SafetyBriefingLoader onComplete={() => setShowBriefing(false)} />
           )}
 
-          <IosInstallGuideModal />
+          {!showBriefing && <IosInstallGuideModal />}
         </>
       )}
       {mode === "SAFE_HAVEN" && (

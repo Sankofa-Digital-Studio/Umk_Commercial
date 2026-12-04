@@ -176,12 +176,13 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
       role="dialog"
       aria-modal="true"
       aria-label="Umkhuseli Safety Briefing and Distress Code Guide"
-      className={`fixed inset-0 z-[2000] bg-[#030712]/95 backdrop-blur-xl flex flex-col items-center justify-between p-4 sm:p-6 transition-all duration-500 ease-in-out select-none overflow-y-auto ${
-        isFading ? "opacity-0 scale-95 pointer-events-none" : "opacity-100 scale-100"
+      className={`fixed inset-0 z-[2000] overflow-y-auto overscroll-contain bg-[#030712]/95 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-xl transition-opacity duration-300 sm:px-6 ${
+        isFading ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
+      <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
       {/* Top Header Bar */}
-      <div className="w-full max-w-xl flex items-center justify-between text-xs text-slate-400 pt-2 pb-4 border-b border-slate-800/80">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3 text-xs text-slate-400">
         <div className="flex items-center gap-2">
           <Shield className="w-4 h-4 text-sky-400" />
           <span className="font-bold text-white tracking-wide uppercase text-[11px]">
@@ -199,12 +200,12 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
       </div>
 
       {/* Center Interactive Anchor & Content */}
-      <div className="w-full max-w-xl my-auto py-6 flex flex-col items-center text-center space-y-5">
+      <div className="flex w-full flex-col items-center space-y-3 text-center">
         {/* Visual Anchor: Rotating Hexagon with Glowing Symbol */}
-        <div className="relative w-24 h-24 flex items-center justify-center">
+        <div className="relative flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20">
           <div className="absolute inset-0 bg-sky-500/15 blur-2xl rounded-full animate-pulse" />
           <div className="absolute inset-0 flex items-center justify-center">
-            <Hexagon className="w-20 h-20 text-sky-500/60 animate-[spin_18s_linear_infinite]" />
+            <Hexagon className="h-full w-full text-sky-500/60 animate-[spin_18s_linear_infinite]" />
           </div>
           <div className="relative z-10 w-12 h-12 rounded-full bg-slate-900 border border-sky-400/50 flex items-center justify-center shadow-lg shadow-sky-500/20">
             {currentSlide.icon === "zap" && <Zap className="w-6 h-6 text-amber-400 fill-amber-400/40" />}
@@ -266,7 +267,7 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
         </div>
 
         {/* Slide Indicators & Manual Step Controls (WCAG 2.5.8 Compliant Touch Targets >= 32px) */}
-        <div className="flex items-center justify-between w-full pt-1">
+        <div className="flex w-full flex-wrap items-center justify-center gap-1 pt-1 sm:justify-between">
           <button
             type="button"
             onClick={handlePrev}
@@ -279,7 +280,7 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
           </button>
 
           {/* Dots with 32x32px Accessible Touch Targets */}
-          <div className="flex items-center gap-1">
+          <div className="flex min-w-0 flex-wrap items-center justify-center gap-0.5">
             {SAFETY_BRIEFING_SLIDES.map((_, i) => (
               <button
                 type="button"
@@ -344,6 +345,7 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
         </button>
       </div>
 
+      </div>
       {/* Screen reader compliance */}
       <span className="sr-only">
         Umkhuseli covert safety portal is loaded. Use PIN 9999 for duress alarm or 1234 for safe haven.

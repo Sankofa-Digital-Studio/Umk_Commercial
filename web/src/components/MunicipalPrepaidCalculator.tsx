@@ -204,7 +204,7 @@ export const MunicipalPrepaidCalculator: React.FC<Props> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#05080f] dark:text-slate-100 flex flex-col transition-colors duration-200">
+    <div className="min-h-dvh bg-slate-50 text-slate-900 dark:bg-[#05080f] dark:text-slate-100 flex flex-col transition-colors duration-200">
       {/* ── TOP STATUS BAR & HERO HEADER ── */}
       <CalculatorHeroHeader
         currentTime={currentTime}
@@ -249,7 +249,7 @@ export const MunicipalPrepaidCalculator: React.FC<Props> = ({
       </section>
 
       {/* ── MAIN CONTENT WORKSPACE ── */}
-      <main className={`flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 grid grid-cols-1 ${isSidebarOpen ? "lg:grid-cols-[1fr_360px]" : "lg:grid-cols-[1fr_56px]"} gap-6`}>
+      <main className={`flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 grid grid-cols-1 ${isSidebarOpen ? "lg:grid-cols-[minmax(0,1fr)_360px]" : "lg:grid-cols-[minmax(0,1fr)_56px]"} gap-6`}>
         <div className="space-y-4">
           {activeTab === "electricity" && (
             <>

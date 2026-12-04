@@ -426,7 +426,7 @@ export const SafeHavenDashboard: React.FC<Props> = ({
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between max-w-md mx-auto select-none border-x border-slate-800">
+    <div className="min-h-dvh w-full bg-slate-950 text-slate-100 flex flex-col max-w-md mx-auto select-none border-x border-slate-800">
       {/* Real-Time Standardized HTTP Toast Feedback */}
       <HttpToastNotification toasts={toasts} onDismiss={removeToast} />
 
