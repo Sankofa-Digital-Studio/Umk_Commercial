@@ -21,6 +21,10 @@ import com.example.service.VaultEncryptionHelper
  */
 class AppContainer(applicationContext: Context) {
 
+    val safetyTriggerViewModel by lazy {
+        com.example.ui.viewmodel.SafetyTriggerViewModel(database, emergencyService, emergencyDispatchHelper)
+    }
+
     /** Room database — singleton, thread-safe */
     val database: AppDatabase by lazy {
         AppDatabase.getInstance(applicationContext)

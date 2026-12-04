@@ -81,7 +81,8 @@ fun EmergencySosSection(
     nearestSapsName: String? = null,
     nearestSapsDistance: String? = null,
     nearestSapsPhone: String? = null,
-    onCallNearestFacility: (String) -> Unit = {}
+    onCallNearestFacility: (String) -> Unit = {},
+    typedSos: @Composable () -> Unit
 ) {
     LazyColumn(
         modifier = Modifier
@@ -90,6 +91,8 @@ fun EmergencySosSection(
         contentPadding = PaddingValues(top = 12.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        item { typedSos() }
+
         // Safe Journey Active Monitoring or Start CTA Card
         item {
             Card(
@@ -513,28 +516,6 @@ fun EmergencySosSection(
                         )
                     }
                 }
-            }
-        }
-
-        // Ghost Beacon Hardware Status Indicator
-        item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Shield,
-                    contentDescription = null,
-                    tint = TextMuted,
-                    modifier = Modifier.size(14.dp)
-                )
-                Text(
-                    text = "Ghost Beacon: 6-Hour Background Sync Active (Hardware ID / IMEI Protected)",
-                    style = MaterialTheme.typography.bodySmall.copy(color = TextMuted, fontSize = 11.sp)
-                )
             }
         }
 

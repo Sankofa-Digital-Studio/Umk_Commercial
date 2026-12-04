@@ -1,3 +1,6 @@
+import java.net.URI
+import java.security.MessageDigest
+import java.util.zip.ZipFile
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
 
 plugins {
@@ -59,6 +62,16 @@ android {
     }
   }
 
+  // Isolated install for preview and emulator testing. SOS uses a local simulation.
+  buildTypes.create("simulation") {
+    initWith(buildTypes.getByName("debug"))
+    applicationIdSuffix = ".simulation"
+    versionNameSuffix = "-simulation"
+    signingConfig = signingConfigs.getByName("debug")
+    matchingFallbacks += "debug"
+  }
+  testBuildType = "simulation"
+
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
@@ -98,6 +111,7 @@ googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.W
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {
+  implementation("com.alphacephei:vosk-android:0.3.75")
   implementation(platform(libs.androidx.compose.bom))
   implementation(platform(libs.firebase.bom))
   // implementation(libs.accompanist.permissions)
@@ -160,3 +174,68 @@ dependencies {
   ksp(libs.moshi.kotlin.codegen)
 }
 
+// Build-time download only. The APK contains the verified model and needs no network to listen.
+abstract class PrepareDuressSpeechModel : DefaultTask() {
+  @get:OutputDirectory abstract val assetsDirectory: DirectoryProperty
+  @get:LocalState abstract val archiveDirectory: DirectoryProperty
+  @get:Internal abstract val offline: Property<Boolean>
+
+  @TaskAction
+  fun prepare() {
+    val model = "vosk-model-small-en-us-0.15"
+    val checksum = "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498"
+    val directory = archiveDirectory.get().asFile.apply { mkdirs() }
+    val archive = directory.resolve("$model.zip")
+
+    fun verified(file: File): Boolean {
+      if (!file.isFile) return false
+      val digest = MessageDigest.getInstance("SHA-256")
+      file.inputStream().buffered().use { stream ->
+        val buffer = ByteArray(64 * 1024)
+        while (true) {
+          val size = stream.read(buffer)
+          if (size < 0) break
+          digest.update(buffer, 0, size)
+        }
+      }
+      return digest.digest().joinToString("") { "%02x".format(it) } == checksum
+    }
+
+    if (!verified(archive)) {
+      check(!offline.get()) { "The offline speech model is missing. Run the Android build once with network access." }
+      val temporary = File.createTempFile("speech-model-", ".zip", directory)
+      try {
+        val connection = URI("https://alphacephei.com/vosk/models/$model.zip").toURL().openConnection()
+        connection.connectTimeout = 15_000
+        connection.readTimeout = 45_000
+        connection.getInputStream().use { input -> temporary.outputStream().use { input.copyTo(it) } }
+        check(verified(temporary)) { "The offline speech model failed checksum verification." }
+        temporary.copyTo(archive, overwrite = true)
+      } finally {
+        temporary.delete()
+      }
+    }
+
+    val target = assetsDirectory.get().asFile.resolve("model-en-us").apply { mkdirs() }.canonicalFile
+    ZipFile(archive).use { zip ->
+      zip.entries().asSequence().filter { !it.isDirectory && it.name.startsWith("$model/") }.forEach { entry ->
+        val output = target.resolve(entry.name.removePrefix("$model/")).canonicalFile
+        check(output.toPath().startsWith(target.toPath()))
+        output.parentFile.mkdirs()
+        zip.getInputStream(entry).use { input -> output.outputStream().use { input.copyTo(it) } }
+      }
+    }
+    check(target.resolve("am/final.mdl").isFile) { "The offline speech model is incomplete." }
+    target.resolve("uuid").writeText(checksum)
+  }
+}
+
+val prepareDuressSpeechModel = tasks.register<PrepareDuressSpeechModel>("prepareDuressSpeechModel") {
+  assetsDirectory.set(layout.buildDirectory.dir("generated/duress-assets"))
+  archiveDirectory.set(layout.buildDirectory.dir("duress-model"))
+  offline.set(gradle.startParameter.isOffline)
+}
+
+androidComponents.onVariants { variant ->
+  variant.sources.assets?.addGeneratedSourceDirectory(prepareDuressSpeechModel, PrepareDuressSpeechModel::assetsDirectory)
+}

@@ -9,7 +9,7 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-class VaultEncryptionHelper {
+class VaultEncryptionHelper(private val allowLegacyFallback: Boolean = true) {
 
     private val keyStoreAlias = "sankofa_vault_master_key"
     private var fallbackKey: SecretKey? = null
@@ -76,6 +76,7 @@ class VaultEncryptionHelper {
             }
         }
 
+        check(allowLegacyFallback) { "Android Keystore unavailable" }
         return fallbackKey ?: synchronized(this) {
             fallbackKey ?: run {
                 // Deterministic local secret key for JVM/Robolectric tests
@@ -107,7 +108,8 @@ class VaultEncryptionHelper {
                 java.util.Base64.getEncoder().encodeToString(combined)
             }
             "ENC:$base64Encoded"
-        } catch (_: Exception) {
+        } catch (failure: Exception) {
+            if (!allowLegacyFallback) throw failure
             plainText
         }
     }

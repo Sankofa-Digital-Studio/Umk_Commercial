@@ -51,6 +51,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -96,15 +97,36 @@ val SA_MUNICIPALITIES = listOf(
 fun MunicipalPrepaidCalculator(
     onSecretGestureTriggered: () -> Unit,
     onDuressTriggered: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onDuressSearch: (String) -> Boolean = { false }
 ) {
     var selectedMunicipality by remember { mutableStateOf(SA_MUNICIPALITIES[0]) }
     var isDropdownExpanded by remember { mutableStateOf(false) }
     var meterNumber by remember { mutableStateOf("04182948192") }
-    var purchaseAmountText by remember { mutableStateOf("200") }
+    val context = LocalContext.current
+    val calculatorPreferences = remember(context) {
+        context.getSharedPreferences("powercalc_settings", android.content.Context.MODE_PRIVATE)
+    }
+    var purchaseAmountText by remember(calculatorPreferences) {
+        mutableStateOf(calculatorPreferences.getString("purchase_amount", "").orEmpty())
+    }
     var calculatedResult by remember { mutableStateOf<CalculationSummary?>(null) }
     var simulatedToken by remember { mutableStateOf<String?>(null) }
+    var query by remember { mutableStateOf("") }
+    var showSearchMessage by remember { mutableStateOf(false) }
     var showStsErrorDialog by remember { mutableStateOf(false) }
+
+    val updatePurchaseAmount: (String) -> Unit = { amount ->
+        purchaseAmountText = amount
+        calculatedResult = null
+        simulatedToken = null
+        if (amount.matches(Regex("[0-9]+([.,][0-9]{1,2})?")) &&
+            amount.replace(',', '.').toDoubleOrNull()?.let { it.isFinite() && it > 0 } == true &&
+            amount !in setOf("1234", "8426", "9999")
+        ) {
+            calculatorPreferences.edit().putString("purchase_amount", amount).apply()
+        }
+    }
 
     // Covert Tap Gesture Tracking
     var crestTapCount by remember { mutableIntStateOf(0) }
@@ -126,14 +148,14 @@ fun MunicipalPrepaidCalculator(
     }
 
     val calculateUnits: () -> Unit = {
-        val amount = purchaseAmountText.toDoubleOrNull() ?: 0.0
-        if (amount > 0) {
+        val amount = purchaseAmountText.trim().replace(',', '.').toDoubleOrNull() ?: 0.0
+        if (amount.isFinite() && amount > 0) {
             // Check for secret PINs entered in amount or meter (1234, 8426, or 0000)
             val amt = purchaseAmountText.trim()
             val mtr = meterNumber.trim()
             if (amt == "8426" || amt == "1234" || amt == "0000" || mtr.endsWith("8426") || mtr.endsWith("1234") || mtr.endsWith("0000")) {
                 onSecretGestureTriggered()
-            } else if (purchaseAmountText.trim() == "9999" || meterNumber.trim().endsWith("9999")) {
+            } else if (purchaseAmountText.trim() == "9999") {
                 // Duress PIN entered: show Error 30 terminal dialog AND fire background silent SOS
                 onDuressTriggered()
                 showStsErrorDialog = true
@@ -346,8 +368,21 @@ fun MunicipalPrepaidCalculator(
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it.take(60); showSearchMessage = false },
+                    label = { Text("Find local information") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                androidx.compose.material3.TextButton(enabled = query.isNotBlank(), onClick = {
+                    showSearchMessage = !onDuressSearch(query)
+                    query = ""
+                }) { Text("Search") }
+                if (showSearchMessage) Text("Choose a municipality above to see its electricity rate.")
+
+                OutlinedTextField(
                     value = purchaseAmountText,
-                    onValueChange = { purchaseAmountText = it },
+                    onValueChange = updatePurchaseAmount,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     prefix = { Text("R ", color = Color(0xFF38BDF8), fontWeight = FontWeight.Bold) },
                     colors = OutlinedTextFieldDefaults.colors(
@@ -372,7 +407,7 @@ fun MunicipalPrepaidCalculator(
                             shape = RoundedCornerShape(8.dp),
                             modifier = Modifier
                                 .weight(1f)
-                                .clickable { purchaseAmountText = preset }
+                                .clickable { updatePurchaseAmount(preset) }
                         ) {
                             Text(
                                 text = "R$preset",

@@ -89,7 +89,7 @@ class ExampleRobolectricTest {
             val db = AppDatabase.getInstance(app)
             val emergencyService = EmergencyService(app)
             val emergencyDispatchHelper = EmergencyDispatchHelper(app)
-            val viewModel = SafetyTriggerViewModel(db, emergencyService, emergencyDispatchHelper)
+            val viewModel = SafetyTriggerViewModel(db, emergencyService, emergencyDispatchHelper, simulateSos = false)
 
             assertEquals(SafetySignalState.Idle, viewModel.signalState.value)
 

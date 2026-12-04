@@ -1,5 +1,6 @@
 package com.example.ui.viewmodel
 
+import com.example.BuildConfig
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.local.AppDatabase
@@ -19,6 +20,7 @@ import java.util.Locale
 
 sealed interface SafetySignalState {
     data object Idle : SafetySignalState
+    data object Simulated : SafetySignalState
     data class Armed(
         val secondsRemaining: Int,
         val totalSeconds: Int = 3
@@ -46,7 +48,8 @@ sealed interface SafetySignalState {
 class SafetyTriggerViewModel(
     private val database: AppDatabase,
     private val emergencyService: EmergencyService,
-    private val emergencyDispatchHelper: EmergencyDispatchHelper
+    private val emergencyDispatchHelper: EmergencyDispatchHelper,
+    private val simulateSos: Boolean = BuildConfig.BUILD_TYPE == "simulation"
 ) : ViewModel() {
 
     private val incidentDao = database.incidentDao()
@@ -56,6 +59,8 @@ class SafetyTriggerViewModel(
     val signalState: StateFlow<SafetySignalState> = _signalState.asStateFlow()
 
     private var countdownJob: Job? = null
+    private var duressJob: Job? = null
+    private var lastDuressAt: Long? = null
 
     val allLoggedIncidents: Flow<List<IncidentEntity>> = incidentDao.getAllIncidents()
 
@@ -85,6 +90,17 @@ class SafetyTriggerViewModel(
         countdownJob = null
         _signalState.value = SafetySignalState.Cancelled(reason)
         emergencyService.triggerVibration()
+    }
+
+    fun triggerDuressWord() {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (duressJob?.isActive == true || lastDuressAt?.let { now - it < 30_000L } == true) return
+        lastDuressAt = now
+        clearCountdown()
+        _signalState.value = SafetySignalState.Idle
+        duressJob = viewModelScope.launch {
+            dispatchAndLogSos(customDistressMessage = null, silent = true)
+        }
     }
 
     fun triggerInstantSos(customMessage: String? = null): Job {
@@ -136,11 +152,15 @@ class SafetyTriggerViewModel(
         countdownJob = null
     }
 
-    private suspend fun dispatchAndLogSos(customDistressMessage: String?) {
+    private suspend fun dispatchAndLogSos(customDistressMessage: String?, silent: Boolean = false) {
         try {
             val timestamp = System.currentTimeMillis()
             val timeFormatter = SimpleDateFormat("dd MMM yyyy, HH:mm:ss", Locale.getDefault())
             val formattedTime = timeFormatter.format(Date(timestamp))
+            if (simulateSos) {
+                _signalState.value = SafetySignalState.Simulated
+                return
+            }
 
             val location = emergencyService.getLastKnownLocation()
             val telemetry = emergencyDispatchHelper.getDeviceTelemetry(location)
@@ -169,6 +189,7 @@ class SafetyTriggerViewModel(
             val activeGuardians = guardianDao.getActiveGuardians()
             val sentCount = emergencyService.sendSosSms(activeGuardians, fullDistress)
 
+            if (silent) return
             emergencyService.triggerVibration()
 
             _signalState.value = SafetySignalState.Dispatched(
@@ -181,6 +202,8 @@ class SafetyTriggerViewModel(
                 findMyDeviceUrl = telemetry.findMyDeviceUrl
             )
         } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            if (silent) return
             _signalState.value = SafetySignalState.Error(
                 errorMessage = e.localizedMessage ?: "Failed to dispatch SOS signal"
             )

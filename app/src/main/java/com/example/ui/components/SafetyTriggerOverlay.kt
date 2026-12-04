@@ -77,6 +77,12 @@ fun SafetyTriggerOverlay(
             // Nothing to display when idle
         }
 
+        SafetySignalState.Simulated -> AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text("Simulated SOS") },
+            text = { Text("The SOS path ran locally. No calls or messages were sent.") },
+            confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } }
+        )
         is SafetySignalState.Armed -> {
             // High-urgency countdown modal with grace period
             AlertDialog(

@@ -196,8 +196,8 @@ fun SafetyPlanSection(
             }
         }
 
-        // 5 ICE Contacts Recommendation Banner (if fewer than 5 contacts)
-        if (guardians.size < 5) {
+        // Recommended saved emergency contacts
+        if (guardians.size < 3) {
             item {
                 Card(
                     shape = RoundedCornerShape(18.dp),
@@ -214,7 +214,7 @@ fun SafetyPlanSection(
                         ) {
                             Icon(Icons.Default.Warning, contentDescription = null, tint = SafetyAmber)
                             Text(
-                                text = "Action: Complete 5 ICE Contacts (${guardians.size}/5)",
+                                text = "Action: Add trusted emergency contacts (${guardians.size}/3 recommended)",
                                 style = MaterialTheme.typography.titleSmall.copy(
                                     fontWeight = FontWeight.Bold,
                                     color = SafetyAmber
@@ -247,7 +247,7 @@ fun SafetyPlanSection(
             ) {
                 Column {
                     Text(
-                        text = "ICE Contacts (${guardians.size} / 5)",
+                        text = "Saved ICE Contacts (${guardians.size})",
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Bold,
                             color = SankofaGold
@@ -921,4 +921,3 @@ fun LegalInfoItem(title: String, desc: String) {
         Text(text = desc, color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp)
     }
 }
-

@@ -1,5 +1,6 @@
 package com.example.ui.viewmodel
 
+import androidx.room.withTransaction
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.local.AppDatabase
@@ -232,6 +233,7 @@ class SankofaViewModel(
      * locks the vault, and stops all alerts. Zero-latency, safe to call from any thread.
      */
     fun panicCamouflage() {
+        _showOnboardingWizard.value = false
         emergencyService.stopSiren()
         _isSirenActive.value = false
         _isVaultBiometricallyUnlocked.value = false
@@ -518,13 +520,14 @@ class SankofaViewModel(
         }
     }
 
-    fun saveOnboardingProfileAndGuardians(profile: UserProfileEntity, guardiansList: List<GuardianEntity>) {
+    fun saveOnboardingProfileAndGuardians(profile: UserProfileEntity, guardiansList: List<GuardianEntity>, onSaved: () -> Unit = {}) {
         viewModelScope.launch {
-            userProfileDao.upsertProfile(profile)
-            guardiansList.forEach { g ->
-                guardianDao.insertGuardian(g)
+            database.withTransaction {
+                userProfileDao.upsertProfile(profile)
+                guardiansList.forEach { guardianDao.insertGuardian(it) }
             }
             _showOnboardingWizard.value = false
+            onSaved()
             _statusNotification.value = "Shield activated: Protection profile and ICE guardians confirmed."
         }
     }

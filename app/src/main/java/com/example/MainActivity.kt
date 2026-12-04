@@ -1,24 +1,33 @@
 package com.example
 
 import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.biometric.BiometricPrompt
-import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
+import androidx.core.app.ActivityCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.di.ViewModelFactory
+import com.example.service.DuressListeningService
+import com.example.service.DuressWord
+import com.example.service.PrivateSafetyFile
 import com.example.ui.components.SafetyTriggerOverlay
 import com.example.ui.launcher.LauncherFacadeScreen
 import com.example.ui.launcher.MunicipalPrepaidCalculator
@@ -31,6 +40,43 @@ import com.example.ui.viewmodel.SafetyTriggerViewModel
 import com.example.ui.viewmodel.SankofaViewModel
 
 class MainActivity : FragmentActivity() {
+    private var safetyViewModel: SankofaViewModel? = null
+
+    private var microphoneResult: ((Boolean) -> Unit)? = null
+
+    internal fun requestMicrophoneAccess(onResult: (Boolean) -> Unit) {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            onResult(true)
+        } else {
+            microphoneResult = onResult
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), MICROPHONE_REQUEST)
+        }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == MICROPHONE_REQUEST) {
+            val callback = microphoneResult
+            microphoneResult = null
+            callback?.invoke(grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED)
+        }
+    }
+
+    private companion object {
+        // FragmentActivity 1.2 accepts request codes that fit in 16 bits.
+        const val MICROPHONE_REQUEST = 0x42
+        const val EMERGENCY_PERMISSIONS_REQUEST = 0x43
+    }
+    override fun onStart() {
+        super.onStart()
+        DuressListeningService.appVisible()
+    }
+
+    override fun onStop() {
+        DuressListeningService.appHidden()
+        if (!isChangingConfigurations) safetyViewModel?.panicCamouflage()
+        super.onStop()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,6 +88,7 @@ class MainActivity : FragmentActivity() {
 
         setContent {
             val viewModel: SankofaViewModel = viewModel(factory = factory)
+            safetyViewModel = viewModel
             val useDynamicTheme by viewModel.useDynamicTheme.collectAsStateWithLifecycle()
 
             SankofaSafeTheme(dynamicColor = useDynamicTheme) {
@@ -49,24 +96,28 @@ class MainActivity : FragmentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = SankofaDarkBg
                 ) {
-                    val safetyTriggerViewModel: SafetyTriggerViewModel = viewModel(factory = factory)
-
-                    // Request runtime permissions required for emergency features
-                    val permissionLauncher = rememberLauncherForActivityResult(
-                        contract = ActivityResultContracts.RequestMultiplePermissions()
-                    ) { /* Permissions granted or denied — handled gracefully in services */ }
+                    val safetyTriggerViewModel = container.safetyTriggerViewModel
 
                     LaunchedEffect(Unit) {
-                        permissionLauncher.launch(
+                        if (BuildConfig.BUILD_TYPE == "simulation") return@LaunchedEffect
+                        ActivityCompat.requestPermissions(
+                            this@MainActivity,
                             arrayOf(
                                 Manifest.permission.CALL_PHONE,
                                 Manifest.permission.SEND_SMS,
                                 Manifest.permission.ACCESS_FINE_LOCATION,
                                 Manifest.permission.ACCESS_COARSE_LOCATION
-                            )
+                            ),
+                            EMERGENCY_PERMISSIONS_REQUEST
                         )
                     }
 
+                    val route by viewModel.currentMode.collectAsStateWithLifecycle()
+                    val setup by viewModel.showOnboardingWizard.collectAsStateWithLifecycle()
+                    androidx.compose.runtime.SideEffect {
+                        val secure = android.view.WindowManager.LayoutParams.FLAG_SECURE
+                        if (setup || route == AppMode.SAFE_HAVEN) window.addFlags(secure) else window.clearFlags(secure)
+                    }
                     SankofaRootApp(
                         viewModel = viewModel,
                         safetyTriggerViewModel = safetyTriggerViewModel,
@@ -135,6 +186,24 @@ fun SankofaRootApp(
     val showOnboardingWizard by viewModel.showOnboardingWizard.collectAsStateWithLifecycle()
     val activeJourney by viewModel.activeJourney.collectAsStateWithLifecycle()
 
+    val context = LocalContext.current
+    var simulationNotice by remember { mutableStateOf(false) }
+    LaunchedEffect(currentMode) {
+        if (currentMode != AppMode.SAFE_HAVEN) simulationNotice = false
+    }
+    fun externalAction(action: () -> Unit) {
+        if (BuildConfig.BUILD_TYPE == "simulation") simulationNotice = true else action()
+    }
+    val submitDuressWord: (String) -> Boolean = { entered ->
+        val saved = PrivateSafetyFile(context, DuressListeningService.WORD_FILE).read().orEmpty()
+        DuressWord.matches(saved, entered).also { matched ->
+            if (matched) {
+                DuressListeningService.stop(context)
+                safetyTriggerViewModel.triggerDuressWord()
+            }
+        }
+    }
+
     // Derive current area from the last known signal dispatch for display
     val currentAreaName = (safetySignalState as? com.example.ui.viewmodel.SafetySignalState.Dispatched)
         ?.currentArea ?: "Detecting Area..."
@@ -144,19 +213,22 @@ fun SankofaRootApp(
             SetupWizardScreen(
                 initialUserProfile = userProfile,
                 onCompleteProfileAndSetup = { profile, guardiansList ->
-                    viewModel.saveOnboardingProfileAndGuardians(profile, guardiansList)
+                    viewModel.saveOnboardingProfileAndGuardians(profile, guardiansList) {
+                        PrivateSafetyFile(context, com.example.ui.onboarding.AndroidSetupDraft.FILE).clear()
+                    }
                 },
                 onContinueLimitedAccess = {
-                    viewModel.dismissOnboardingWizard()
+                    viewModel.panicCamouflage()
                 }
             )
         } else {
-            Crossfade(targetState = currentMode, label = "app_mode_crossfade") { mode ->
-            when (mode) {
+
+            when (currentMode) {
                 AppMode.FACADE_LAUNCHER -> {
                     MunicipalPrepaidCalculator(
                         onSecretGestureTriggered = { viewModel.directUnlockFromSecretGesture() },
-                        onDuressTriggered = { safetyTriggerViewModel.armQuickAccessSos(0) }
+                        onDuressTriggered = { safetyTriggerViewModel.armQuickAccessSos(0) },
+                        onDuressSearch = submitDuressWord
                     )
                 }
 
@@ -164,13 +236,17 @@ fun SankofaRootApp(
                     SafeHavenScreen(
                         currentTab = currentTab,
                         onSelectTab = { viewModel.selectTab(it) },
-                        onPanicExit = { viewModel.panicCamouflage() },
+                        onPanicExit = {
+                            DuressListeningService.stop(context)
+                            viewModel.panicCamouflage()
+                        },
+                        onTypedDuressWord = submitDuressWord,
                         lifelines = viewModel.nationalLifelines,
                         isSirenActive = isSirenActive,
-                        onCallResource = { viewModel.callResource(it) },
-                        onCallDirect = { viewModel.callDirect(it) },
+                        onCallResource = { resource -> externalAction { viewModel.callResource(resource) } },
+                        onCallDirect = { phone -> externalAction { viewModel.callDirect(phone) } },
                         onSendGuardianSos = { safetyTriggerViewModel.armQuickAccessSos(3) },
-                        onToggleSiren = { viewModel.toggleSiren() },
+                        onToggleSiren = { externalAction { viewModel.toggleSiren() } },
                         selectedProvince = selectedProvince,
                         onSelectProvince = { viewModel.setProvinceFilter(it) },
                         tccSearchQuery = tccSearchQuery,
@@ -202,32 +278,39 @@ fun SankofaRootApp(
                         isVaultUnlocked = isVaultUnlocked,
                         onTriggerBiometricAuth = onTriggerBiometricAuth,
                         onLockVault = { viewModel.lockVaultBiometrically() },
-                        onDispatchWhatsApp = { contact -> viewModel.dispatchWhatsAppAlert(contact) },
-                        onDispatchEmail = { contact -> viewModel.dispatchEmailAlert(contact) },
-                        onDispatchSocial = { contact, platform -> viewModel.dispatchSocialAlert(contact, platform) },
-                        onDownloadOfflineMaps = { viewModel.promptDownloadOfflineMaps() },
-                        onOpenFindMyDevice = { viewModel.openFindMyDevice() },
+                        onDispatchWhatsApp = { contact -> externalAction { viewModel.dispatchWhatsAppAlert(contact) } },
+                        onDispatchEmail = { contact -> externalAction { viewModel.dispatchEmailAlert(contact) } },
+                        onDispatchSocial = { contact, platform -> externalAction { viewModel.dispatchSocialAlert(contact, platform) } },
+                        onDownloadOfflineMaps = { externalAction { viewModel.promptDownloadOfflineMaps() } },
+                        onOpenFindMyDevice = { externalAction { viewModel.openFindMyDevice() } },
                         currentAreaName = currentAreaName,
                         statusNotification = statusNotification,
                         onClearStatusNotification = { viewModel.clearStatusNotification() },
                         userProfile = userProfile,
                         onSaveUserProfile = { viewModel.saveUserProfile(it) },
                         onOpenSetupWizard = { viewModel.startOnboardingWizard() },
-                        onSendAutoPleaseCallMe = { viewModel.sendAutoPleaseCallMe() },
-                        onDispatch72HourBeacon = { viewModel.dispatch72HourLiveBeacon() },
+                        onSendAutoPleaseCallMe = { externalAction { viewModel.sendAutoPleaseCallMe() } },
+                        onDispatch72HourBeacon = { externalAction { viewModel.dispatch72HourLiveBeacon() } },
                         activeJourneyTitle = activeJourney?.activityTitle,
                         onStartSafeJourney = {
-                            viewModel.startSafeJourney("Commute", "Campus / Transit", null, null, emptyList())
+                            externalAction { viewModel.startSafeJourney("Commute", "Campus / Transit", null, null, emptyList()) }
                         },
                         onEndSafeJourney = {
                             activeJourney?.id?.let { viewModel.endSafeJourney(it) }
                         },
-                        onCallNearestFacility = { phone -> viewModel.callNearestFacility(phone) }
+                        onCallNearestFacility = { phone -> externalAction { viewModel.callNearestFacility(phone) } }
                     )
                 }
             }
         }
 
+        if (simulationNotice && currentMode == AppMode.SAFE_HAVEN) {
+            AlertDialog(
+                onDismissRequest = { simulationNotice = false },
+                title = { Text("Simulation only") },
+                text = { Text("No call, message, share, or external activity was started.") },
+                confirmButton = { TextButton(onClick = { simulationNotice = false }) { Text("Done") } }
+            )
         }
 
         // State-driven Quick-Access SOS Overlay (armed countdown, cancel, dispatch confirmation)
@@ -236,11 +319,11 @@ fun SankofaRootApp(
             onCancelSos = { safetyTriggerViewModel.cancelArmedSos() },
             onInstantDispatch = { safetyTriggerViewModel.triggerInstantSos() },
             onDismiss = { safetyTriggerViewModel.resetToIdle() },
-            onCallPolice = { safetyTriggerViewModel.callPoliceDirectly() },
-            onCallGbvcc = { safetyTriggerViewModel.callGbvccDirectly() },
-            onDispatchWhatsApp = { safetyTriggerViewModel.dispatchWhatsAppBeacon() },
-            onOpenFindMyDevice = { safetyTriggerViewModel.openFindMyDevice() },
-            onDownloadOfflineMaps = { safetyTriggerViewModel.promptDownloadOfflineMaps() }
+            onCallPolice = { externalAction { safetyTriggerViewModel.callPoliceDirectly() } },
+            onCallGbvcc = { externalAction { safetyTriggerViewModel.callGbvccDirectly() } },
+            onDispatchWhatsApp = { externalAction { safetyTriggerViewModel.dispatchWhatsAppBeacon() } },
+            onOpenFindMyDevice = { externalAction { safetyTriggerViewModel.openFindMyDevice() } },
+            onDownloadOfflineMaps = { externalAction { safetyTriggerViewModel.promptDownloadOfflineMaps() } }
         )
     }
 }

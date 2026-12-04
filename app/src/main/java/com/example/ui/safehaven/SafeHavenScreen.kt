@@ -1,6 +1,8 @@
 package com.example.ui.safehaven
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -67,6 +69,7 @@ fun SafeHavenScreen(
     currentTab: SafeHavenTab,
     onSelectTab: (SafeHavenTab) -> Unit,
     onPanicExit: () -> Unit,
+    onTypedDuressWord: (String) -> Boolean = { false },
     lifelines: List<SafetyResource>,
     isSirenActive: Boolean,
     onCallResource: (SafetyResource) -> Unit,
@@ -143,6 +146,9 @@ fun SafeHavenScreen(
     onCallNearestFacility: (String) -> Unit = {}
 ) {
     // Back gesture instantly triggers camouflage exit to facade
+    val isSimulation = com.example.BuildConfig.BUILD_TYPE == "simulation"
+    val canUseDuressWord = isSimulation || guardians.any { it.notifyViaSms && it.mobileNumber1.isNotBlank() }
+
     BackHandler {
         onPanicExit()
     }
@@ -170,6 +176,7 @@ fun SafeHavenScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("panic_header_bar")
+                    .pointerInput(onPanicExit) { detectTapGestures(onDoubleTap = { onPanicExit() }) }
             ) {
                 Row(
                     modifier = Modifier
@@ -257,7 +264,10 @@ fun SafeHavenScreen(
                             nearestSapsName = nearestSapsName,
                             nearestSapsDistance = nearestSapsDistance,
                             nearestSapsPhone = nearestSapsPhone,
-                            onCallNearestFacility = onCallNearestFacility
+                            onCallNearestFacility = onCallNearestFacility,
+                            typedSos = {
+                                DuressWordSettings(onTypedDuressWord, canUseDuressWord, typedShortcut = true)
+                            }
                         )
                     }
                     SafeHavenTab.TCC_CENTERS -> {
@@ -270,7 +280,13 @@ fun SafeHavenScreen(
                         )
                     }
                     SafeHavenTab.EVIDENCE_VAULT -> {
-                        if (userProfile?.userRole == "MALE_GUARDIAN_RESPONDER") {
+                        if (isSimulation) {
+                            Text(
+                                "Evidence vault unavailable in this simulation.",
+                                color = Color.White,
+                                modifier = Modifier.padding(16.dp)
+                            )
+                        } else if (userProfile?.userRole == "MALE_GUARDIAN_RESPONDER") {
                             GuardianResponderSection(
                                 nearestTccName = nearestTccName,
                                 nearestTccDistance = nearestTccDistance,
@@ -302,7 +318,10 @@ fun SafeHavenScreen(
                         }
                     }
                     SafeHavenTab.SAFETY_PLAN -> {
-                        SafetyPlanSection(
+                        Column {
+                            androidx.compose.material3.TextButton(onClick = onOpenSetupWizard) { Text("Open Safety Haven setup") }
+                            DuressWordSettings(onTypedDuressWord, canUseDuressWord)
+                            SafetyPlanSection(
                             guardians = guardians,
                             onOpenAddGuardian = onOpenAddGuardianModal,
                             onDeleteGuardian = onDeleteGuardian,
@@ -316,6 +335,7 @@ fun SafeHavenScreen(
                             onOpenFindMyDevice = onOpenFindMyDevice,
                             currentAreaName = currentAreaName
                         )
+                        }
                     }
                 }
             }

@@ -1,5 +1,6 @@
 package com.example.ui.onboarding
 
+import androidx.activity.compose.BackHandler
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -69,6 +71,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -89,6 +92,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
 import com.example.data.local.entity.GuardianEntity
+import com.example.service.PrivateSafetyFile
 import com.example.data.local.entity.UserProfileEntity
 import com.example.ui.theme.SafetyAmber
 import com.example.ui.theme.SafetyGreen
@@ -113,38 +117,38 @@ fun SetupWizardScreen(
     onCompleteProfileAndSetup: (UserProfileEntity, List<GuardianEntity>) -> Unit,
     onContinueLimitedAccess: () -> Unit
 ) {
-    var currentStep by remember { mutableStateOf(OnboardingStep.GATEWAY_CHOICE) }
-
-    // User Profile Form State
-    var legalNames by remember { mutableStateOf(initialUserProfile?.fullLegalNames ?: "") }
-    var idNumber by remember { mutableStateOf(initialUserProfile?.idOrPassportNumber ?: "") }
-    var contactPhone by remember { mutableStateOf(initialUserProfile?.safeContactNumber ?: "") }
-    var safeAddress by remember { mutableStateOf(initialUserProfile?.safeServiceAddress ?: "") }
-    var isAddressWithheld by remember { mutableStateOf(initialUserProfile?.isAddressWithheld ?: false) }
-    var relationship by remember { mutableStateOf(initialUserProfile?.relationshipToRespondent ?: "Spouse / Partner") }
-    var respondentName by remember { mutableStateOf(initialUserProfile?.respondentName ?: "") }
-
-    // Optimization Settings State
-    var useLauncherTheme by remember { mutableStateOf(initialUserProfile?.useDynamicLauncherTheme ?: false) }
-    var duressPin by remember { mutableStateOf(initialUserProfile?.duressPin ?: "9999") }
-    var autoScrubMedia by remember { mutableStateOf(initialUserProfile?.autoScrubMedia ?: true) }
-
-    // ICE Guardians State (Minimum 1 recommended, up to 5)
+    val context = LocalContext.current
+    val file = remember(context) { PrivateSafetyFile(context, AndroidSetupDraft.FILE) }
+    val initial = remember(file) { runCatching { file.read()?.let(AndroidSetupDraft.adapter::fromJson) }.getOrNull() }
+    var currentStep by remember { mutableStateOf(initial?.step ?: OnboardingStep.GATEWAY_CHOICE) }
+    var legalNames by remember { mutableStateOf(initial?.legalNames ?: initialUserProfile?.fullLegalNames.orEmpty()) }
+    var idNumber by remember { mutableStateOf(initial?.idNumber ?: initialUserProfile?.idOrPassportNumber.orEmpty()) }
+    var contactPhone by remember { mutableStateOf(initial?.contactPhone ?: initialUserProfile?.safeContactNumber.orEmpty()) }
+    var safeAddress by remember { mutableStateOf(initial?.safeAddress ?: initialUserProfile?.safeServiceAddress.orEmpty()) }
+    var isAddressWithheld by remember { mutableStateOf(initial?.addressWithheld ?: initialUserProfile?.isAddressWithheld ?: false) }
+    var relationship by remember { mutableStateOf(initial?.relationship ?: initialUserProfile?.relationshipToRespondent ?: "Spouse / Partner") }
+    var respondentName by remember { mutableStateOf(initial?.respondentName ?: initialUserProfile?.respondentName.orEmpty()) }
+    var useLauncherTheme by remember { mutableStateOf(initial?.useLauncherTheme ?: initialUserProfile?.useDynamicLauncherTheme ?: false) }
+    var duressPin by remember { mutableStateOf(initial?.duressPin ?: initialUserProfile?.duressPin ?: "9999") }
+    var autoScrubMedia by remember { mutableStateOf(initial?.autoScrubMedia ?: initialUserProfile?.autoScrubMedia ?: true) }
     val guardiansList = remember {
-        mutableStateListOf<GuardianEntity>().apply {
-            add(
-                GuardianEntity(
-                    id = 0,
-                    name = "Sindi",
-                    surname = "Mthembu",
-                    mobileNumber1 = "0721234567",
-                    relationship = "Sister",
-                    notifyViaSms = true,
-                    isPrimary = true
-                )
-            )
+        mutableStateListOf<GuardianEntity>().apply { addAll(initial?.guardians.orEmpty()) }
+    }
+    var storageFailed by remember { mutableStateOf(false) }
+    val lastSave = remember { arrayOf(initial) }
+    val draft = AndroidSetupDraft(currentStep, legalNames, idNumber, contactPhone, safeAddress, isAddressWithheld,
+        relationship, respondentName, useLauncherTheme, duressPin, autoScrubMedia, guardiansList.toList())
+    SideEffect {
+        if (draft.step != OnboardingStep.GATEWAY_CHOICE && lastSave[0] != draft) {
+            lastSave[0] = draft
+            storageFailed = runCatching { file.write(AndroidSetupDraft.adapter.toJson(draft)) }.isFailure
         }
     }
+    BackHandler(onBack = onContinueLimitedAccess)
+    Column(Modifier.statusBarsPadding()) {
+        TextButton(onClick = onContinueLimitedAccess) { Text("Continue setup later") }
+        if (storageFailed) Text("Draft storage is unavailable. Finish setup before leaving to keep these changes.")
+        Box(Modifier.weight(1f)) {
 
     Box(
         modifier = Modifier
@@ -224,7 +228,10 @@ fun SetupWizardScreen(
             }
         }
     }
+        }
+    }
 }
+
 
 @Composable
 fun GatewayChoiceView(
@@ -633,7 +640,7 @@ fun Step2GuardiansView(
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
                     Text(
-                        text = "REGISTERED GUARDIANS (${guardians.size} of 5)",
+                        text = "ICE CONTACTS (${guardians.size} of 3 recommended)",
                         color = Color(0xFF38BDF8),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
@@ -803,7 +810,7 @@ fun Step3OptimizationView(
             OutlinedTextField(
                 value = idNumber,
                 onValueChange = onIdNumberChange,
-                label = { Text("South African 13-Digit ID Number") },
+                label = { Text("South African ID number (optional)") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
