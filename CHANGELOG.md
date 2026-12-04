@@ -1,32 +1,59 @@
 # Changelog
 
-## [2.6.2] - 2026-11-01
-
-### Added
-* feat(tracker): close legacy blocker LEGACY-B1 (#44) for screen-off SOS tracking under Android Doze
-* feat(persistence): implement Room SQLite `sos_beacon_breadcrumbs` entity and DAO replacing in-memory-only coordinates
-* feat(cadence): introduce `SosTrackingPolicy` defining 72-hour maximum beacon lifespan, 15-minute emergency burst cadence (60s), 3-minute active movement cadence, 15-minute deep Doze stationary interval, and 30-minute critical battery throttling (<=15%)
-* feat(safety): enforce 5% battery emergency halt threshold to guarantee handset power to place emergency calls (SAPS 10111 / GBV 0800 428 428)
-* feat(recovery): implement `EmergencyBootReceiver` and SharedPreferences session recovery restoring active SOS tracking after device reboot or process death
-* feat(security): audit camouflaged foreground notification against Android 14+ requirements with `FOREGROUND_SERVICE_TYPE_LOCATION`, `VISIBILITY_SECRET`, and zero leaked distress keywords
-* test(doze): add unit test suites `SosTrackingPolicyTest` and `SosBeaconPersistenceTest` verifying cadence, displacement math, and queue state transitions
-
-## [2.6.1] - 2026-10-30
-
-### Changes
-* feat(safehaven): make TCC forensic badges interactive with swipable service guidance modal (04a935a)
-* feat(tcc): add interactive clinical service info modal and refresh statutory dossier (66a1888)
-* chore: ignore .vercel and local env files (8b0a14f)
-* fix(build): resolve strict TypeScript types for clean production build and deployment (e6410b7)
-* Merge remote-tracking branch 'studio/main' (01672ca)
-* feat(camouflage): implement Face 4 Native Android Launcher facade and configure ishekomberera public domain (82294f9)
-* feat(disguise): introduce Coco Bongo music camouflage facade and expand disguise catalog (03ff523)
-
-
-All notable changes to **Umkhuseli: The Protector** (also known as *Sankofa Safe*) will be documented in this file.
+All notable changes to **Umkhuseli: The Protector** (also known as *Sankofa Safe*) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+- Ongoing M1 commercial hardening and UAT verification (`#18`–`#21`, `#42`, `#45`–`#51`, `#77`–`#81`).
+
+---
+
+## [2.6.2] - 2026-12-04
+
+> [!NOTE]
+> **Commercial Release Status**: Automated Android and Web CI checks are green on `main`, and production web dependencies report zero `npm audit` findings. Formal commercial field rollout remains on **Hold** pending physical-device UAT (`#77`–`#81`, `#50`), hardware-keystore verification (`#47`), current SA court-form legal reconciliation (`#46`), and installed Android/iOS offline PWA acceptance (`#45`). See [`docs/COMMERCIAL_RELEASE_EVIDENCE.md`](docs/COMMERCIAL_RELEASE_EVIDENCE.md).
+
+### Added
+- **Screen-Off SOS Tracking & Android Doze Resilience (`LEGACY-B1`, closes `#44`)**:
+  - Implemented Room SQLite `sos_beacon_breadcrumbs` entity and DAO replacing in-memory-only SOS coordinate tracking (`fafb396`).
+  - Added `SosTrackingPolicy` enforcing 72-hour maximum beacon lifespan, 15-minute burst cadence (60s), 3-minute active movement cadence, 15-minute deep Doze stationary interval, 30-minute critical battery throttling (≤15%), and a 5% battery emergency halt threshold to preserve handset battery for emergency calls (`10111` / `0800 428 428`).
+  - Added `EmergencyBootReceiver` and session recovery restoring active SOS tracking across device reboots or process death.
+  - Audited camouflaged foreground notifications for Android 14+ (`FOREGROUND_SERVICE_TYPE_LOCATION`, `VISIBILITY_SECRET`, zero distress keywords) and added `SosTrackingPolicyTest` and `SosBeaconPersistenceTest`.
+- **Dynamic Survivor Onboarding & Same-Origin Face Routing (PR `#69`)**:
+  - Implemented live 3-step Safe Haven setup backed by user-scoped Supabase Auth (anonymous sessions + per-user RLS) with zero seeded survivor, ICE, or evidence records (`56e3b3b`, `b50fff8`, [`docs/SURVIVOR_ONBOARDING_AND_FACE_ROUTING.md`](docs/SURVIVOR_ONBOARDING_AND_FACE_ROUTING.md)).
+  - Added four same-origin camouflage face routes (`/?face=1`–`4`) and numeric switches (`8421`–`8424`) while preserving `8426` (Safe Haven) and `9999` (Duress).
+  - Secured live SOS responder beacons and rendered verified guardian beacon telemetry (`4567882`, `dfffcfa`).
+- **Location Resolution, Notification Safety & TCC Interaction (PR `#68`)**:
+  - Introduced `NotificationSafetyManager` and expanded South African settlements database with profile address coordinate resolution and dynamic guardian telemetry (`95a009a`, `6040ba4`, `b591623`, `7c05173`, `7f27cde`).
+- **Release Evidence, Community Standards & Automation (PR `#43`, `#67`, `#75`)**:
+  - Added [`docs/COMMERCIAL_RELEASE_EVIDENCE.md`](docs/COMMERCIAL_RELEASE_EVIDENCE.md) reconciling commit lineage, CI runs, archived APK SHA-256 digest, and open commercial gates (`#18`, `#51`).
+  - Added `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, `.github/CODEOWNERS`, `.github/dependabot.yml`, `.github/release.yml`, PR/issue forms (including UAT finding and documentation templates), and automated release tooling (`web/scripts/release-and-push.mjs`).
+
+### Changed & Fixed
+- **Offline Outbox Authentication & Accurate SOS Status (PR `#76`, tracks `#45`)**:
+  - Hardened `web/src/services/offlineOutbox.ts` and `SafeHavenDashboard.tsx` to authenticate queued entries, retain failed or unacknowledged items, prevent dispatch of expired SOS entries, and distinguish server registration from unverified recipient delivery (`e04b9c8`).
+- **Camouflage & PWA Manifest Sanitization (`bf5d47b`)**:
+  - Updated decoy municipal icons, sanitized PWA manifest metadata, and committed `PowerCalc_SA_v2.6.2.apk` (SHA-256 recorded in `docs/COMMERCIAL_RELEASE_EVIDENCE.md`).
+- **Web Dependency Security Remediation (PR `#76`, tracks `#42`)**:
+  - Upgraded web and CI dependencies (including Vite 7, Vitest 4, `vite-plugin-pwa` 2, `jspdf` 4.2.1, `lucide-react`, Room 2.8.5, KSP 2.3.13, Robolectric 4.17, and GitHub Actions v6/v7), eliminating all critical and high `npm audit` findings (0 production findings; 4 moderate dev/build-tool findings remaining).
+- **Automated Test Suite**:
+  - Expanded web Vitest coverage to **262 tests across 35 suites** and Android JVM/Robolectric coverage to **12 test suites**, verified green in GitHub Actions CI.
+
+---
+
+## [2.6.1] - 2026-10-30
+
+### Added
+- Interactive Thuthuzela Care Centre (TCC) forensic clinical badges with swipable service guidance modal and refreshed statutory dossier (`66a1888`, `04a935a`).
+- Automated release pipeline script and npm release commands (`4426a55`).
+
+### Fixed & Changed
+- Resolved strict TypeScript build checks for clean production deployment (`e6410b7`).
+- Added `.vercel` and local environment artifacts to `.gitignore` (`8b0a14f`).
+- Synced Face 2 (`Coco Bongo Beats`) and Face 4 (`Ipkiss Minimalist Launcher`) production domain configuration (`03ff523`, `82294f9`).
 
 ---
 
@@ -221,3 +248,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **South African National GBV Directory**:
   - Comprehensive directory of verified Thuthuzela Care Centres (TCCs) across all 9 provinces.
   - Direct integration with SAPS 10111, GBV Command Centre (`0800 428 428`), and USSD zero-airtime service (`*120*7867#`).
+
+---
+
+[Unreleased]: https://github.com/Sankofa-Digital-Studio/Umk_Commercial/compare/v2.6.2...HEAD
+[2.6.2]: https://github.com/Sankofa-Digital-Studio/Umk_Commercial/compare/v2.6.1...v2.6.2
+[2.6.1]: https://github.com/Sankofa-Digital-Studio/Umk_Commercial/compare/v2.6.0...v2.6.1
+[2.6.0]: https://github.com/Sankofa-Digital-Studio/Umk_Commercial/compare/v2.5.0...v2.6.0
+[2.5.0]: https://github.com/Sankofa-Digital-Studio/Umk_Commercial/compare/v2.4.0...v2.5.0
+[2.4.0]: https://github.com/Sankofa-Digital-Studio/Umk_Commercial/compare/v2.3.0...v2.4.0
+[2.3.0]: https://github.com/Sankofa-Digital-Studio/Umk_Commercial/compare/v2.1.8...v2.3.0
+[2.1.8]: https://github.com/Sankofa-Digital-Studio/Umk_Commercial/releases/tag/v2.1.8

@@ -1,0 +1,70 @@
+name: UAT Finding / Verification Record
+description: Report a User Acceptance Testing finding, simulation discrepancy, or physical-device verification result
+title: "[UAT] "
+labels: ["uat"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for **User Acceptance Testing (UAT)** findings, adviser feedback, or device-verification records.
+        **Never include real survivor data, real phone numbers, precise personal locations, or unredacted screenshots.** Use synthetic test fixtures only.
+  - type: input
+    id: linked_gate
+    attributes:
+      label: Linked Issue / Gate
+      description: "Reference the tracking epic, release gate, or legacy blocker (e.g., #18, #19, #21, #45, #50)."
+      placeholder: "#21, #45"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform & Execution Mode
+      options:
+        - "Android Native APK (Release / PowerCalc SA)"
+        - "Android Native APK (Isolated UAT Simulation)"
+        - "Android Chrome (Browser)"
+        - "Android Chrome (Installed PWA)"
+        - "iPhone Safari (Browser)"
+        - "iPhone Safari (Installed PWA / Home Screen)"
+        - "Desktop Browser (Chromium / Firefox / Safari)"
+        - "Cross-Platform / Documentation"
+    validations:
+      required: true
+  - type: input
+    id: candidate
+    attributes:
+      label: Candidate Version, Commit SHA, or Preview URL
+      description: "Record the exact tag (e.g., v2.6.2), commit SHA, APK SHA-256, or preview deployment URL tested."
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device & OS Details
+      description: "e.g., Huawei P40 Lite (Android 10), Samsung Galaxy A14 (Android 14), iPhone 14 (iOS 18.2)"
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Observed Finding & Expected Behavior
+      description: Summarize what was tested with synthetic inputs, what happened, and what should happen.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria & Rollback Notes
+      description: Define what verification evidence is required to close this UAT item.
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy_confirmation
+    attributes:
+      label: Safety & Privacy Confirmation
+      options:
+        - label: I tested using synthetic data only and removed all personal information, credentials, phone numbers, and precise locations.
+          required: true
+        - label: This report does not disclose an exploitable security vulnerability (vulnerabilities must be reported privately via Security Advisories).
+          required: true

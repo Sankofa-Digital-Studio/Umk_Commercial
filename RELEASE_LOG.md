@@ -1,268 +1,99 @@
-# Umkhuseli: The Protector (Sankofa Safe) — Release Log & Governance Demarcation
+# Umkhuseli: The Protector (Sankofa Safe) — Release Log & Lineage
 
----
-
-## 🏛️ Executive Release & Governance Notice
+This document records the release lineage, demarcation between the archived FNB App of the Year 2026 hackathon baseline (`v2.5.0`) and the active commercial continuation (`v2.6.0`–`v2.6.2`), and current release governance in [`Sankofa-Digital-Studio/Umk_Commercial`](https://github.com/Sankofa-Digital-Studio/Umk_Commercial).
 
 > [!IMPORTANT]
-> ### FNB App of the Year 2026 (FNB_AOTY_2026) Hackathon Baseline: Version 2.5.0
-> **Release `v2.5.0` (Git Tag: `v2.5.0` / `FNB_AOTY_2026_MVP`) represents the official, frozen, and complete Hackathon MVP submission for the First National Bank App of the Year 2026 (FNB AOTY 2026).**
+> **Repository Visibility & License Reconciliation (Tracks Issue `#18`)**:
+> Earlier drafts of this file described `v2.6.0+` as hosted on a closed private repository (`SankofaDigital/Umkhuseli-Core.git`). In reality, the active commercial continuation is hosted publicly at **`https://github.com/Sankofa-Digital-Studio/Umk_Commercial`**, and its source code is licensed under the **[Apache License 2.0](LICENSE)** (product names, logos, and trademarks remain reserved by Sankofa Digital Studio).
 >
-> 1. **14-Day Limited Public Evaluation Window**:
->    This repository (`https://github.com/OhhttooeXCIV/Umkhuseli_The_Protector`) is made publicly visible for a strictly limited duration of **fourteen (14) calendar days** (commencing October 27, 2026 through November 10, 2026). This public availability is granted **strictly and exclusively for FNB AOTY 2026 adjudicators, judges, mentors, technical evaluators, and accredited Hackathon stakeholders**.
->
-> 2. **Permitted Intended Purpose ONLY**:
->    Access, review, inspection, and verification of this repository and release `v2.5.0` are permitted **SOLELY for the intended purpose of the FNB AOTY 2026 Hackathon evaluation and scoring**. Any extraction, reproduction, commercial exploitation, redistribution, reverse engineering, or unauthorized distribution of this codebase outside the formal judging process of FNB AOTY 2026 is strictly prohibited.
->
-> 3. **Proprietary Ownership & Intellectual Property Reservation**:
->    **Outside the specific construct and evaluation of the FNB AOTY 2026 Hackathon, Full Ownership, Intellectual Property (IP), Proprietary Architecture, Trade Secrets, and Commercial Rights are unconditionally reserved and retained by Sankofa Digital.**
->
-> 4. **Release `v2.6.0` (Latest) — Sankofa Digital Commercial Continuation on Private Repository**:
->    **Version `v2.6.0` (Latest)** constitutes **Sankofa Digital's independent continuation and active commercialization** of the Umkhuseli platform. In accordance with enterprise data protection standards and commercial IP boundaries, `v2.6.0` (and all subsequent releases) is maintained and hosted on a **separate, private proprietary repository**. The private repository tags `v2.6.0` as its release and directly references this public repository as its upstream baseline, which **officially and permanently concludes at `v2.5.0`**.
+> For exact commit-level verification evidence and current release-gate disposition (**Hold**), see [`docs/COMMERCIAL_RELEASE_EVIDENCE.md`](docs/COMMERCIAL_RELEASE_EVIDENCE.md).
 
 ---
 
-## 🏷️ Release Demarcation Matrix
+## 1. Release Demarcation Matrix
 
-| Release Tag | Target Audience / Destination | Repository Type | Access Window | Legal & IP Governance |
+| Release Tag | Commit / Lineage | Status | Repository & License | Summary |
 |---|---|---|---|---|
-| **`v2.5.0`** *(Current)*<br>`FNB_AOTY_2026_MVP` | **FNB App of the Year 2026**<br>Hackathon Judges, Mentors & Stakeholders | **Public Repository**<br>(Current Repo) | **14 Calendar Days Only**<br>*(October 27 – November 10, 2026)* | Limited Hackathon Evaluation License.<br>**Full IP & Ownership reserved by Sankofa Digital**. |
-| **`v2.6.0`** *(Latest)* | **Sankofa Digital Enterprise**<br>Commercial Continuation & Scaling | **Private Repository**<br>(Proprietary Sankofa Digital Repo) | **Permanent / Closed**<br>(Sankofa Digital Internal & Enterprise Partners) | **100% Proprietary & Confidential**.<br>References public upstream repo ending at `v2.5.0`. |
+| **`v2.6.2`** *(Latest)* | `main` (v2.6.2 hardening through PR `#76`) | **Commercial Hardening (Hold for Field UAT)** | `Sankofa-Digital-Studio/Umk_Commercial` (Public, Apache-2.0) | Screen-off Doze SOS tracking (`#44`), dynamic Supabase survivor onboarding, 4 same-origin face routes (`?face=1`–`4`), authenticated offline outbox (`#76`), web dependency remediation (`#42`), repo governance & evidence (`#43`, `#67`, `#75`) |
+| **`v2.6.1`** | `c2c87d9` | Released | `Sankofa-Digital-Studio/Umk_Commercial` (Public, Apache-2.0) | Interactive TCC forensic clinical guidance modal, strict TypeScript build fixes, release pipeline script |
+| **`v2.6.0`** | `e6410b7` | Released | `Sankofa-Digital-Studio/Umk_Commercial` (Public, Apache-2.0) | "The Mask" 4-facade Chameleon camouflage suite (PowerCalc SA, Coco Bongo Beats, GraceShare/Daily Verse SA, Ipkiss Launcher) & `ishekomberera.vercel.app` preview |
+| **`v2.5.0`** / **`FNB_AOTY_2026_MVP`** | `080a213` | Frozen Hackathon Baseline | Historical FNB AOTY 2026 submission baseline | 5-feature MVP baseline (Chameleon Disguise, ECTA Sec 15 Vault, Duress `9999` SOS, Form 2 DVA Preparation Pack, Offline 9-Province TCC Navigator) |
+| **`v2.4.0`** | Tag `v2.4.0` | Historical | Baseline lineage | Mentor-feedback realignment to 5 definitive MVP features |
+| **`v2.3.0`** | Tag `v2.3.0` | Historical | Baseline lineage | Android 14+ Doze foreground service, StrongBox HSM prioritization, encrypted offline outbox |
+| **`v2.1.8`** | Tag `v2.1.8` | Historical | Baseline lineage | Initial Web PWA municipal decoy calculator & Gradle wrapper CI entry point |
 
 ---
 
-## 📋 Table of Contents
+## 2. Commercial Continuation Releases (`v2.6.0` – `v2.6.2`)
 
-1. [Executive Release & Governance Notice](#️-executive-release--governance-notice)
-2. [Release Demarcation Matrix](#-release-demarcation-matrix)
-3. [Release v2.5.0 — FNB AOTY 2026 Final MVP (Public Baseline)](#-release-v250--fnb-aoty-2026-final-mvp-public-baseline)
-   - [Overview & Verification Scope](#overview--verification-scope)
-   - [The 5 Definitive MVP Features Delivered](#the-5-definitive-mvp-features-delivered)
-   - [Quality Assurance & Automated Test Results](#quality-assurance--automated-test-results)
-   - [Legal Compliance & Evidentiary Certifications](#legal-compliance--evidentiary-certifications)
-4. [Release v2.6.0 (Latest) — Sankofa Digital Continuation (Private Repository)](#-release-v260-latest--sankofa-digital-continuation-private-repository)
-   - [Commercial Rationale & Enterprise Architecture](#commercial-rationale--enterprise-architecture)
-   - [Private Repository Lineage & Upstream Reference](#private-repository-lineage--upstream-reference)
-   - [Advanced Feature Roadmap in v2.6.0+](#advanced-feature-roadmap-in-v260)
-   - [Private Forking & Ingestion Instructions](#private-forking--ingestion-instructions)
-5. [Complete Release History (v1.0.0 – v2.5.0)](#-complete-release-history-v100--v250)
-6. [Terms of Evaluation & Intellectual Property Declaration](#-terms-of-evaluation--intellectual-property-declaration)
+### Release `v2.6.2` — Doze SOS Persistence, Live Onboarding & Web Release Hardening (`2026-12-04`)
 
----
-
-## 🏆 Release v2.5.0 — FNB AOTY 2026 Final MVP (Public Baseline)
-
-### Overview & Verification Scope
-- **Git Commit SHA**: `080a2136c228c903ca3d5fe5188eed774d83a237`
-- **Release Tags**: `v2.5.0`, `FNB_AOTY_2026_MVP`
-- **Target Event**: First National Bank App of the Year 2026 (FNB AOTY 2026)
-- **Publication Date**: October 27, 2026
-- **Public Visibility Window**: 14 Days (Strictly for FNB AOTY 2026 stakeholders)
-- **Platforms Verified**:
-  - Native Android (API 24 to API 36, Android 7.0 through Android 15)
-  - Progressive Web App (React 18, Vite, Tailwind CSS, Safari/Chrome/Edge mobile & desktop)
-
-### The 5 Definitive MVP Features Delivered
-
-Following formal consultation with FNB App of the Year hackathon mentors, the scope of release `v2.5.0` was laser-focused on 5 mission-critical, field-proven capabilities engineered for South African conditions:
-
-#### 1. Chameleon Camouflage & 0-Millisecond Panic Exit
-- **Dual-Persona Disguises**:
-  - *Native Android*: **Sankofa Wisdom Launcher** (Akan, Zulu, and Sotho proverbs with authentic app drawer) and **PowerCal SA** (Municipal Prepaid Electricity Calculator).
-  - *Web PWA*: **PowerCal SA** (Eskom and City Power Incline Block Tariffs with STS voucher generator). Operates incognito with **zero Google Play Store or Apple App Store footprint**.
-- **0ms Instant Memory Scrub**:
-  - Synchronous RAM zeroing on hardware Back press, Escape key, or top panic emblem.
-  - Purges all decrypted memory buffers, keystores, and DOM nodes in <10ms without recents snapshot artifacts.
-  - Task-switcher snapshot blur prevents visual capture during app backgrounding.
-
-#### 2. ECTA Section 15 Tamper-Evident Evidence Vault
-- **Cryptographic Integrity**:
-  - Authenticated encryption via AES-256-GCM with hardware-backed master keys residing in `AndroidKeyStore`.
-  - Android StrongBox Hardware Security Module (HSM) prioritization (`setIsStrongBoxBacked(true)`) with graceful fallback to standard Trusted Execution Environment (TEE).
-  - Unique 12-byte cryptographically secure IVs prepended to every ciphertext payload.
-- **Evidentiary Hash Chaining**:
-  - SHA-256 recursive hash chaining on each recorded incident entry, establishing contemporaneity under Section 15 of the South African Electronic Communications and Transactions Act (Act 25 of 2002).
-  - Tamper-detection audit flags if any byte in the local Room SQLite database is modified.
-
-#### 3. Loadshedding-Resilient Emergency Dispatch & Duress Engine
-- **Duress PIN `9999` & STS Terminal Emulation**:
-  - Secret duress PIN `9999` mimics an authentic Standard Transfer Specification (STS) Error 30 (KRN2 key revision expired) failure terminal screen.
-  - Zero visible emergency banners, sirens, or countdown indicators on the perpetrator-facing display.
-  - Silently dispatches high-priority background distress payloads to configured In-Case-of-Emergency (ICE) guardians.
-- **Fail-Safe Dispatch Cascade**:
-  - Primary: Zero-Knowledge Encrypted Webhook.
-  - Secondary: Zero-Airtime USSD Callback (`*120*7867#`).
-  - Tertiary: Direct Carrier SMS with GPS coordinates.
-  - Tactile 3-second abort countdown with haptic feedback to prevent accidental dispatches.
-- **Loadshedding Stage Intelligence**:
-  - Real-time Eskom and municipal loadshedding stage tracking with offline edge caching.
-
-#### 4. Statutory Form 2 DVA Court Preparation Pack
-- **Magistrates Court Alignment**:
-  - Dynamic mapping of survivor incident logs into the exact statutory format of **Form 2 (Application for Protection Order)** under the Domestic Violence Act (Act 116 of 1998, as amended by Act 14 of 2021).
-  - Includes digital survivor signature capture, SAPS incident cross-referencing, and clerk filing checklists.
-- **Court-Admissible PDF Generation**:
-  - Client-side in-memory PDF compiler generating timestamped, tamper-evident court affidavits containing cryptographic hash verification seals.
-
-#### 5. Offline 9-Province Thuthuzela Care Centre (TCC) & 72-Hour PEP Navigator
-- **Zero-Data Public Health Directory**:
-  - Comprehensive, verified, preloaded directory of all public Thuthuzela Care Centres across all 9 South African provinces.
-  - Instant offline distance and route calculation without requiring active mobile data.
-- **Clinical Forensics & PEP Guidance**:
-  - Step-by-step guidance for accessing Post-Exposure Prophylaxis (PEP within 72 hours), STI preventative medication, emergency contraception, and medical J88 clinical forensics documentation.
-
-### Quality Assurance & Automated Test Results
-
-| Test Suite Category | Framework / Runner | Total Tests | Pass Rate | Status |
-|---|---|---|---|:---:|
-| **Web PWA Unit & Decoy Tests** | Vitest 2.1.8 / JSDOM | 193 tests (28 suites) | 100% | `PASSED` |
-| **Android JVM Unit & Robolectric** | JUnit 4 / Robolectric / MockK | 45 tests | 100% | `PASSED` |
-| **Accessibility (a11y) Audits** | axe-core / WCAG 2 AA/AAA | Full DOM inspection | 100% | `PASSED` |
-| **CI/CD Build Matrix** | GitHub Actions (JDK 21, Node 20) | Multi-job workflow | 100% | `PASSED` |
-
-### Legal Compliance & Evidentiary Certifications
-- **POPIA (Protection of Personal Information Act 4 of 2013)**: Zero third-party telemetry, zero commercial ad SDKs, zero unencrypted cloud transmission.
-- **Domestic Violence Act (Act 116 of 1998 & Act 14 of 2021)**: Verifiable incident intake matching Form 2 statutory regulations.
-- **ECTA (Electronic Communications and Transactions Act 25 of 2002)**: Section 15 contemporaneous data message authentication and integrity hashing.
+- **Android Version**: `versionName = "2.6.2"`, `versionCode = 6` (`app/build.gradle.kts`)
+- **Web Version**: `"2.6.2"` (`web/package.json`)
+- **Production Web Preview**: `https://ishekomberera.vercel.app`
+- **Archived APK Digest**: `PowerCalc_SA_v2.6.2.apk` SHA-256 `8f7ee53f9669136ad8d493836bc771162ccfdc4c7a3293c6679714cd6ed6f83b` (signing provenance and fresh device UAT tracked in `#77`–`#81`)
+- **Key Deliverables**:
+  1. **Android Doze SOS Tracking (`LEGACY-B1`, closed `#44`)**: Room SQLite `sos_beacon_breadcrumbs` persistence, `SosTrackingPolicy` (72h cap, adaptive burst/movement/Doze/low-battery cadences, 5% emergency call reserve halt), `EmergencyBootReceiver` reboot recovery, and Android 14+ `VISIBILITY_SECRET` camouflaged foreground notification (`fafb396`).
+  2. **Dynamic Survivor Onboarding & Same-Origin Faces (PR `#69`)**: 3-step Supabase-backed onboarding (anonymous device auth, per-user RLS, zero seeded survivor/ICE rows), same-origin `?face=1`–`4` routing (`8421`–`8424`), and verified guardian beacon telemetry (`docs/SURVIVOR_ONBOARDING_AND_FACE_ROUTING.md`).
+  3. **Offline Outbox & SOS Status Honesty (PR `#76`)**: Authenticated outbox items, retention of failed/unacknowledged dispatches, expiry guards, and clear separation between server registration and unverified recipient delivery (`e04b9c8`).
+  4. **Web Dependency Security Remediation (PR `#76`, tracks `#42`)**: Upgraded Vite 7, Vitest 4, `vite-plugin-pwa` 2, `jspdf` 4.2.1, and Gradle/Actions tooling. Live `npm audit --omit=dev` reports **0 production findings**; full audit reports 4 moderate dev/build-tool findings (0 critical, 0 high).
+  5. **Commercial Governance & Evidence (PR `#43`, `#67`, `#75`)**: Reconciled release evidence (`docs/COMMERCIAL_RELEASE_EVIDENCE.md`), community standards, Dependabot, Secret Scanning + Push Protection, and UAT tracking issues `#77`–`#81`.
+- **Verification & Open Gates**:
+  - GitHub Actions CI Matrix (`47250897326` on `main`): **PASSED** (Android unit tests + debug APK build; Web 262 Vitest tests across 35 suites + production build).
+  - **Commercial Field Rollout Disposition: `Hold`** — open gates include `#45` (physical Android Chrome / iOS Safari offline PWA & hosted delivery), `#46` (current South African DoJ&CD protection-order form reconciliation), `#47` (Android fail-closed vault verification on hardware), `#50` (hardware/permission/adversarial safety validation), and `#77`–`#81` (UAT candidate verification & adviser provenance).
 
 ---
 
-## 🔒 Release v2.6.0 (Latest) — Sankofa Digital Continuation (Commercial Repository)
+### Release `v2.6.1` — TCC Clinical Guidance Modal & Build Hardening (`2026-10-30`)
 
-### Commercial Rationale & Enterprise Architecture
-
-While `v2.5.0` fulfills all requirements for the FNB AOTY 2026 Hackathon MVP, **Release `v2.6.0` (Latest)** marks the deployment of the Umkhuseli platform into an enterprise-ready, commercially viable safety and crisis infrastructure platform under the exclusive development of **Sankofa Digital**.
-
-- **Repository URI**: `https://github.com/Sankofa-Digital-Studio/Umk_Commercial.git` *(Commercial Repository)*
-- **Upstream Public Baseline**: `v2.5.0` (`https://github.com/OhhttooeXCIV/Umkhuseli_The_Protector.git`)
-- **Active Release Tag**: `v2.6.0`
-- **Production Public Decoy Domain**: `https://ishekomberera.vercel.app`
-
-### Features Delivered in Release v2.6.0
-
-1. **'The Mask' Chameleon Camouflage Engine**:
-   - **Face 1: PowerCalc SA** (`MunicipalPrepaidCalculator.tsx`): Municipal STS-6 electricity & water token vending and tariff analyzer.
-   - **Face 2: Coco Bongo Beats** (`CocoBongoMusicFacade.tsx`): South African music streaming player featuring Amapiano, Afro House, Gospel, and Maskandi playlists, vinyl spinning album art, audio scrubbers, and offline caching decoys.
-   - **Face 3: GraceShare Bible SA / Izwi LeNkosi** (`DailyDevotionalFacade.tsx`): Faith-based devotional portal with multilingual scriptures (English, isiZulu, Sesotho), downloadable verse cards, and WhatsApp-style voice note sermons with audio waveforms (1.0x, 1.5x, 2.0x speeds).
-   - **Face 4: Ipkiss Minimalist Launcher** (`AndroidLauncherFacade.tsx` & `launcher/*`): Native Android home screen interface with realistic clock widget, weather badge, Google search bar, app drawer grid, dock, and dialer modal.
-
-2. **Unified Covert Security & Sensor Matrix**:
-   - **Universal Unlock PIN 8426**: Unlocks Safe Haven via search bars, concordance keypad, dialpad (`*#8426#`), and audio duration scrubber (`08:42`).
-   - **Multi-Tap Gestures**: 3-tap rapid gesture on municipal crest, 3-tap gesture on spinning vinyl album art, or 4-tap gesture on scripture cross.
-   - **Silent Duress SOS (PIN 9999)**: Submitting `9999` silently dispatches distress beacon to 5 ICE guardians while displaying realistic decoys (STS Error 30 terminal, track queued `#9999`, intercession prayer confirmation, or carrier MMI dialer decoy `*#9999#`).
-   - **0ms Instant Panic Camouflage**: Escape key, background tap, or Android hardware back/home instantly resets UI to the active facade with synchronous RAM wiping and cryptographic session purge.
-
-3. **Automated Test Suite Maturity (100% Green)**:
-   - Vitest unit suites for all 4 facades (`androidLauncherFacade.test.tsx`, `cocoBongoMusicFacade.test.tsx`, `dailyDevotionalFacade.test.tsx`, `disguiseManager.test.ts`).
-   - 38/38 facade tests passing; 231 total tests across 32 test suites passing.
-
-### Advanced Feature Roadmap in v2.6.0+
-
-The following enterprise capabilities are actively implemented in `v2.6.0` on the private repository:
-
-1. **Enterprise Multi-Tenant Crisis Operations Center (C2)**:
-   - Real-time command dashboard for accredited private security providers, university campus security, and gender rights non-governmental organizations (NGOs).
-   - Dynamic incident triage, fleet dispatch, and automated SAPS 10111 case handoff.
-
-2. **Direct Carrier Reverse-Billed USSD Gateway (VAS Aggregators)**:
-   - Direct SS7/SMPP telecommunications integration with Vodacom, MTN, Telkom, and Cell C.
-   - Dedicated zero-airtime shortcodes (`*134*UMKHUSELI#`) allowing survivors with 0.00 ZAR balance to trigger live cell-tower triangulation beacons.
-
-3. **Audio Sentry: Acoustic Distress AI Classifier**:
-   - On-device, edge-computed TensorFlow Lite / ONNX acoustic classifier trained to detect domestic violence distress markers, screams, glass breaking, and aggressive vocal escalation.
-   - Operates entirely offline with zero continuous audio streaming or privacy leakage.
-
-4. **Bolt & e-Hailing Route Corridor Sentinel**:
-   - Background trip corridor monitoring that alerts trusted guardians if a vehicle deviates significantly from safe route corridors or idles unexpectedly in high-risk zones.
-   - Dead-man safety timer requiring biometric confirmation upon trip termination.
-
-5. **OPRF PSI: Oblivious Pseudorandom Function Private Set Intersection**:
-   - Cryptographic protocol enabling stealth survivor-to-guardian pairing without revealing contact directories or registering phone numbers on a centralized server.
-
-6. **P2P Wi-Fi Direct Encrypted Mesh Sharing**:
-   - Device-to-device evidence synchronization and offline emergency alert propagation during total telecommunication grid failures or Stage 8 loadshedding events.
-
-7. **DOJ&CD Integrated Court Clerk E-Filing API**:
-   - Direct digital submission channel to the South African Department of Justice and Constitutional Development portal for immediate interim protection order docket generation.
+- **Git Tag**: `v2.6.1` (`c2c87d9`)
+- **Highlights**:
+  - Interactive Thuthuzela Care Centre (TCC) forensic badges with swipable service guidance modal (`66a1888`, `04a935a`).
+  - Strict TypeScript compilation fixes for production Vercel builds (`e6410b7`).
+  - Automated release helper (`web/scripts/release-and-push.mjs`).
+- **Pending Verification**: Accessibility, offline guidance, and qualified clinical review remain tracked in Issue `#20`.
 
 ---
 
-### 💻 Private Forking & Ingestion Instructions
+### Release `v2.6.0` — "The Mask" Chameleon Facades & Android Launcher Suite (`2026-10-27`)
 
-For authorized Sankofa Digital engineers configuring the private enterprise repository, use the following standardized Git procedure:
-
-```bash
-# 1. Clone the public baseline at tag v2.5.0
-git clone --branch v2.5.0 https://github.com/OhhttooeXCIV/Umkhuseli_The_Protector.git umkhuseli-private
-cd umkhuseli-private
-
-# 2. Rename the origin remote to public-upstream
-git remote rename origin public-upstream
-git remote set-url --push public-upstream DISABLED_PUBLIC_REPO_FROZEN_AT_v2.5.0
-
-# 3. Add the private enterprise repository as origin
-git remote add origin git@github.com:SankofaDigital/Umkhuseli-Core.git
-
-# 4. Create and checkout the commercial main branch
-git checkout -b commercial-main v2.5.0
-
-# 5. Tag release v2.6.0 on the private repository
-git tag -a v2.6.0 -m "Release v2.6.0: Sankofa Digital Commercial Continuation & Enterprise Platform"
-
-# 6. Push to the private repository with all tags
-git push -u origin commercial-main --tags
-```
+- **Git Tag**: `v2.6.0` (`e6410b7`)
+- **Highlights**:
+  - Delivered 4 Chameleon camouflage facades: **Face 1** (`PowerCalc SA`), **Face 2** (`Coco Bongo Beats`), **Face 3** (`GraceShare Bible SA` / `Daily Verse SA`), and **Face 4** (`Ipkiss Minimalist Launcher`).
+  - Unified covert unlock (`8426`, `*#8426#`, `08:42`, multi-tap gestures) and silent duress (`9999`, `*#9999#` MMI decoy, 4s Favorite Heart hold) with rapid-exit memory scrubbing.
+  - Closed historical delivery issues `#1`–`#7` under Milestone 1 (`v2.6.0`); physical device validation across facades remains tracked in `#19` and `#50`.
 
 ---
 
-## 📜 Complete Release History (v1.0.0 – v2.5.0)
+## 3. Historical Hackathon Baseline (`v2.5.0` / `FNB_AOTY_2026_MVP`)
 
-### [2.5.0] - 2026-10-27 — FNB AOTY 2026 Hackathon Final MVP Release
-- **Official FNB AOTY 2026 Release**: Complete delivery of 5 core MVP features.
-- **STS Duress Simulation**: Implemented PIN `9999` masquerading as Error 30 terminal failure with silent distress dispatch.
-- **Court Affidavit Pack**: Section 15 ECTA compliant Form 2 PDF generation with embedded SHA-256 integrity chains.
-- **Decoy Calculator Vitest Suite**: 193 automated tests passing in Vitest with 100% green status.
-- **Anti-Forensic Protection**: Snapshot blur, de-identified key storage, and 0ms atomic memory wipe.
-
-### [2.4.0] - 2026-10-26 — Mentor Feedback Alignment & 5-Feature MVP Baseline
-- Scoped repository from 12 exploratory features down to 5 definitive hackathon deliverables following mentor feedback.
-- Formalized dual-persona launcher mode and incognito web PWA deployment on Vercel.
-- Documented anti-surveillance reality disclaimers and legal admissibility standards.
-
-### [2.3.0] - 2026-10-25 — Android 14+ Doze Mode & Hardware StrongBox
-- Implemented `CamouflagedEmergencyForegroundService` for Android 14+ Doze mode resilience.
-- Upgraded KeyStore master key provisioning to prioritize Android StrongBox HSM (`setIsStrongBoxBacked(true)`).
-- Zero-knowledge encrypted offline outbox for handling Stage 6 loadshedding cellular blackouts.
-
-### [2.2.0] - 2026-10-25 — Duress Keypad & STS Voucher Engine
-- Integrated municipal electricity tariff calculation math for Eskom and major metros.
-- Added tactile 3-second grace countdown with physical vibration abort feedback.
-
-### [2.1.8] - 2026-10-24 — Web PWA Decoy Calculator & Vitest Suite
-- Built initial React 18 / Vite municipal prepaid electricity decoy calculator.
-- Implemented AES-256-GCM Web Crypto API vault helper with unique 12-byte IV generation.
-
-### [2.0.0] - 2026-09-15 — Dual-Persona Stealth Architecture Pivot
-- Conceptualized and implemented the dual-persona paradigm: Cultural Proverbs launcher facade over GBV Safe Haven.
-- BiometricPrompt integration with hardware keystore authentication.
-
-### [1.0.0] - 2026-08-01 — Initial Proof of Concept
-- Prototype emergency speed dial and basic incident note taker.
+- **Git Tag**: `v2.5.0`, `FNB_AOTY_2026_MVP` (`080a2136c228c903ca3d5fe5188eed774d83a237`)
+- **Published**: October 27, 2026
+- **Scope**: Frozen 5-feature MVP submission for the First National Bank App of the Year 2026 Hackathon:
+  1. Chameleon Camouflage & Rapid Panic Exit (*PowerCalc SA* + *Sankofa Wisdom Launcher*)
+  2. Local AES-256-GCM & SHA-256 Hash-Chained Evidence Vault (ECTA Section 15 preparation aid)
+  3. Loadshedding-Resilient Emergency Dispatch & Duress PIN `9999`
+  4. Structured Form 2 DVA Protection Order Preparation Pack (review aid for Magistrates Court clerks)
+  5. Offline 9-Province Thuthuzela Care Centre (TCC) & 72-Hour PEP Navigator
+- **Archived Specs**: Preserved in `public/FINAL_MVP_DOCUMENTATION_INDEX.md` and `docs/*_FINAL_MVP.md`.
 
 ---
 
-## ⚖️ Terms of Evaluation & Intellectual Property Declaration
+## 4. Planned Commercial Milestones (`M2` – `M4`)
 
-1. **Hackathon Limited Evaluation License**:
-   Sankofa Digital grants the organizers, judges, technical mentors, and authorized evaluation staff of the **First National Bank App of the Year 2026 (FNB AOTY 2026)** a temporary, non-exclusive, revocable, non-transferable license to access, build, inspect, and evaluate release `v2.5.0` of this repository for the sole purpose of assessing the submission against hackathon judging criteria for fourteen (14) calendar days following publication.
+Post-hardening commercial capabilities are tracked transparently as GitHub Epics and Milestones (not claimed as production-ready until their respective gates close):
 
-2. **Proprietary Rights Reserved**:
-   Except for the limited evaluation rights expressly granted above:
-   - All rights, title, interest, patents, copyright, registered designs, trademarks, trade secrets, software code, UI designs, system architectures, and documentation in and to **Umkhuseli: The Protector**, **Sankofa Safe**, and related systems are and shall remain the exclusive property of **Sankofa Digital**.
-   - No commercial license, patent grant, distribution right, or sublicensing authorization is granted to any party.
+- **M1 — `v2.6.x` Commercial Hardening**: `#8` (`C1.1`–`C1.4`), `#42`, `#51` (`#45`–`#50`), `#77`–`#81`
+- **M2 — Controlled Enterprise Pilot**: `#9` (Enterprise Crisis Operations Centre), `#10` (Safe Journey Corridor Sentinel), `#11` (Audio Sentry On-Device Classifier), `#12` (Carrier Zero-Airtime & VAS Integration)
+- **M3 — Privacy & Community Pilot**: `#13` (Private Guardian Pairing / OPRF PSI), `#14` (Vetted Responder Network), `#15` (P2P Offline Sharing / Relay), `#16` (Pseudonymous Ward-Level Forum)
+- **M4 — Institutional Integrations**: `#17` (DOJ&CD Court E-Filing Integration)
 
-3. **Inquiries**:
-   For commercial partnerships, enterprise licensing, or municipal deployment pilots:
-   - **Entity**: Sankofa Digital
-   - **Lead Developer & Maintainer**: Ntula Otto Thoso (`@OhhttooeXCIV`)
-   - **Email**: `thosontula@gmail.com`
+See [GitHub Milestones](https://github.com/Sankofa-Digital-Studio/Umk_Commercial/milestones) and [GitHub Project #7](https://github.com/orgs/Sankofa-Digital-Studio/projects/7) for live status.
+
+---
+
+## 5. Maintainer & Licensing
+
+- **Maintainer**: Sankofa Digital Studio — Ntula Otto Thoso (`@OhhttooeXCIV`)
+- **Contact**: `thosontula@gmail.com`
+- **Source License**: [Apache License 2.0](LICENSE) (trademarks, branding, and product names remain reserved by Sankofa Digital Studio)

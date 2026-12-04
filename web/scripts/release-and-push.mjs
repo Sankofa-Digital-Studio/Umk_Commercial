@@ -8,8 +8,15 @@ const __dirname = dirname(__filename);
 const webDir = resolve(__dirname, '..');
 const repoRootDir = resolve(webDir, '..');
 
-// Helper to run shell commands cleanly
+const args = process.argv.slice(2);
+const dryRun = args.includes('--dry-run');
+const bumpType = args.find((a) => ['patch', 'minor', 'major'].includes(a)) || 'patch';
+
 function run(cmd, cwd = repoRootDir, inherit = true) {
+  if (dryRun) {
+    console.log(`[dry-run] ${cmd}`);
+    return '';
+  }
   try {
     return execSync(cmd, {
       cwd,
@@ -31,137 +38,135 @@ function runSilent(cmd, cwd = repoRootDir) {
   }
 }
 
+function bumpSemver(version, type) {
+  const parts = version.split('.').map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) {
+    throw new Error(`Invalid semantic version: ${version}`);
+  }
+  if (type === 'major') return `${parts[0] + 1}.0.0`;
+  if (type === 'minor') return `${parts[0]}.${parts[1] + 1}.0`;
+  return `${parts[0]}.${parts[1]}.${parts[2] + 1}`;
+}
+
 async function main() {
-  const bumpType = process.argv[2] || 'patch'; // patch, minor, major
   console.log(`\n==================================================`);
-  console.log(`🚀 Starting Umkhuseli Release & Push Pipeline [${bumpType.toUpperCase()}]`);
+  console.log(`Umkhuseli Release Pipeline [${bumpType.toUpperCase()}]${dryRun ? ' (DRY RUN)' : ''}`);
   console.log(`==================================================\n`);
 
-  // 1. Verify clean or stagable git status
   const currentBranch = runSilent('git rev-parse --abbrev-ref HEAD');
-  console.log(`📌 Current Branch: ${currentBranch}`);
+  console.log(`Current Branch: ${currentBranch}`);
+  if (currentBranch !== 'main' && !dryRun) {
+    throw new Error(`Releases must be cut from 'main' (currently on '${currentBranch}').`);
+  }
 
-  // 2. Read package.json in web directory
+  const dirty = runSilent('git status --porcelain');
+  if (dirty && !dryRun) {
+    throw new Error('Working tree has uncommitted changes. Commit or stash changes before cutting a release.');
+  }
+
+  // 1. Compute next semantic version from web/package.json
   const pkgPath = resolve(webDir, 'package.json');
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf-8'));
   const oldVersion = pkg.version;
-  const versionParts = oldVersion.split('.').map(Number);
-
-  if (bumpType === 'major') {
-    versionParts[0]++;
-    versionParts[1] = 0;
-    versionParts[2] = 0;
-  } else if (bumpType === 'minor') {
-    versionParts[1]++;
-    versionParts[2] = 0;
-  } else {
-    // patch default
-    versionParts[2]++;
-  }
-
-  const newVersion = versionParts.join('.');
+  const newVersion = bumpSemver(oldVersion, bumpType);
   const tag = `v${newVersion}`;
-  console.log(`📦 Bumping Version: ${oldVersion} -> ${newVersion} (${tag})`);
+  console.log(`Bumping Version: ${oldVersion} -> ${newVersion} (${tag})`);
 
-  // Write updated package.json
-  pkg.version = newVersion;
-  writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf-8');
-
-  // 3. Inspect recent commits since last tag to build release notes & find referenced issues
+  // 2. Collect commit history since last tag
   const lastTag = runSilent('git describe --tags --abbrev=0') || runSilent('git rev-list --max-parents=0 HEAD');
-  const commitLogRaw = runSilent(`git log ${lastTag}..HEAD --pretty=format:"* %s (%h)"`);
-  const commitLog = commitLogRaw || '* Routine updates, performance enhancements & stability fixes.';
-
-  // Scan commits for issue references like #12, fixes #12, closes #44
-  const issueMatches = [...commitLog.matchAll(/#(\d+)/g)].map(m => m[1]);
+  const commitLogRaw = runSilent(`git log ${lastTag}..HEAD --no-merges --pretty=format:"- %s (%h)"`);
+  const commitLog = commitLogRaw || '- Maintenance updates and documentation synchronization.';
+  const issueMatches = [...commitLog.matchAll(/#(\d+)/g)].map((m) => m[1]);
   const uniqueIssues = [...new Set(issueMatches)];
 
-  // 4. Update CHANGELOG.md (repo root)
-  const changelogPath = resolve(repoRootDir, 'CHANGELOG.md');
   const today = new Date().toISOString().split('T')[0];
-  const newChangelogEntry = `\n## [${newVersion}] - ${today}\n\n### Changes\n${commitLog}\n`;
 
-  if (existsSync(changelogPath)) {
-    const existingChangelog = readFileSync(changelogPath, 'utf-8');
-    writeFileSync(changelogPath, existingChangelog.replace(/^#\s*Changelog/i, `# Changelog\n${newChangelogEntry}`), 'utf-8');
-    console.log(`📝 Updated root CHANGELOG.md`);
+  // 3. Synchronize web/package.json
+  pkg.version = newVersion;
+  if (!dryRun) {
+    writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf-8');
   }
 
-  // 5. Update README.md (root) version badge/indicator if present
-  const readmePath = resolve(repoRootDir, 'README.md');
-  if (existsSync(readmePath)) {
-    let readme = readFileSync(readmePath, 'utf-8');
-    const badgeRegex = /v\d+\.\d+\.\d+/g;
-    if (badgeRegex.test(readme)) {
-      readme = readme.replace(badgeRegex, tag);
-      writeFileSync(readmePath, readme, 'utf-8');
-      console.log(`📝 Updated root README.md version pointers`);
+  // 4. Synchronize app/build.gradle.kts (versionName and versionCode)
+  const gradlePath = resolve(repoRootDir, 'app', 'build.gradle.kts');
+  const filesToStage = [pkgPath];
+  if (existsSync(gradlePath)) {
+    let gradle = readFileSync(gradlePath, 'utf-8');
+    const codeMatch = gradle.match(/versionCode\s*=\s*(\d+)/);
+    if (codeMatch) {
+      const nextCode = Number(codeMatch[1]) + 1;
+      gradle = gradle.replace(/versionCode\s*=\s*\d+/, `versionCode = ${nextCode}`);
+      console.log(`Android versionCode: ${codeMatch[1]} -> ${nextCode}`);
     }
+    gradle = gradle.replace(/versionName\s*=\s*"[^"]+"/, `versionName = "${newVersion}"`);
+    if (!dryRun) {
+      writeFileSync(gradlePath, gradle, 'utf-8');
+    }
+    filesToStage.push(gradlePath);
   }
 
-  // 6. Stage and Commit
-  console.log(`\n🔄 Staging modified release files...`);
-  run(`git add "${pkgPath}" "${changelogPath}" "${readmePath}"`);
-  
-  // Also stage any pending work if needed
-  run(`git add -u`);
-
-  const commitMsg = `chore(release): bump version to ${tag} and sync documentation`;
-  try {
-    run(`git commit -m "${commitMsg}"`);
-  } catch {
-    console.log(`ℹ️ Nothing new to commit or commit already recorded.`);
+  // 5. Synchronize root metadata.json
+  const metadataPath = resolve(repoRootDir, 'metadata.json');
+  if (existsSync(metadataPath)) {
+    const metadata = JSON.parse(readFileSync(metadataPath, 'utf-8'));
+    metadata.version = newVersion;
+    metadata.latestCommercialVersion = newVersion;
+    if (typeof metadata.androidVersionCode === 'number') {
+      metadata.androidVersionCode += 1;
+    }
+    if (!dryRun) {
+      writeFileSync(metadataPath, JSON.stringify(metadata, null, 2) + '\n', 'utf-8');
+    }
+    filesToStage.push(metadataPath);
   }
 
-  // 7. Create Git Tag
-  console.log(`🏷️ Creating Git Tag ${tag}...`);
-  try {
-    run(`git tag -a ${tag} -m "Release ${tag}"`);
-  } catch (e) {
-    console.warn(`⚠️ Tag ${tag} might already exist or tag command exited with warning.`);
+  // 6. Insert entry cleanly below ## [Unreleased] in root CHANGELOG.md
+  const changelogPath = resolve(repoRootDir, 'CHANGELOG.md');
+  if (existsSync(changelogPath)) {
+    let changelog = readFileSync(changelogPath, 'utf-8');
+    const entry = `\n## [${newVersion}] - ${today}\n\n### Changes\n${commitLog}\n`;
+    if (/## \[Unreleased\]/i.test(changelog)) {
+      changelog = changelog.replace(/(## \[Unreleased\][^\n]*\n)/i, `$1${entry}`);
+    } else {
+      changelog = changelog.replace(/(^#\s*Changelog[^\n]*\n)/i, `$1${entry}`);
+    }
+    if (!dryRun) {
+      writeFileSync(changelogPath, changelog, 'utf-8');
+    }
+    filesToStage.push(changelogPath);
+    console.log('Updated root CHANGELOG.md');
   }
 
-  // 8. Push branch and tags
-  console.log(`\n📤 Pushing to remote ${currentBranch} with tags...`);
+  // 7. Commit and create annotated tag
+  const stageArgs = filesToStage.map((f) => `"${f}"`).join(' ');
+  run(`git add ${stageArgs}`);
+  run(`git commit -m "chore(release): bump version to ${tag} and sync metadata"`);
+  run(`git tag -a ${tag} -m "Release ${tag}"`);
+
+  // 8. Push branch and tag
   run(`git push origin ${currentBranch}`);
   run(`git push origin ${tag}`);
 
-  // 9. GitHub CLI Automation: Release, Issue Status, & Milestone Linking
+  // 9. Create GitHub Release (notes only — never auto-close gated issues without explicit review)
   const hasGh = runSilent('gh --version');
   if (hasGh) {
-    console.log(`\n🐙 Triggering GitHub Release & Project Updates via GitHub CLI...`);
     const releaseTitle = `Release ${tag}`;
-    const releaseNotes = `### Umkhuseli ${tag} (${today})\n\n${commitLog}\n\n---\n*Automated production release via Umkhuseli Pipeline.*`;
+    const issueNote = uniqueIssues.length
+      ? `\n\n### Referenced Issues\n${uniqueIssues.map((i) => `- #${i}`).join('\n')}`
+      : '';
+    const releaseNotes = `## Umkhuseli ${tag} (${today})\n\n${commitLog}${issueNote}\n\n---\n*See \`docs/COMMERCIAL_RELEASE_EVIDENCE.md\` for verification scope and active release gates.*`;
 
-    // Create GitHub Release
-    try {
-      run(`gh release create ${tag} --title "${releaseTitle}" --notes "${releaseNotes.replace(/"/g, '\\"')}"`);
-      console.log(`🎉 GitHub Release ${tag} created successfully!`);
-    } catch (e) {
-      console.warn(`⚠️ GitHub release creation warning (release may already exist).`);
-    }
-
-    // Close or update referenced issues
-    if (uniqueIssues.length > 0) {
-      console.log(`🎯 Found referenced issues in commit log: ${uniqueIssues.map(i => '#' + i).join(', ')}`);
-      for (const issueNum of uniqueIssues) {
-        try {
-          run(`gh issue comment ${issueNum} --body "Resolved in release ${tag}."`);
-          run(`gh issue close ${issueNum} --reason completed`);
-          console.log(`✅ Closed Issue #${issueNum} with resolution status.`);
-        } catch {
-          console.warn(`Could not update issue #${issueNum}.`);
-        }
-      }
-    }
+    run(
+      `gh release create ${tag} --title "${releaseTitle}" --generate-notes --notes "${releaseNotes.replace(/"/g, '\\"')}"`
+    );
   } else {
-    console.log(`ℹ️ GitHub CLI (gh) not detected; git push & tags succeeded.`);
+    console.log('GitHub CLI (gh) not detected; git push & tag completed.');
   }
 
-  console.log(`\n✨ Pipeline complete! Umkhuseli ${tag} is live.\n`);
+  console.log(`\nRelease pipeline complete for ${tag}.\n`);
 }
 
-main().catch(err => {
-  console.error('\n❌ Release & Push Pipeline Failed:', err.message);
+main().catch((err) => {
+  console.error('\nRelease Pipeline Failed:', err.message);
   process.exit(1);
 });

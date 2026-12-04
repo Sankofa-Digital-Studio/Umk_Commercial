@@ -24,7 +24,7 @@ This Code of Conduct applies within project spaces and when an individual offici
 
 ## Enforcement
 
-Report abusive, threatening, or otherwise unacceptable behaviour privately to the maintainers using the repository's [private security advisory channel](https://github.com/Sankofa-Digital-Studio/Umk_Commercial/security/advisories/new). Do not include survivor information in a report.
+Report abusive, threatening, or otherwise unacceptable behaviour privately to the maintainers using the repository's [private security advisory channel](https://github.com/Sankofa-Digital-Studio/Umk_Commercial/security/advisories/new) or by emailing `thosontula@gmail.com` with subject `[COC] Umkhuseli Code of Conduct Report`. Do not include survivor information in a report.
 
 All complaints will be reviewed promptly and fairly. Maintainers will respect the privacy and security of the reporter.
 

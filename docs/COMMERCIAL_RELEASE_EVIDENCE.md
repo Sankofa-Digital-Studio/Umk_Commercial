@@ -50,3 +50,17 @@ The workspace was rebuilt from the same main baseline. The web-only candidate ha
 3. **Dependencies.** The browser decision allows code review to proceed. Commercial release stays on hold for required native, device, hosting and legal evidence. Automatic review blocked publication of the native implementation files because the full files include sensitive embedded contact, authentication and test-fixture material. The web candidate does not depend on those files. [Draft PR #76](https://github.com/Sankofa-Digital-Studio/Umk_Commercial/pull/76) is the published web candidate at `e04b9c848762e659a07001c6385e3dd68b402c05`, tree `36e60d3651e9a8a0b83d866b85cffc493fad7adc`. The published tree uses synthetic outbox fixtures. Its local web tests and build passed.
 
 Before marking #45 complete, run installed Android Chrome and iOS Safari with synthetic inputs. Record the device, software, candidate commit, test time and a redacted result for warm offline reload, interrupted update and reconnection. When testing hosted delivery, record the synthetic item identifier and the corresponding durable acknowledgement without capturing personal information.
+
+## Merged hardening & UAT follow-up (2026-12-04)
+
+- **Merged PR #75** (`9b973fa`) published this commercial release evidence baseline on `main`.
+- **Merged PR #76** (`d445e08`, covering `878d792` and `e04b9c8`) merged the web dependency remediation (`#42`) and offline-outbox/SOS-status hardening (`#45`) onto `main` (and synced `dev` and `uat`).
+  - [GitHub Actions CI Matrix run `47250897326`](https://github.com/Sankofa-Digital-Studio/Umk_Commercial/actions/runs/47250897326) passed on `main` (Android unit tests/debug APK + Web 262 Vitest tests across 35 suites and production bundle).
+  - Live `npm audit --omit=dev` in `web/` reports **0 vulnerabilities**; full `npm audit` reports **4 moderate** dev/build-tool findings (0 high, 0 critical).
+- **UAT & Provenance Tracking Issues Opened**:
+  - [#77](https://github.com/Sankofa-Digital-Studio/Umk_Commercial/issues/77) — Validate an isolated simulation candidate across Android and iPhone (tracks `#21`, `#45`, `#50`)
+  - [#78](https://github.com/Sankofa-Digital-Studio/Umk_Commercial/issues/78) — Align emergency-contact guidance and shorten typed SOS access
+  - [#79](https://github.com/Sankofa-Digital-Studio/Umk_Commercial/issues/79) — Show one PowerCalc Android launcher entry (tracks `#19`)
+  - [#80](https://github.com/Sankofa-Digital-Studio/Umk_Commercial/issues/80) — Replace unverified emergency status and clarify simulation (tracks `#45`, `#50`)
+  - [#81](https://github.com/Sankofa-Digital-Studio/Umk_Commercial/issues/81) — Record candidate release evidence and adviser APK provenance (tracks `#18`, `#21`, PR `#75`)
+- **Release Reconciliation**: `RELEASE_LOG.md`, `CHANGELOG.md`, `metadata.json`, `ISSUES.md`, `MILESTONES.md`, `PROJECT_BOARD.md`, and `README.md` are synchronized to `v2.6.2` and accurately reflect the public repository (`Sankofa-Digital-Studio/Umk_Commercial`) and Apache-2.0 source license. Commercial field rollout disposition remains **Hold** until applicable M1/UAT gates (`#45`, `#46`, `#47`, `#50`, `#77`–`#80`) close with verified evidence.

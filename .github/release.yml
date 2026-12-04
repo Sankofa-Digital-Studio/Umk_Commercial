@@ -1,0 +1,38 @@
+changelog:
+  exclude:
+    labels:
+      - duplicate
+      - invalid
+      - wontfix
+    authors:
+      - dependabot
+  categories:
+    - title: Safety & Security
+      labels:
+        - security
+        - "security:covert"
+        - "blocker:legacy"
+    - title: Features & Capabilities
+      labels:
+        - enhancement
+        - "facade:chameleon"
+        - "launcher:android"
+        - "evidence:vault"
+        - "telecom:ussd"
+    - title: Bug Fixes
+      labels:
+        - bug
+    - title: UAT & Quality Assurance
+      labels:
+        - uat
+        - "uat:verified"
+    - title: Documentation & Governance
+      labels:
+        - documentation
+    - title: Dependencies & Maintenance
+      labels:
+        - dependencies
+        - "architecture:srp"
+    - title: Other Changes
+      labels:
+        - "*"

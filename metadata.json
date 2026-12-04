@@ -1,109 +1,91 @@
 {
   "name": "Umkhuseli: The Protector",
   "alias": "Sankofa Safe",
-  "version": "2.5.0",
-  "latestCommercialVersion": "2.6.0",
+  "version": "2.6.2",
+  "latestCommercialVersion": "2.6.2",
+  "androidVersionCode": 6,
+  "hackathonBaselineVersion": "2.5.0",
+  "releaseDisposition": "Hold (M1 commercial hardening & UAT validation in progress; see docs/COMMERCIAL_RELEASE_EVIDENCE.md)",
   "organization": {
     "name": "Sankofa Digital Studio",
     "leadArchitect": "Ntula Otto Thoso (@OhhttooeXCIV)",
     "email": "thosontula@gmail.com",
     "headquarters": "Johannesburg, South Africa"
   },
-  "description": "An institutional-grade, low-data, dual-persona Android & Web GBV emergency safety shield and court-admissible legal evidence vault for South Africa, disguised as an innocuous municipal prepaid electricity calculator and African cultural proverbs launcher.",
+  "description": "Discreet, low-data Android and PWA safety platform for South Africa, with encrypted local records, offline support resources, and configurable emergency workflows.",
   "repositories": {
-    "publicEvaluation": {
+    "commercial": {
       "type": "git",
-      "url": "https://github.com/OhhttooeXCIV/Umkhuseli_The_Protector.git",
-      "purpose": "First National Bank App of the Year 2026 (FNB AOTY 2026) Hackathon Evaluation",
-      "status": "Public for 14-Day Evaluation Window (Terminal Baseline: v2.5.0)"
+      "url": "https://github.com/Sankofa-Digital-Studio/Umk_Commercial.git",
+      "visibility": "public",
+      "purpose": "Active Sankofa Digital Studio commercial continuation and hardening (v2.6.0+)",
+      "status": "Active (v2.6.2)"
     },
-    "privateCommercial": {
+    "hackathonBaseline": {
       "type": "git",
       "url": "https://github.com/Sankofa-Digital-Studio/Umkhuseli_The_Protector.git",
-      "purpose": "Sankofa Digital Enterprise Platform, Commercial Licensing & Telecom Integrations",
-      "status": "Private & Proprietary (Active Continuation: v2.6.0+)"
+      "purpose": "Historical FNB App of the Year 2026 (FNB AOTY 2026) Hackathon Evaluation Baseline",
+      "status": "Frozen baseline at v2.5.0 (FNB_AOTY_2026_MVP)"
     }
   },
-  "homepage": "https://github.com/OhhttooeXCIV/Umkhuseli_The_Protector#readme",
-  "license": "Apache-2.0 (Hackathon Evaluation) / Proprietary Commercial (Sankofa Digital Studio)",
+  "homepage": "https://ishekomberera.vercel.app",
+  "documentation": "https://github.com/Sankofa-Digital-Studio/Umk_Commercial/blob/main/docs/README.md",
+  "license": "Apache-2.0",
   "author": "Sankofa Digital Studio",
-  "investorMetadata": {
-    "sector": "Public Safety Infrastructure / CivicTech / LegalTech / FemTech",
-    "stage": "Production-Ready MVP (v2.5.0) / Enterprise Commercialization (v2.6.0)",
-    "targetAddressableMarket": {
-      "primary": "South Africa (18.2M women & vulnerable persons facing 5x global femicide rate)",
-      "secondary": "SADC Region (85M+ population facing data poverty and intermittent electrical grids)",
-      "enterprise": "Universities, Municipalities, Corporate Lone-Worker Fleet Operators, Private Security Providers"
-    },
-    "revenueModel": [
-      "Public Sector Social Development Grants (DSD, Solidarity Fund)",
-      "Corporate Social Investment (CSI) Partnerships (Financial institutions, Telecoms)",
-      "Enterprise White-Label Licensing (University campus safety, private security dispatch fleets)",
-      "Reverse-Billed Direct Carrier Billing (VAS Zero-Rated Aggregation)"
-    ],
-    "defensibilityMoat": [
-      "Proprietary 0-millisecond atomic memory sanitization engine",
-      "Contemporaneous ECTA Section 15 cryptographic hash chain court evidence generator",
-      "Authentic Eskom & municipal STS prepaid electricity meter disguise (unparalleled domestic plausibility)",
-      "Duress PIN 9999 STS Error 30 terminal emulation with silent distress telemetry",
-      "Stage 6 loadshedding cellular blackout failover cascade"
-    ]
-  },
-  "statutoryCompliance": [
+  "statutoryAlignment": [
     {
       "act": "Protection of Personal Information Act (POPIA Act 4 of 2013)",
       "sections": ["Section 26 (Special Personal Information)", "Section 14 (Retention Limitation)"],
-      "status": "Fully Compliant (Local-First Zero-Knowledge Architecture, Zero Third-Party Trackers)"
+      "status": "Aligned by design (local-first storage, user-scoped Supabase RLS, zero ad trackers); formal independent legal review tracked under M1/M2"
     },
     {
       "act": "Domestic Violence Act (Act 116 of 1998 as amended by Act 14 of 2021)",
       "sections": ["Form 2 (Application for Protection Order)", "Section 4(2) Safe Address Shielding"],
-      "status": "Fully Compliant (Dynamic statutory court affidavit compilation)"
+      "status": "Structured court-preparation export aid; reconciliation against current DoJ&CD forms tracked in Issue #46"
     },
     {
       "act": "Electronic Communications and Transactions Act (ECTA Act 25 of 2002)",
       "sections": ["Section 15 (Admissibility and Evidential Weight of Data Messages)"],
-      "status": "Fully Compliant (SHA-256 recursive cryptographic chaining & timestamped audit trails)"
+      "status": "SHA-256 hash-chaining and audit-trail support; corroboration aid only, not a guarantee of judicial admissibility"
     }
   ],
   "technicalStack": {
-    "mobile": "Native Android 15 (Kotlin 2.1.0, Jetpack Compose, Room SQLite, AndroidKeyStore StrongBox HSM)",
-    "web": "Progressive Web App (React 18, TypeScript 5.3, Tailwind CSS, Vite 5, SubtleCrypto AES-256-GCM, Dexie.js)",
-    "cloud": "Supabase PostgreSQL with Row-Level Security (RLS) & Serverless Vercel Edge Functions",
-    "aiEngine": "Google AI Studio (Gemini 2.5 Flash API with strict JSON schema and client-side PII scrubbing)",
-    "testCoverage": {
-      "web": "193/193 Automated Tests Passing (28 Suites in Vitest)",
-      "android": "100% JVM & Robolectric Unit Tests Passing"
+    "mobile": "Native Android (Kotlin, Jetpack Compose, Room SQLite, AndroidKeyStore StrongBox/TEE, compileSdk/targetSdk 36, minSdk 24)",
+    "web": "Progressive Web App (React 18, TypeScript 5.3, Tailwind CSS 3, Vite 7, vite-plugin-pwa 2, SubtleCrypto AES-256-GCM)",
+    "cloud": "Supabase PostgreSQL with Row-Level Security (RLS), anonymous device auth, and optional Edge Functions; Vercel Web hosting",
+    "aiEngine": "Optional server-side/SDK Gemini integration (client-side PII minimization required)",
+    "verification": {
+      "web": "262 automated tests across 35 Vitest 4 suites (CI verified on main)",
+      "android": "12 JVM & Robolectric test suites (CI verified on main)",
+      "webSecurityAudit": "0 production dependency vulnerabilities; 4 moderate dev/build-tool findings tracked in Issue #42"
     }
   },
   "keywords": [
-    "sankofa-digital",
-    "umkhuseli-protector",
+    "android",
+    "civic-tech",
+    "domestic-violence",
+    "encrypted-storage",
+    "femtech",
+    "gbv",
+    "gbv-awareness",
+    "gbv-digital-safety",
+    "gbv-directory",
+    "gender-based-violence",
+    "kotlin",
+    "offline-first",
+    "privacy",
+    "progressive-web-app",
+    "react",
     "south-africa",
-    "fnb-aoty-2026",
-    "gbv-response-system",
-    "intimate-partner-violence",
-    "popia-compliant",
-    "ecta-section-15",
-    "form-2-protection-order",
-    "thuthuzela-care-centres",
-    "prepaid-electricity-decoy",
-    "duress-pin-9999",
-    "sts-error-30",
-    "aes-256-gcm",
-    "strongbox-hsm",
-    "zero-airtime-ussd",
-    "loadshedding-resilient",
-    "civictech",
-    "legaltech",
-    "femtech"
+    "typescript"
   ],
   "requestFramePermissions": [],
   "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API",
+    "MAJOR_CAPABILITY_CHAMELEON_MULTI_FACADE_ROUTING",
     "MAJOR_CAPABILITY_CLIENT_SIDE_AES_256_GCM",
-    "MAJOR_CAPABILITY_ZERO_TRACE_MEMORY_SCRUB",
+    "MAJOR_CAPABILITY_RAPID_EXIT_MEMORY_SCRUB",
     "MAJOR_CAPABILITY_OFFLINE_TCC_NAVIGATION",
+    "MAJOR_CAPABILITY_DOZE_RESILIENT_SOS_OUTBOX",
     "MAJOR_CAPABILITY_ECTA_SECTION_15_HASH_CHAINING"
   ]
 }

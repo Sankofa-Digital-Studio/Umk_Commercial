@@ -19,7 +19,7 @@ Closes #
 - [ ] Android unit tests pass (`./gradlew testDebugUnitTest`), if applicable
 - [ ] Android debug build passes (`./gradlew assembleDebug`), if applicable
 - [ ] Primary flow and relevant denied-permission, offline, timeout, and failure paths were checked
-- [ ] Documentation was updated for changed behavior, prerequisites, or limitations
+- [ ] Documentation and `CHANGELOG.md` were updated for changed behavior, versions, prerequisites, or limitations
 
 ## Safety review
 
