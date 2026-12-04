@@ -640,7 +640,7 @@ fun Step2GuardiansView(
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
                     Text(
-                        text = "ICE CONTACTS (${guardians.size} of 3 recommended)",
+                        text = "DRAFT ICE CONTACTS (${guardians.size} of 3 recommended)",
                         color = Color(0xFF38BDF8),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold

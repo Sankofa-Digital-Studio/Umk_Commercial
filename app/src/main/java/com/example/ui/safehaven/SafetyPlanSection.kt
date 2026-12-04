@@ -222,7 +222,7 @@ fun SafetyPlanSection(
                             )
                         }
                         Text(
-                            text = "South African GBV protection guidelines advise configuring 5 verified In Case of Emergency contacts. Each contact receives 72-hour live beacons, mobile alerts, and social channel dispatch.",
+                            text = "Add trusted people who have agreed to be emergency contacts. Three contacts are recommended.",
                             style = MaterialTheme.typography.bodySmall.copy(color = TextSecondary)
                         )
                         Button(
