@@ -1,9 +1,12 @@
 # Umkhuseli: The Protector (Sankofa Safe)
-## Comprehensive Project Documentation, FNBAOTY Alignment & Deliverables
+## Historical Hackathon Deliverables Archive (`v2.4.0`–`v2.5.0` Baseline)
 
-> **Target Version:** 2.4.0-PROD | **Hackathon MVP Baseline:** 5 Definitive Core Features  
-> **Ecosystem:** Android Native (API 24 to 36), Web PWA & iOS Safari (Vercel SPA), Supabase Zero-Knowledge E2EE  
-> **Legal Framework:** South African POPIA (Act 4 of 2013), Domestic Violence Act (Act 116 of 1998 / Act 14 of 2021), Electronic Communications and Transactions Act (ECTA 25 of 2002, Section 15)
+> [!NOTE]
+> **Commercial Continuation Notice (`v2.6.2`)**: This document preserves the FNB App of the Year 2026 (`v2.4.0`–`v2.5.0`) hackathon deliverables record and mentor-feedback alignment. For current `v2.6.2` commercial status, active release evidence, onboarding architecture, and live GitHub milestones, see [`README.md`](README.md), [`docs/README.md`](docs/README.md), [`docs/COMMERCIAL_RELEASE_EVIDENCE.md`](docs/COMMERCIAL_RELEASE_EVIDENCE.md), and [`RELEASE_LOG.md`](RELEASE_LOG.md).
+
+> **Archived Baseline Version:** `v2.4.0` – `v2.5.0` (`FNB_AOTY_2026_MVP`) | **Hackathon MVP Scope:** 5 Definitive Core Features  
+> **Ecosystem:** Android Native (API 24 to 36), Web PWA & iOS Safari (Vercel SPA), Supabase RLS  
+> **Legal Framework Referenced:** South African POPIA (Act 4 of 2013), Domestic Violence Act (Act 116 of 1998 / Act 14 of 2021), Electronic Communications and Transactions Act (ECTA 25 of 2002, Section 15)
 
 ---
 
