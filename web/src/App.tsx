@@ -26,6 +26,7 @@ import { isPanicExitSuppressed } from "./services/notificationSafetyManager";
 import { requestPersistentStorage } from "./services/storagePersistence";
 import { applyTheme, getInitialTheme } from "./services/themeManager";
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import { Analytics } from '@vercel/analytics/react';
 import { getCachedLiveLocation } from "./services/liveLocationService";
 export const App: React.FC = () => {
   const [mode, setMode] = useState<"DECOY_CALCULATOR" | "SAFE_HAVEN" | "GUARDIAN_TRACKER">(() => {
@@ -422,6 +423,7 @@ export const App: React.FC = () => {
         />
       )}
     <SpeedInsights />
+    <Analytics />
 	</div>
   );
 };
