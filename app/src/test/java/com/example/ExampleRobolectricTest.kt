@@ -11,7 +11,6 @@ import com.example.data.repository.SafetyResourcesRepository
 import com.example.data.repository.ThuthuzelaRepository
 import com.example.service.EmergencyDispatchHelper
 import com.example.service.EmergencyService
-import com.example.service.VaultEncryptionHelper
 import com.example.ui.viewmodel.SafetySignalState
 import com.example.ui.viewmodel.SafetyTriggerViewModel
 import kotlinx.coroutines.Dispatchers
@@ -122,7 +121,7 @@ class ExampleRobolectricTest {
 
     @Test
     fun `vault encryption helper encrypts and decrypts sensitive incident notes`() {
-        val helper = VaultEncryptionHelper()
+        val helper = testVaultEncryption()
         val sensitiveStatement = "Confidential domestic abuse statement and J88 medical report details."
 
         val encrypted = helper.encrypt(sensitiveStatement)
