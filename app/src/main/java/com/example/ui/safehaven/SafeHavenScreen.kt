@@ -78,6 +78,8 @@ fun SafeHavenScreen(
     tccSearchQuery: String,
     onTccSearchQueryChange: (String) -> Unit,
     incidents: List<IncidentEntity>,
+    unavailableVaultRecords: Int = 0,
+    vaultSaveError: String? = null,
     onOpenAddIncidentModal: () -> Unit,
     onDeleteIncident: (IncidentEntity) -> Unit,
     onExportSummary: () -> Unit,
@@ -93,7 +95,7 @@ fun SafeHavenScreen(
         witnesses: String,
         policeObNumber: String
     ) -> Unit,
-    exportedSummary: String?,
+    showVaultExport: Boolean,
     onDismissExportDialog: () -> Unit,
     guardians: List<GuardianEntity>,
     onOpenAddGuardianModal: () -> Unit,
@@ -285,6 +287,8 @@ fun SafeHavenScreen(
                         } else {
                             EvidenceVaultSection(
                                 incidents = incidents,
+                                unavailableRecords = unavailableVaultRecords,
+                                saveError = vaultSaveError,
                                 isVaultUnlocked = isVaultUnlocked,
                                 onTriggerBiometricAuth = onTriggerBiometricAuth,
                                 onLockVault = onLockVault,
@@ -294,7 +298,7 @@ fun SafeHavenScreen(
                                 showAddModal = showAddIncidentModal,
                                 onCloseAddModal = onCloseAddIncidentModal,
                                 onSaveIncident = onSaveIncident,
-                                exportedSummary = exportedSummary,
+                                showVaultExport = showVaultExport,
                                 onDismissExportDialog = onDismissExportDialog,
                                 userProfile = userProfile,
                                 onSaveUserProfile = onSaveUserProfile

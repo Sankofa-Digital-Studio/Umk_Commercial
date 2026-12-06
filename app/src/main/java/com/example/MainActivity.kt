@@ -6,7 +6,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.biometric.BiometricPrompt
+import com.example.service.BiometricAuthManager
+import com.example.service.BiometricStatus
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -83,24 +84,20 @@ class MainActivity : FragmentActivity() {
     }
 
     private fun launchBiometricPrompt(
-        biometricAuthManager: com.example.service.BiometricAuthManager,
+        biometricAuthManager: BiometricAuthManager,
         viewModel: SankofaViewModel
     ) {
+        if (biometricAuthManager.checkBiometricAvailability() != BiometricStatus.Available) {
+            viewModel.onVaultAuthenticationError()
+            return
+        }
         biometricAuthManager.promptBiometricAuth(
             activity = this,
             title = "Unlock Evidence Vault",
             subtitle = "Biometric Authentication Required",
             description = "Authenticate with Fingerprint, Face, or Device PIN to decrypt and access confidential domestic abuse evidence.",
             onSuccess = { viewModel.unlockVaultBiometrically() },
-            onError = { errorCode, _ ->
-                if (errorCode == BiometricPrompt.ERROR_NO_BIOMETRICS ||
-                    errorCode == BiometricPrompt.ERROR_HW_NOT_PRESENT ||
-                    errorCode == BiometricPrompt.ERROR_HW_UNAVAILABLE
-                ) {
-                    // Fallback: grant access when no biometric hardware is enrolled
-                    viewModel.unlockVaultBiometrically()
-                }
-            },
+            onError = { _, _ -> viewModel.onVaultAuthenticationError() },
             onFailed = { /* Biometric mismatch — user must retry */ }
         )
     }
@@ -123,11 +120,12 @@ fun SankofaRootApp(
     val isSirenActive by viewModel.isSirenActive.collectAsStateWithLifecycle()
     val isVaultUnlocked by viewModel.isVaultBiometricallyUnlocked.collectAsStateWithLifecycle()
     val showPinModal by viewModel.showPinModal.collectAsStateWithLifecycle()
-    val incidents by viewModel.incidents.collectAsStateWithLifecycle()
+    val vaultRecords by viewModel.vaultRecords.collectAsStateWithLifecycle()
+    val vaultSaveError by viewModel.vaultSaveError.collectAsStateWithLifecycle()
     val guardians by viewModel.guardians.collectAsStateWithLifecycle()
     val showAddIncidentModal by viewModel.showNewIncidentModal.collectAsStateWithLifecycle()
     val showAddGuardianModal by viewModel.showNewGuardianModal.collectAsStateWithLifecycle()
-    val exportedSummary by viewModel.exportedSummary.collectAsStateWithLifecycle()
+    val showVaultExport by viewModel.showVaultExport.collectAsStateWithLifecycle()
     val statusNotification by viewModel.statusNotification.collectAsStateWithLifecycle()
     val safetySignalState by safetyTriggerViewModel.signalState.collectAsStateWithLifecycle()
     val userProfile by viewModel.userProfile.collectAsStateWithLifecycle()
@@ -175,7 +173,9 @@ fun SankofaRootApp(
                         onSelectProvince = { viewModel.setProvinceFilter(it) },
                         tccSearchQuery = tccSearchQuery,
                         onTccSearchQueryChange = { viewModel.setTccSearchQuery(it) },
-                        incidents = incidents,
+                        incidents = vaultRecords?.incidents.orEmpty(),
+                        unavailableVaultRecords = vaultRecords?.unavailable ?: 0,
+                        vaultSaveError = vaultSaveError,
                         onOpenAddIncidentModal = { viewModel.openNewIncidentModal() },
                         onDeleteIncident = { viewModel.deleteIncident(it) },
                         onExportSummary = { viewModel.exportProtectionOrderSummary() },
@@ -184,7 +184,7 @@ fun SankofaRootApp(
                         onSaveIncident = { type, sev, perp, loc, desc, inj, wit, ob ->
                             viewModel.saveIncident(type, sev, perp, loc, desc, inj, wit, ob)
                         },
-                        exportedSummary = exportedSummary,
+                        showVaultExport = showVaultExport,
                         onDismissExportDialog = { viewModel.dismissExportDialog() },
                         guardians = guardians,
                         onOpenAddGuardianModal = { viewModel.openNewGuardianModal() },
