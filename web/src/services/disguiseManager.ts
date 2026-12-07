@@ -20,8 +20,9 @@ export interface DisguiseMetadata {
 }
 
 export const PUBLIC_FACING_DOMAIN = 'ishekomberera.vercel.app';
-export const DISGUISE_STORAGE_KEY = 'umkhuseli_active_disguise';
-export const DISGUISE_EVENT_NAME = 'umkhuseli_disguise_change';
+export const DISGUISE_STORAGE_KEY = 'pcalc_display_profile';
+export const LEGACY_DISGUISE_STORAGE_KEY = 'umkhuseli_active_disguise';
+export const DISGUISE_EVENT_NAME = 'pcalc_display_profile_change';
 export const DISGUISE_SEQUENCE_MAP: Readonly<Record<string, DisguiseType>> = {
   '8421': 'MUNICIPAL_PREPAID',
   '8422': 'MUSIC_PLAYER',
@@ -96,6 +97,12 @@ export function getActiveDisguise(): DisguiseType {
       const stored = window.localStorage.getItem(DISGUISE_STORAGE_KEY);
       if (stored && VALID_DISGUISES.has(stored)) {
         return stored as DisguiseType;
+      }
+      const legacy = window.localStorage.getItem(LEGACY_DISGUISE_STORAGE_KEY);
+      if (legacy && VALID_DISGUISES.has(legacy)) {
+        window.localStorage.setItem(DISGUISE_STORAGE_KEY, legacy);
+        window.localStorage.removeItem(LEGACY_DISGUISE_STORAGE_KEY);
+        return legacy as DisguiseType;
       }
     } catch {
       // Ignore private browsing / sandbox restrictions

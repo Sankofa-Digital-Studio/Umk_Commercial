@@ -21,19 +21,31 @@ export default defineConfig({
         theme_color: '#0F172A',
         background_color: '#0F172A',
         display: 'standalone',
-        orientation: 'portrait',
+        orientation: 'any',
         icons: [
           {
             src: '/pwa-192x192.png',
             sizes: '192x192',
             type: 'image/png',
-            purpose: 'any maskable'
+            purpose: 'any'
+          },
+          {
+            src: '/pwa-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'maskable'
           },
           {
             src: '/pwa-512x512.png',
             sizes: '512x512',
             type: 'image/png',
-            purpose: 'any maskable'
+            purpose: 'any'
+          },
+          {
+            src: '/pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable'
           },
           {
             src: '/apple-touch-icon.png',
@@ -46,14 +58,14 @@ export default defineConfig({
             name: 'Municipal Meter Diagnostic',
             short_name: 'Diagnostic',
             description: 'Execute automated prepaid meter connectivity and verification check',
-            url: '/?action=covert_sos',
+            url: '/?diag=meter-sync',
             icons: [{ src: '/pwa-192x192.png', sizes: '192x192' }]
           },
           {
             name: 'Municipal Technical Support',
             short_name: 'Support',
             description: 'Priority municipal technical service and query dispatch',
-            url: '/?action=distress_hotline',
+            url: '/?diag=support-desk',
             icons: [{ src: '/pwa-192x192.png', sizes: '192x192' }]
           }
         ]

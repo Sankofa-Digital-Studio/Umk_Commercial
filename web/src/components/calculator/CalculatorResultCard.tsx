@@ -14,6 +14,7 @@ interface CalculatorResultCardProps {
   result: DecoyResult;
   selectedMuni: MunicipalityTariff;
   amount: string;
+  displayAmount?: string;
   tokenCopied: boolean;
   onCopyToken: (token: string) => void;
   onReset: () => void;
@@ -24,6 +25,7 @@ export const CalculatorResultCard: React.FC<CalculatorResultCardProps> = ({
   result,
   selectedMuni,
   amount,
+  displayAmount,
   tokenCopied,
   onCopyToken,
   onReset,
@@ -65,7 +67,7 @@ export const CalculatorResultCard: React.FC<CalculatorResultCardProps> = ({
           onClick={onReset}
           title="Clear and recalculate"
           aria-label="Clear and recalculate"
-          className="p-2 min-w-[36px] min-h-[36px] text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white transition-colors rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center cursor-pointer"
+          className="p-2 min-w-[44px] min-h-[44px] text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white transition-colors rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
         </button>
@@ -87,7 +89,7 @@ export const CalculatorResultCard: React.FC<CalculatorResultCardProps> = ({
             ["Tariff Rate", `R${selectedMuni.ratePerKwh.toFixed(2)} / kWh`],
             ["VAT (15% included)", `R${result.vat.toFixed(2)}`],
             ["Net Electricity Value", `R${result.net.toFixed(2)}`],
-            ["Purchase Amount", `R${amount}`],
+            ["Purchase Amount", `R${displayAmount ?? amount}`],
           ].map(([label, val]) => (
             <div key={label} className="flex justify-between items-center px-3 py-2">
               <span className="text-slate-800 dark:text-slate-200 font-medium">{label}</span>
@@ -110,7 +112,7 @@ export const CalculatorResultCard: React.FC<CalculatorResultCardProps> = ({
             <button
               type="button"
               onClick={() => onCopyToken(result.token)}
-              className="text-slate-300 hover:text-sky-300 transition-colors flex items-center gap-1 text-[11px] font-bold p-1 rounded cursor-pointer"
+              className="text-slate-300 hover:text-sky-300 transition-colors flex items-center gap-1 text-[11px] font-bold px-2.5 py-2 min-w-[44px] min-h-[44px] rounded-lg cursor-pointer"
               title="Copy token"
               aria-label="Copy STS token"
             >

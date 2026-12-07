@@ -118,7 +118,17 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
   const [index, setIndex] = useState(0);
   const [isFading, setIsFading] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const [dontShowAgain, setDontShowAgain] = useState(false);
+  const [dontShowAgain, setDontShowAgain] = useState(true);
+
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        handleDismiss();
+      }
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [dontShowAgain]);
 
   useEffect(() => {
     if (isPaused) return;
@@ -146,9 +156,7 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
       }
     }
     setIsFading(true);
-    setTimeout(() => {
-      if (onComplete) onComplete();
-    }, 400);
+    if (onComplete) onComplete();
   };
 
   const handleNext = (e: React.MouseEvent) => {

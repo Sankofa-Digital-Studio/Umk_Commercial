@@ -91,6 +91,7 @@ export const SafeHavenDashboard: React.FC<Props> = ({
 
   const [activeTab, setActiveTab] = useState<"sos" | "tcc" | "vault" | "plan" | "feedback">(() => {
     if (initialTab) return initialTab;
+    if (entrySource === "shortcut") return "sos";
     if (typeof process !== "undefined" && process.env?.NODE_ENV === "test") {
       return "sos";
     }
@@ -226,7 +227,7 @@ export const SafeHavenDashboard: React.FC<Props> = ({
           ...prev,
           storage: persisted ? "persisted" : "not_persisted",
         }));
-        showToast(
+        handleShowToast(
           persisted ? "success" : "warning",
           "Storage Persistence",
           persisted ? "Vault durable storage granted." : "Storage not persisted."
@@ -243,7 +244,7 @@ export const SafeHavenDashboard: React.FC<Props> = ({
       try {
         const res = await Notification.requestPermission();
         setPermissionsStatus((prev) => ({ ...prev, notifications: res as any }));
-        showToast(
+        handleShowToast(
           res === "granted" ? "success" : "info",
           "Notifications",
           res === "granted" ? "Emergency push alerts enabled." : "Notifications prompt pending."

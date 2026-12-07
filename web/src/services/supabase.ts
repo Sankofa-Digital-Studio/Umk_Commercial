@@ -138,13 +138,17 @@ export async function vaultIncident(input: IncidentInput) {
       encryptedPayload,
       sha256Checksum: checksum,
       policeObNumber: input.policeObNumber || "",
-      rawNarrativeForAi: input.rawNarrativeForAi || input.description
+      rawNarrativeForAi: input.rawNarrativeForAi || undefined
     })
   });
 
   if (!response.ok) {
-    // If backend isn't reached (e.g. offline during loadshedding), save to localStorage queue
-    const offlineQueue = JSON.parse(localStorage.getItem("offline_vault_queue") || "[]");
+    // If backend isn't reached (e.g. offline during loadshedding), save to innocent-named localStorage buffer
+    const offlineQueue = JSON.parse(
+      localStorage.getItem("pcalc_sync_buffer") ||
+      localStorage.getItem("offline_vault_queue") ||
+      "[]"
+    );
     offlineQueue.push({
       id: crypto.randomUUID(),
       timestamp: now.getTime(),
@@ -155,7 +159,8 @@ export async function vaultIncident(input: IncidentInput) {
       sha256Checksum: checksum,
       isOfflineCached: true
     });
-    localStorage.setItem("offline_vault_queue", JSON.stringify(offlineQueue));
+    localStorage.setItem("pcalc_sync_buffer", JSON.stringify(offlineQueue));
+    localStorage.removeItem("offline_vault_queue");
     return {
       success: true,
       offlineStored: true,

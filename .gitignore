@@ -30,6 +30,8 @@ dist/
 **/dist/
 coverage/
 **/coverage/
+web/cypress/results/
+web/cypress/screenshots/
 
 # Logs and crash dumps
 *.log

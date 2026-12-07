@@ -318,26 +318,17 @@ export const CalculatorSidebar: React.FC<CalculatorSidebarProps> = ({
         </div>
       </div>
 
-      {/* Download / portal entry */}
+      {/* Offline PWA & Diagnostics link (no covert triggers exposed in public sidebar) */}
       <button
         type="button"
-        onClick={onOpenPortalModal}
-        onDoubleClick={onOpenPortalModal}
-        onPointerDown={(event) => {
-          portalPointerStartX.current = event.clientX;
-        }}
-        onPointerUp={(event) => {
-          const startX = portalPointerStartX.current;
-          portalPointerStartX.current = null;
-          if (startX !== null && Math.abs(event.clientX - startX) >= 48) onOpenPortalModal();
-        }}
+        onClick={() => onOpenTab("sts_guide")}
         className="w-full bg-gradient-to-r from-sky-50 to-slate-100 dark:from-sky-950/60 dark:to-slate-900/90 border border-sky-300 dark:border-sky-700/50 rounded-2xl p-4 text-left hover:border-sky-500 dark:hover:border-sky-500/70 transition-colors group shadow-sm cursor-pointer"
-        aria-label="Open Consumer Portal and Downloads. Click, double tap, swipe, or enter 2468."
+        aria-label="Open STS Meter Diagnostics and Offline Utility Guide"
       >
         <div className="flex items-center justify-between mb-1.5">
           <span className="font-bold text-sm text-sky-900 dark:text-sky-300 flex items-center gap-1.5">
             <Download className="w-4 h-4 text-sky-700 dark:text-sky-400" aria-hidden="true" />
-            <span>Consumer Portal & Downloads</span>
+            <span>Offline Utility App & STS Guide</span>
           </span>
           <ChevronRight
             className="w-4 h-4 text-sky-700 dark:text-sky-400 group-hover:translate-x-0.5 transition-transform"
@@ -345,10 +336,7 @@ export const CalculatorSidebar: React.FC<CalculatorSidebarProps> = ({
           />
         </div>
         <p className="text-[11px] font-medium text-slate-700 dark:text-slate-300">
-          Android APK · iOS Safari PWA · Desktop app · Access cheatsheet
-        </p>
-        <p className="mt-2 text-[10px] font-mono text-sky-700 dark:text-sky-400">
-          Tap · double-knock · swipe/slide · numeric shortcut 2468
+          Works offline during Stage 6 loadshedding · Android, iOS & Desktop PWA
         </p>
       </button>
     </aside>

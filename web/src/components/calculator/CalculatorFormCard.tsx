@@ -52,6 +52,7 @@ export const CalculatorFormCard: React.FC<CalculatorFormCardProps> = ({
           <div className="relative">
             <select
               id="muniSelect"
+              aria-describedby="muni-tariff-hint"
               value={selectedMuni.name}
               onChange={(e) => {
                 const m = MUNICIPAL_TARIFFS.find((x) => x.name === e.target.value);
@@ -70,7 +71,10 @@ export const CalculatorFormCard: React.FC<CalculatorFormCardProps> = ({
               aria-hidden="true"
             />
           </div>
-          <p className="mt-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+          <p
+            id="muni-tariff-hint"
+            className="mt-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5"
+          >
             <Info className="w-3.5 h-3.5 inline-block text-slate-600 dark:text-slate-400" aria-hidden="true" />
             <span>
               Tariff: Block 1 (0–350 kWh) R{selectedMuni.block1.toFixed(2)}/kWh · Block 2 R
@@ -126,13 +130,13 @@ export const CalculatorFormCard: React.FC<CalculatorFormCardProps> = ({
           </div>
 
           {/* Quick presets */}
-          <div className="grid grid-cols-6 gap-2 mt-2.5">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-2.5">
             {["50", "100", "150", "200", "350", "500"].map((preset) => (
               <button
                 type="button"
                 key={preset}
                 onClick={() => onSelectPreset(preset)}
-                className={`py-2 min-h-[36px] text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                className={`py-2 min-h-[44px] text-xs font-bold rounded-lg border transition-all cursor-pointer ${
                   amount === preset
                     ? "bg-sky-700 border-sky-600 text-white shadow-md shadow-sky-700/20"
                     : "bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-950 dark:hover:text-white"

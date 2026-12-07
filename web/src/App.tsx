@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { MunicipalPrepaidCalculator } from "./components/MunicipalPrepaidCalculator";
 import { DailyDevotionalFacade } from "./components/DailyDevotionalFacade";
 import { CocoBongoMusicFacade } from "./components/CocoBongoMusicFacade";
@@ -6,10 +6,10 @@ import { AndroidLauncherFacade } from "./components/AndroidLauncherFacade";
 import { SafeHavenDashboard } from "./components/SafeHavenDashboard";
 import { GuardianTrackerView } from "./components/GuardianTrackerView";
 import { IosInstallGuideModal } from "./components/IosInstallGuideModal";
-import { SafetyBriefingLoader } from "./components/SafetyBriefingLoader";
 import { dispatchServerSos } from "./services/supabase";
 import { executeSilentDuressSos } from "./services/emergencySosService";
 import { clearVaultMemory } from "./services/encryptedVaultDb";
+import { getDeviceTelemetry } from "./services/deviceTelemetry";
 import {
   getActiveDisguise,
   getDisguiseFromSequence,
@@ -27,6 +27,8 @@ import { requestPersistentStorage } from "./services/storagePersistence";
 import { applyTheme, getInitialTheme } from "./services/themeManager";
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { getCachedLiveLocation } from "./services/liveLocationService";
+const SafetyBriefingLoader = lazy(() => import("./components/SafetyBriefingLoader"));
+
 export const App: React.FC = () => {
   const [mode, setMode] = useState<"DECOY_CALCULATOR" | "SAFE_HAVEN" | "GUARDIAN_TRACKER">(() => {
     if (typeof window !== "undefined") {
@@ -49,20 +51,8 @@ export const App: React.FC = () => {
   const facadeSequenceRef = useRef<string>("");
   const facadeSequenceTimerRef = useRef<number | null>(null);
 
-  // Safety briefing overlay state (blocking loader on landing showing distress codes)
-  const [showBriefing, setShowBriefing] = useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      // In automated test environments, avoid blocking assertions unless triggered
-      if (typeof process !== "undefined" && process.env?.NODE_ENV === "test") {
-        return false;
-      }
-      const seen =
-        localStorage.getItem("pcalc_briefing_seen") === "true" ||
-        localStorage.getItem("umkhuseli_safety_briefing_seen") === "true";
-      return !seen;
-    }
-    return false;
-  });
+  // Safety briefing is NEVER auto-opened on cold landing to prevent adversarial shoulder-surfing exposure.
+  const [showBriefing, setShowBriefing] = useState<boolean>(false);
 
   // Root Double-Tap Timing Reference
   const lastRootTapRef = useRef<number>(0);
@@ -77,23 +67,45 @@ export const App: React.FC = () => {
     applyTheme(getInitialTheme());
     requestPersistentStorage().catch(() => {});
 
-    // Handle installed PWA / APK quick-action shortcuts
+    // Scrub legacy identifiable briefing key if present from older builds
+    if (typeof window !== "undefined") {
+      try {
+        if (localStorage.getItem("umkhuseli_safety_briefing_seen")) {
+          localStorage.setItem("pcalc_briefing_seen", "true");
+          localStorage.removeItem("umkhuseli_safety_briefing_seen");
+        }
+      } catch {
+        /* ignore storage restriction */
+      }
+    }
+
+    // Handle installed PWA / APK quick-action shortcuts (innocent ?diag= params + legacy ?action= compatibility)
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const action = params.get("action");
-      if (action === "distress_hotline") {
+      const diag = params.get("diag");
+      if (diag === "support-desk" || action === "distress_hotline") {
         window.history.replaceState({}, document.title, window.location.pathname);
         setSafeHavenEntrySource("shortcut");
         setMode("SAFE_HAVEN");
-      } else if (action === "covert_sos") {
+      } else if (diag === "meter-sync" || action === "covert_sos") {
         window.history.replaceState({}, document.title, window.location.pathname);
         triggerTactileHapticPulse(100);
-        dispatchServerSos({
-          isDuress: true,
-          areaName: "Covert PWA Shortcut Distress Beacon",
-          batteryPercentage: 95,
-          deviceModel: "PWA Native Shortcut",
-        }).catch(() => {});
+        const cachedLoc = getCachedLiveLocation();
+        getDeviceTelemetry()
+          .then((tel) =>
+            dispatchServerSos({
+              isDuress: true,
+              areaName: cachedLoc?.areaName || "Covert PWA Shortcut Distress Beacon",
+              latitude: cachedLoc?.lat,
+              longitude: cachedLoc?.lng,
+              accuracy: cachedLoc?.accuracy,
+              batteryPercentage: tel.batteryLevel ?? undefined,
+              isCharging: tel.isCharging,
+              deviceModel: "PWA Native Shortcut",
+            })
+          )
+          .catch(() => {});
       }
     }
   }, []);
@@ -133,8 +145,8 @@ export const App: React.FC = () => {
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+      const target = event.target;
+      if (target instanceof Element && target.closest("input, textarea, select, [contenteditable='true']")) return;
       if (!/^\d$/.test(event.key)) return;
       facadeSequenceRef.current = `${facadeSequenceRef.current}${event.key}`.slice(-4);
       if (facadeSequenceTimerRef.current) window.clearTimeout(facadeSequenceTimerRef.current);
@@ -165,6 +177,15 @@ export const App: React.FC = () => {
     // 2. Memory Scrub: Increment key to force total teardown & zeroing of SafeHaven state, plus memory scrub in encryptedVaultDb
     setVaultSessionKey((prev) => prev + 1);
     clearVaultMemory();
+
+    // 2b. Scrub ephemeral distress/beacon traces from localStorage so adversary inspection finds zero evidence
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.removeItem("pcalc_last_beacon");
+      } catch {
+        /* ignore storage restriction */
+      }
+    }
 
     // 3. Clear active element focus to close on-screen mobile keyboard & unselect text
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
@@ -297,9 +318,9 @@ export const App: React.FC = () => {
     let channel: BroadcastChannel | null = null;
     if (typeof window !== "undefined" && "BroadcastChannel" in window) {
       try {
-        channel = new BroadcastChannel("pcalc_emergency_channel");
+        channel = new BroadcastChannel("pcalc_tariff_sync");
         channel.onmessage = (e) => {
-          if (e.data?.type === "BEACON_ACKNOWLEDGED") {
+          if (e.data?.type === "BEACON_ACKNOWLEDGED" || e.data?.type === "TARIFF_SYNC_ACK") {
             handleAckSignal();
           }
         };
@@ -331,11 +352,14 @@ export const App: React.FC = () => {
       area = "Duress Beacon (Android Launcher)";
     }
 
+    const cachedBefore = getCachedLiveLocation();
     // Immediately dispatch server SOS synchronously for zero-latency duress delivery and unit tests
     dispatchServerSos({
       isDuress: true,
-      areaName: area,
-      batteryPercentage: 90,
+      areaName: cachedBefore?.areaName || area,
+      latitude: cachedBefore?.lat,
+      longitude: cachedBefore?.lng,
+      accuracy: cachedBefore?.accuracy,
       deviceModel: "Covert Web Client"
     }).catch(() => {});
 
@@ -347,15 +371,23 @@ export const App: React.FC = () => {
 
       if (typeof localStorage !== "undefined") {
         const cachedLive = getCachedLiveLocation();
+        const resolvedLat =
+          report?.coordinates?.latitude && report.coordinates.latitude !== 0
+            ? report.coordinates.latitude
+            : cachedLive?.lat;
+        const resolvedLng =
+          report?.coordinates?.longitude && report.coordinates.longitude !== 0
+            ? report.coordinates.longitude
+            : cachedLive?.lng;
         const beaconData = {
           id: activeBeaconToken,
           token: activeBeaconToken,
           dispatchedAt: report?.dispatchedAt || new Date().toISOString(),
-          latitude: report?.coordinates?.latitude ?? (cachedLive ? cachedLive.lat : 0),
-          longitude: report?.coordinates?.longitude ?? (cachedLive ? cachedLive.lng : 0),
-          accuracyMeters: report?.coordinates?.accuracy ?? (cachedLive ? cachedLive.accuracy : 15),
+          latitude: resolvedLat,
+          longitude: resolvedLng,
+          accuracyMeters: report?.coordinates?.accuracy || cachedLive?.accuracy || undefined,
           areaName: report?.areaName || area,
-          batteryPercentage: report?.telemetry?.batteryPercentage ?? 90,
+          batteryPercentage: report?.telemetry?.batteryPercentage,
           isCharging: report?.telemetry?.isCharging ?? false,
         };
         localStorage.setItem("pcalc_last_beacon", JSON.stringify(beaconData));
@@ -399,9 +431,11 @@ export const App: React.FC = () => {
             />
           )}
 
-          {/* Blocking Safety Briefing Loader & Distress Codes Guide */}
+          {/* Safety Briefing Loader (never auto-rendered on cold landing; lazy chunk isolated) */}
           {showBriefing && (
-            <SafetyBriefingLoader onComplete={() => setShowBriefing(false)} />
+            <Suspense fallback={null}>
+              <SafetyBriefingLoader onComplete={() => setShowBriefing(false)} />
+            </Suspense>
           )}
 
           <IosInstallGuideModal />

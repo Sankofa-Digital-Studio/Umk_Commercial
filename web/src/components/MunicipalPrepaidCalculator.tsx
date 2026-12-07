@@ -156,7 +156,7 @@ export const MunicipalPrepaidCalculator: React.FC<Props> = ({
     }
 
     // Duress PIN — silent SOS beacon + authentic KRN2 Rollover Error 30 terminal display
-    if (cleanAmount === "9999" || cleanMeter.endsWith("9999") || cleanAmount === "30") {
+    if (cleanAmount === "9999" || cleanMeter.endsWith("9999")) {
       onDuressTrigger();
       setShowStsErrorModal(true);
       const calc = calculateMunicipalUnits(selectedMuni.id, 200);
@@ -233,7 +233,7 @@ export const MunicipalPrepaidCalculator: React.FC<Props> = ({
               <p className="mt-0.5 text-slate-600 dark:text-slate-300">
                 {liveLocation
                   ? `${selectedMuni.name} selected for ${liveLocation.province}; tariff and outage information now follows this detected area.`
-                  : "Allow device location to select the relevant municipality, tariff, water and outage information. No Johannesburg default is applied."}
+                  : "Using Eskom Direct national tariff until you choose a municipality or detect your supply area."}
               </p>
             </div>
           </div>
@@ -249,7 +249,11 @@ export const MunicipalPrepaidCalculator: React.FC<Props> = ({
       </section>
 
       {/* ── MAIN CONTENT WORKSPACE ── */}
-      <main className={`flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 grid grid-cols-1 ${isSidebarOpen ? "lg:grid-cols-[1fr_360px]" : "lg:grid-cols-[1fr_56px]"} gap-6`}>
+      <main
+        id="main-calculator"
+        tabIndex={-1}
+        className={`flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 grid grid-cols-1 ${isSidebarOpen ? "lg:grid-cols-[1fr_360px]" : "lg:grid-cols-[1fr_56px]"} gap-6`}
+      >
         <div className="space-y-4">
           {activeTab === "electricity" && (
             <>
@@ -295,6 +299,7 @@ export const MunicipalPrepaidCalculator: React.FC<Props> = ({
                   result={result}
                   selectedMuni={selectedMuni}
                   amount={amount}
+                  displayAmount={result.isDuress ? "200" : amount}
                   tokenCopied={tokenCopied}
                   onCopyToken={handleCopyToken}
                   onReset={handleReset}

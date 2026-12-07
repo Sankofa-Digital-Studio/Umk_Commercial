@@ -1,0 +1,64 @@
+name: bEtaMobiX QA & Stealth Release Gate
+
+on:
+  push:
+    branches: [main, uat, dev, "feat/**"]
+  pull_request:
+    branches: [main, uat, dev]
+
+jobs:
+  vitest-and-build:
+    name: Vitest (Unit, API, Routing, A11y, Security, QA) & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+      - name: Install web dependencies
+        run: npm --prefix web ci
+      - name: Run full Vitest suite
+        run: npm --prefix web test
+      - name: Build production bundle
+        run: npm --prefix web run build
+      - name: Upload built web artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: web/dist
+
+  cypress-multi-device-e2e:
+    name: Cypress Multi-Device PWA E2E (Android, iOS, Tablet, Desktop)
+    needs: vitest-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+      - name: Install web dependencies
+        run: npm --prefix web ci
+      - name: Download built web artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: web/dist
+      - name: Run Cypress E2E against vite preview
+        uses: cypress-io/github-action@v6
+        with:
+          working-directory: web
+          start: npm run preview -- --host 127.0.0.1 --port 4173
+          wait-on: http://127.0.0.1:4173
+          wait-on-timeout: 60
+      - name: Upload Cypress screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: web/cypress/screenshots

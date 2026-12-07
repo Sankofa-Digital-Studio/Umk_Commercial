@@ -55,33 +55,7 @@ export const CalculatorFooter: React.FC<CalculatorFooterProps> = ({
           <span aria-hidden="true">·</span>
           <span>IEC 62055-41 STS</span>
           <span aria-hidden="true">·</span>
-          {onOpenBriefing && (
-            <>
-              <button
-                type="button"
-                onClick={onOpenBriefing}
-                className="text-sky-800 dark:text-sky-300 hover:text-sky-950 dark:hover:text-sky-100 hover:underline font-semibold cursor-pointer"
-              >
-                Distress Numbers Guide
-              </button>
-              <span aria-hidden="true">·</span>
-            </>
-          )}
-          <button
-            type="button"
-            onClick={onOpenPortalModal}
-            className="text-sky-800 dark:text-sky-300 hover:text-sky-950 dark:hover:text-sky-100 underline decoration-sky-500 transition-colors font-semibold cursor-pointer"
-          >
-            Consumer Portal
-          </button>
-          <span aria-hidden="true">·</span>
-          <a
-            href="https://www.google.co.za"
-            className="text-slate-800 dark:text-slate-200 hover:text-rose-700 dark:hover:text-rose-400 transition-colors font-semibold"
-            title="Quick exit"
-          >
-            ⚡ Exit
-          </a>
+          <span>NERSA Tariff Schedule</span>
         </div>
       </div>
     </footer>

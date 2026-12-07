@@ -98,7 +98,6 @@ export function useCalculatorEnvironment() {
       getDeviceTelemetry().then(setTelemetry).catch(() => {});
     };
     updateTelemetry();
-    refreshLiveLocation();
 
     fetchLiveLoadshedding().then(setLoadshedding).catch(() => {});
     const loadsheddingInterval = setInterval(() => {
