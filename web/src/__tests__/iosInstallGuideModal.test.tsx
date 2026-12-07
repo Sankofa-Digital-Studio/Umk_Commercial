@@ -54,7 +54,7 @@ describe("IosInstallGuideModal Component", () => {
     fireEvent.click(closeBtn);
 
     expect(screen.queryByText("Install Prepaid Meter Tool")).not.toBeInTheDocument();
-    expect(localStorage.getItem("umkhuseli_ios_install_dismissed")).toBe("true");
+    expect(localStorage.getItem("pcalc_ios_install_dismissed")).toBe("true");
   });
 
   it("does not render when already installed as standalone PWA", () => {

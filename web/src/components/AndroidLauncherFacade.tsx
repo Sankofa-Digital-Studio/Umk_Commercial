@@ -282,30 +282,17 @@ export const AndroidLauncherFacade: React.FC<AndroidLauncherFacadeProps> = ({
             <span className="text-[11px] text-slate-300 font-medium">PowerCalc</span>
           </button>
 
-          {/* Coco Bongo */}
+          {/* Well of Christ · Kingsmen Player */}
           <button
             type="button"
             onClick={() => setActiveDisguise('MUSIC_PLAYER')}
-            aria-label="Open Coco Bongo"
+            aria-label="Open Kingsmen Player"
             className="flex flex-col items-center gap-1.5 focus:outline-none group active:scale-90 transition-transform"
           >
-            <div className="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-700 text-emerald-400 flex items-center justify-center shadow-lg">
+            <div className="w-14 h-14 rounded-2xl bg-slate-800 border border-amber-500/40 text-amber-400 flex items-center justify-center shadow-lg">
               <Music className="w-6 h-6" />
             </div>
-            <span className="text-[11px] text-slate-300 font-medium">Coco Bongo</span>
-          </button>
-
-          {/* Daily Bible */}
-          <button
-            type="button"
-            onClick={() => setActiveDisguise('DAILY_DEVOTIONAL')}
-            aria-label="Open Daily Bible"
-            className="flex flex-col items-center gap-1.5 focus:outline-none group active:scale-90 transition-transform"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-700 text-indigo-400 flex items-center justify-center shadow-lg">
-              <BookOpen className="w-6 h-6" />
-            </div>
-            <span className="text-[11px] text-slate-300 font-medium">Daily Bible</span>
+            <span className="text-[11px] text-slate-300 font-medium">Kingsmen</span>
           </button>
 
           {/* Maps (Covert Trigger Vector to Safe Haven) */}

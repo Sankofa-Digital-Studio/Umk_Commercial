@@ -37,7 +37,7 @@ describe("AndroidLauncherFacade Component (Face 4: Native Android Launcher)", ()
     expect(screen.getByLabelText("Open Phone")).toBeInTheDocument();
     expect(screen.getByLabelText("Open Messages")).toBeInTheDocument();
     expect(screen.getByLabelText("Open PowerCalc")).toBeInTheDocument();
-    expect(screen.getByLabelText("Open Daily Bible")).toBeInTheDocument();
+    expect(screen.getByLabelText("Open Kingsmen Player")).toBeInTheDocument();
     expect(screen.getByLabelText("Open Settings")).toBeInTheDocument();
   });
 
@@ -180,7 +180,7 @@ describe("AndroidLauncherFacade Component (Face 4: Native Android Launcher)", ()
       expect(setDisguiseSpy).toHaveBeenCalledWith("MUNICIPAL_PREPAID");
     });
 
-    it("switches disguise to DAILY_DEVOTIONAL when tapping Daily Bible icon", () => {
+    it("switches disguise to MUSIC_PLAYER when tapping Kingsmen Player icon", () => {
       const setDisguiseSpy = vi.spyOn(disguiseManager, "setActiveDisguise");
 
       render(
@@ -190,10 +190,10 @@ describe("AndroidLauncherFacade Component (Face 4: Native Android Launcher)", ()
         />
       );
 
-      const bibleApp = screen.getByLabelText(/Open Daily Bible/i);
-      fireEvent.click(bibleApp);
+      const kingsmenApp = screen.getByLabelText(/Open Kingsmen Player/i);
+      fireEvent.click(kingsmenApp);
 
-      expect(setDisguiseSpy).toHaveBeenCalledWith("DAILY_DEVOTIONAL");
+      expect(setDisguiseSpy).toHaveBeenCalledWith("MUSIC_PLAYER");
     });
 
     it("opens Settings modal and lists available chameleon disguises", () => {

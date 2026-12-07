@@ -27,23 +27,27 @@ describe("PWA Routing, Facade Query Params & Covert Shortcut Dispatch", () => {
     window.history.replaceState({}, "", "/");
   });
 
-  it("routes ?face=2 to Coco Bongo Beats music facade", () => {
+  it("routes ?face=2 to Well of Christ Kingsmen Player without PowerCalc onboarding", () => {
     window.history.replaceState({}, "", "/?face=2");
     render(<App />);
-    expect(screen.getByText(/Coco Bongo Beats/i)).toBeInTheDocument();
+    expect(screen.getByText("WELL OF CHRIST")).toBeInTheDocument();
+    expect(screen.getByText(/Kingsmen Player • Kingdom Fellowship Audio/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Install Prepaid Meter Tool/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Safety Briefing/i)).not.toBeInTheDocument();
   });
 
-  it("routes ?face=3 to Daily Verse SA devotional facade", () => {
+  it("defers ?face=3 safely back to PowerCalc SA default facade", () => {
     window.history.replaceState({}, "", "/?face=3");
     render(<App />);
-    expect(screen.getByText(/Daily Verse SA/i)).toBeInTheDocument();
+    expect(screen.getByText("Prepaid Electricity Portal")).toBeInTheDocument();
   });
 
-  it("routes ?face=4 to Ipkiss Android Launcher facade", () => {
+  it("routes ?face=4 to App Launcher facade without PowerCalc onboarding", () => {
     window.history.replaceState({}, "", "/?face=4");
     render(<App />);
     expect(screen.getByTestId("android-clock-widget")).toBeInTheDocument();
     expect(screen.getByPlaceholderText(/Search Google or type URL.../i)).toBeInTheDocument();
+    expect(screen.queryByText(/Install Prepaid Meter Tool/i)).not.toBeInTheDocument();
   });
 
   it("routes ?diag=support-desk directly to Safe Haven SOS tab and scrubs URL query string", () => {
@@ -78,12 +82,12 @@ describe("PWA Routing, Facade Query Params & Covert Shortcut Dispatch", () => {
     expect(screen.queryByText(/Safe Haven Active/i)).not.toBeInTheDocument();
   });
 
-  it("switches facades dynamically via 8421-8424 numeric keyboard sequences", () => {
+  it("switches facades dynamically via 8421, 8422, and 8424 numeric keyboard sequences", () => {
     render(<App />);
     expect(screen.getByText("Prepaid Electricity Portal")).toBeInTheDocument();
 
     ["8", "4", "2", "2"].forEach((key) => fireEvent.keyDown(window, { key }));
-    expect(screen.getByText(/Coco Bongo Beats/i)).toBeInTheDocument();
+    expect(screen.getByText("WELL OF CHRIST")).toBeInTheDocument();
 
     ["8", "4", "2", "1"].forEach((key) => fireEvent.keyDown(window, { key }));
     expect(screen.getByText("Prepaid Electricity Portal")).toBeInTheDocument();

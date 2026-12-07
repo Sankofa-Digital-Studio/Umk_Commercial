@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { MunicipalPrepaidCalculator } from "./components/MunicipalPrepaidCalculator";
-import { DailyDevotionalFacade } from "./components/DailyDevotionalFacade";
-import { CocoBongoMusicFacade } from "./components/CocoBongoMusicFacade";
+import { WellOfChristKingsmenPlayer } from "./components/WellOfChristKingsmenPlayer";
 import { AndroidLauncherFacade } from "./components/AndroidLauncherFacade";
 import { SafeHavenDashboard } from "./components/SafeHavenDashboard";
 import { GuardianTrackerView } from "./components/GuardianTrackerView";
@@ -110,7 +109,7 @@ export const App: React.FC = () => {
     }
   }, []);
 
-  // Subscribe to disguise facade changes
+  // Subscribe to disguise facade changes & URL navigation
   useEffect(() => {
     const handleDisguiseChange = (e: Event) => {
       const customEvent = e as CustomEvent<DisguiseType>;
@@ -120,11 +119,28 @@ export const App: React.FC = () => {
         window.history.replaceState({}, document.title, getDisguiseUrl(nextDisguise));
       }
     };
+    const handlePopState = () => {
+      setActiveDisguiseState(getActiveDisguise());
+    };
     window.addEventListener(DISGUISE_EVENT_NAME, handleDisguiseChange);
+    window.addEventListener("popstate", handlePopState);
     return () => {
       window.removeEventListener(DISGUISE_EVENT_NAME, handleDisguiseChange);
+      window.removeEventListener("popstate", handlePopState);
     };
   }, [mode]);
+
+  // Keep document title synchronized with the active public face
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (activeDisguise === "MUSIC_PLAYER") {
+      document.title = "Well of Christ - Kingsmen Player";
+    } else if (activeDisguise === "ANDROID_LAUNCHER") {
+      document.title = "App Launcher - Home";
+    } else {
+      document.title = "PowerCalc SA - Prepaid Electricity & Water Meter Portal";
+    }
+  }, [activeDisguise]);
 
   // Universal facade routing: 8421 PowerCalc, 8422 Music, 8423 Devotional, 8424 Launcher.
   // The sequence can be entered in any decoy input or typed while no control has focus.
@@ -344,12 +360,10 @@ export const App: React.FC = () => {
   const handleDuressTrigger = async () => {
     // Silent emergency dispatch triggered by Duress PIN 9999 / KRN2 Rollover terminal
     let area = "Duress Beacon (Prepaid Portal)";
-    if (activeDisguise === "DAILY_DEVOTIONAL") {
-      area = "Duress Beacon (Devotional Portal)";
-    } else if (activeDisguise === "MUSIC_PLAYER") {
-      area = "Duress Beacon (Coco Bongo Music)";
+    if (activeDisguise === "MUSIC_PLAYER") {
+      area = "Duress Beacon (Well of Christ Kingsmen Player)";
     } else if (activeDisguise === "ANDROID_LAUNCHER") {
-      area = "Duress Beacon (Android Launcher)";
+      area = "Duress Beacon (App Launcher)";
     }
 
     const cachedBefore = getCachedLiveLocation();
@@ -405,14 +419,8 @@ export const App: React.FC = () => {
     >
       {mode === "DECOY_CALCULATOR" && (
         <>
-          {activeDisguise === "DAILY_DEVOTIONAL" && (
-            <DailyDevotionalFacade
-              onUnlockSafeHaven={handleSafeHavenUnlock}
-              onDuressTrigger={handleDuressTrigger}
-            />
-          )}
           {activeDisguise === "MUSIC_PLAYER" && (
-            <CocoBongoMusicFacade
+            <WellOfChristKingsmenPlayer
               onUnlockSafeHaven={handleSafeHavenUnlock}
               onDuressTrigger={handleDuressTrigger}
             />
@@ -423,22 +431,24 @@ export const App: React.FC = () => {
               onDuressTrigger={handleDuressTrigger}
             />
           )}
-          {activeDisguise === "MUNICIPAL_PREPAID" && (
-            <MunicipalPrepaidCalculator
-              onUnlockSafeHaven={handleSafeHavenUnlock}
-              onDuressTrigger={handleDuressTrigger}
-              onOpenBriefing={() => setShowBriefing(true)}
-            />
-          )}
+          {activeDisguise !== "MUSIC_PLAYER" && activeDisguise !== "ANDROID_LAUNCHER" && (
+            <>
+              <MunicipalPrepaidCalculator
+                onUnlockSafeHaven={handleSafeHavenUnlock}
+                onDuressTrigger={handleDuressTrigger}
+                onOpenBriefing={() => setShowBriefing(true)}
+              />
 
-          {/* Safety Briefing Loader (never auto-rendered on cold landing; lazy chunk isolated) */}
-          {showBriefing && (
-            <Suspense fallback={null}>
-              <SafetyBriefingLoader onComplete={() => setShowBriefing(false)} />
-            </Suspense>
-          )}
+              {/* PowerCalc-only Onboarding & iOS Install Guide (never rendered on Kingsmen Player or App Launcher) */}
+              {showBriefing && (
+                <Suspense fallback={null}>
+                  <SafetyBriefingLoader onComplete={() => setShowBriefing(false)} />
+                </Suspense>
+              )}
 
-          <IosInstallGuideModal />
+              <IosInstallGuideModal />
+            </>
+          )}
         </>
       )}
       {mode === "SAFE_HAVEN" && (

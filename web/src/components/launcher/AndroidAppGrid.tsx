@@ -69,20 +69,13 @@ export const AndroidAppGrid: React.FC<AndroidAppGridProps> = ({
       },
     },
     {
-      id: "bible",
-      name: "Daily Bible",
-      icon: <BookOpen className="w-6 h-6 text-white" />,
-      bgGradient: "bg-indigo-600 shadow-indigo-600/25",
-      onClick: () => {
-        setActiveDisguise("DAILY_DEVOTIONAL");
-      },
-    },
-    {
       id: "music",
-      name: "Music",
-      icon: <Music className="w-6 h-6 text-white" />,
-      bgGradient: "bg-fuchsia-600 shadow-fuchsia-600/25",
-      onClick: () => onOpenMockApp("Music", "South African Hitlist: Amapiano Grooves Vol. 4 (Offline)"),
+      name: "Kingsmen",
+      icon: <Music className="w-6 h-6 text-amber-400" />,
+      bgGradient: "bg-slate-800 border border-amber-500/40 shadow-amber-500/15",
+      onClick: () => {
+        setActiveDisguise("MUSIC_PLAYER");
+      },
     },
     {
       id: "maps",

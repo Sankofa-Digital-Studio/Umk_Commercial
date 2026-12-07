@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import { Share, PlusSquare, X, Zap } from "lucide-react";
 import { isIosWebKit, isStandalonePwa } from "../services/iosStealthManager";
 
-const DISMISSED_STORAGE_KEY = "umkhuseli_ios_install_dismissed";
+const DISMISSED_STORAGE_KEY = "pcalc_ios_install_dismissed";
+const LEGACY_DISMISSED_STORAGE_KEY = "umkhuseli_ios_install_dismissed";
 
 export const IosInstallGuideModal: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,7 +14,9 @@ export const IosInstallGuideModal: React.FC = () => {
 
     const isIos = isIosWebKit();
     const isStandalone = isStandalonePwa();
-    const isDismissed = localStorage.getItem(DISMISSED_STORAGE_KEY) === "true";
+    const isDismissed =
+      localStorage.getItem(DISMISSED_STORAGE_KEY) === "true" ||
+      localStorage.getItem(LEGACY_DISMISSED_STORAGE_KEY) === "true";
 
     if (isIos && !isStandalone && !isDismissed) {
       // Delay display slightly so initial facade renders first
@@ -28,6 +31,7 @@ export const IosInstallGuideModal: React.FC = () => {
     setIsOpen(false);
     if (typeof localStorage !== "undefined") {
       localStorage.setItem(DISMISSED_STORAGE_KEY, "true");
+      localStorage.removeItem(LEGACY_DISMISSED_STORAGE_KEY);
     }
   };
 

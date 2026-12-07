@@ -22,27 +22,26 @@ describe('Chameleon Disguise Architecture - Disguise Manager', () => {
     expect(getActiveDisguise()).toBe('MUNICIPAL_PREPAID');
   });
 
-  it('sets and retrieves DAILY_DEVOTIONAL disguise accurately', () => {
+  it('defers DAILY_DEVOTIONAL safely back to MUNICIPAL_PREPAID', () => {
     const meta = setActiveDisguise('DAILY_DEVOTIONAL');
-    expect(meta.id).toBe('DAILY_DEVOTIONAL');
-    expect(meta.name).toBe('Daily Verse SA');
-    expect(localStorage.getItem(DISGUISE_STORAGE_KEY)).toBe('DAILY_DEVOTIONAL');
-    expect(getActiveDisguise()).toBe('DAILY_DEVOTIONAL');
+    expect(meta.id).toBe('MUNICIPAL_PREPAID');
+    expect(localStorage.getItem(DISGUISE_STORAGE_KEY)).toBe('MUNICIPAL_PREPAID');
+    expect(getActiveDisguise()).toBe('MUNICIPAL_PREPAID');
   });
 
-  it('sets and retrieves MUSIC_PLAYER (Coco Bongo Beats) disguise', () => {
+  it('sets and retrieves MUSIC_PLAYER (Well of Christ · Kingsmen Player) disguise', () => {
     const meta = setActiveDisguise('MUSIC_PLAYER');
     expect(meta.id).toBe('MUSIC_PLAYER');
-    expect(meta.name).toBe('Coco Bongo Beats');
-    expect(meta.title).toBe('Edge City Audio & Music');
+    expect(meta.name).toBe('Well of Christ · Kingsmen Player');
+    expect(meta.title).toBe('Kingsmen Kingdom Audio Player');
     expect(localStorage.getItem(DISGUISE_STORAGE_KEY)).toBe('MUSIC_PLAYER');
     expect(getActiveDisguise()).toBe('MUSIC_PLAYER');
   });
 
-  it('sets and retrieves ANDROID_LAUNCHER (Ipkiss Launcher) disguise', () => {
+  it('sets and retrieves ANDROID_LAUNCHER (App Launcher) disguise', () => {
     const meta = setActiveDisguise('ANDROID_LAUNCHER');
     expect(meta.id).toBe('ANDROID_LAUNCHER');
-    expect(meta.name).toBe('Ipkiss Launcher');
+    expect(meta.name).toBe('App Launcher');
     expect(meta.title).toBe('Minimalist Mobile Home');
     expect(localStorage.getItem(DISGUISE_STORAGE_KEY)).toBe('ANDROID_LAUNCHER');
     expect(getActiveDisguise()).toBe('ANDROID_LAUNCHER');
@@ -69,21 +68,16 @@ describe('Chameleon Disguise Architecture - Disguise Manager', () => {
     window.removeEventListener(DISGUISE_EVENT_NAME, handler);
   });
 
-  it('returns comprehensive metadata for all 4 facades', () => {
+  it('returns comprehensive metadata for all 3 active facades', () => {
     const m1 = getDisguiseMetadata('MUNICIPAL_PREPAID');
     expect(m1.title).toBe('Prepaid Electricity Portal');
     expect(m1.icon).toBe('Zap');
     expect(m1.themeColor).toBe('#0F172A');
 
     const m2 = getDisguiseMetadata('MUSIC_PLAYER');
-    expect(m2.title).toBe('Edge City Audio & Music');
+    expect(m2.title).toBe('Kingsmen Kingdom Audio Player');
     expect(m2.icon).toBe('Music');
-    expect(m2.themeColor).toBe('#09090B');
-
-    const m3 = getDisguiseMetadata('DAILY_DEVOTIONAL');
-    expect(m3.title).toBe('Daily Scripture & Devotional');
-    expect(m3.icon).toBe('BookOpen');
-    expect(m3.themeColor).toBe('#1E1B4B');
+    expect(m2.themeColor).toBe('#020617');
 
     const m4 = getDisguiseMetadata('ANDROID_LAUNCHER');
     expect(m4.title).toBe('Minimalist Mobile Home');
@@ -91,27 +85,26 @@ describe('Chameleon Disguise Architecture - Disguise Manager', () => {
     expect(m4.themeColor).toBe('#18181B');
   });
 
-  it('returns all 4 supported disguise configurations', () => {
+  it('returns all 3 active disguise configurations (PowerCalc SA, Well of Christ Kingsmen Player, App Launcher)', () => {
     const all = getAllDisguises();
-    expect(all).toHaveLength(4);
+    expect(all).toHaveLength(3);
     expect(all.map((d) => d.id)).toEqual([
       'MUNICIPAL_PREPAID',
       'MUSIC_PLAYER',
-      'DAILY_DEVOTIONAL',
       'ANDROID_LAUNCHER',
     ]);
   });
 
-  it('maps the 8421-8424 numeric sequences to faces 1-4', () => {
+  it('maps the active 8421/8422/8424 numeric sequences and defers 8423', () => {
     expect(getDisguiseFromSequence('8421')).toBe('MUNICIPAL_PREPAID');
     expect(getDisguiseFromSequence('8422')).toBe('MUSIC_PLAYER');
-    expect(getDisguiseFromSequence('8423')).toBe('DAILY_DEVOTIONAL');
+    expect(getDisguiseFromSequence('8423')).toBeNull();
     expect(getDisguiseFromSequence('8424')).toBe('ANDROID_LAUNCHER');
     expect(getDisguiseFromSequence('8426')).toBeNull();
   });
 
-  it('resolves and generates stable same-origin face URLs', () => {
-    expect(getDisguiseFromUrl('https://ishekomberera.vercel.app/?face=3')).toBe('DAILY_DEVOTIONAL');
+  it('resolves and generates stable same-origin face URLs with deferred ?face=3 fallback', () => {
+    expect(getDisguiseFromUrl('https://ishekomberera.vercel.app/?face=3')).toBe('MUNICIPAL_PREPAID');
     expect(getDisguiseFromUrl('https://ishekomberera.vercel.app/?face=ANDROID_LAUNCHER')).toBe('ANDROID_LAUNCHER');
     expect(getDisguiseUrl('MUSIC_PLAYER')).toContain('?face=2');
   });
