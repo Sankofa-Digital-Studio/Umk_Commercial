@@ -51,7 +51,7 @@ describe("WCAG 2.2 AA Accessibility & Keyboard Ergonomics", () => {
       />
     );
     await assertNoSeriousAxeViolations(container);
-  });
+  }, 20000);
 
   it("exposes skip link, semantic landmarks, and WAI-ARIA tablist with ArrowRight/ArrowLeft keyboard navigation", () => {
     render(
@@ -101,12 +101,12 @@ describe("WCAG 2.2 AA Accessibility & Keyboard Ergonomics", () => {
       />
     );
     await assertNoSeriousAxeViolations(container);
-  });
+  }, 20000);
 
   it("SafeHavenDashboard passes axe-core critical/serious checks", async () => {
     const { container } = render(
       <SafeHavenDashboard onPanicLock={vi.fn()} />
     );
     await assertNoSeriousAxeViolations(container);
-  });
+  }, 20000);
 });

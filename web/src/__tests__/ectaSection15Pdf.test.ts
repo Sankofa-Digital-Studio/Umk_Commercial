@@ -1,7 +1,25 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import { createEctaAffidavitPdf, exportEctaAffidavitPdf } from "../services/ectaSection15Pdf";
 
+const { saveSpy } = vi.hoisted(() => ({ saveSpy: vi.fn() }));
+
+vi.mock("jspdf", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("jspdf")>();
+  const RealJsPDF = actual.jsPDF;
+  const WrappedJsPDF = function (...args: ConstructorParameters<typeof RealJsPDF>) {
+    const instance = new RealJsPDF(...args);
+    instance.save = saveSpy.mockReturnValue(instance);
+    return instance;
+  } as unknown as typeof RealJsPDF;
+  WrappedJsPDF.prototype = RealJsPDF.prototype;
+  return { ...actual, jsPDF: WrappedJsPDF };
+});
+
 describe("ECTA Section 15 & Form 2 Domestic Violence Affidavit PDF Generator (jsPDF)", () => {
+  afterEach(() => {
+    saveSpy.mockClear();
+    vi.restoreAllMocks();
+  });
   const sampleIncident = {
     incidentId: "inc_test_123",
     incidentType: "Physical",
@@ -48,13 +66,12 @@ describe("ECTA Section 15 & Form 2 Domestic Violence Affidavit PDF Generator (js
   });
 
   it("executes exportEctaAffidavitPdf and invokes doc.save with formatted filename", () => {
-    const saveSpy = vi.fn();
-    // Test helper directly
     const filename = exportEctaAffidavitPdf({
       ...sampleIncident,
       incidentId: "case-2026-99"
     });
 
+    expect(saveSpy).toHaveBeenCalledWith("Umkhuseli_Form2_ECTA15_case-2026-99.pdf");
     expect(filename).toBe("Umkhuseli_Form2_ECTA15_case-2026-99.pdf");
   });
 });

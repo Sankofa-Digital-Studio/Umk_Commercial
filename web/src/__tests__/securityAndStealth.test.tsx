@@ -97,21 +97,40 @@ describe("Security, Cold-Start Stealth & Forensic Storage Hygiene", () => {
     expect(localStorage.getItem("pcalc_last_beacon")).toBeNull();
   });
 
-  it("enforces hardened security headers in vercel.json without deprecated X-XSS-Protection", () => {
-    const vercelPath = path.resolve(process.cwd(), "../vercel.json");
-    const vercelConfig = JSON.parse(fs.readFileSync(vercelPath, "utf-8"));
-    const headerMap = Object.fromEntries(
-      vercelConfig.headers[0].headers.map((h: { key: string; value: string }) => [h.key, h.value])
-    );
+  it("enforces hardened security headers, SW no-cache headers, and safe rewrite ordering in root and web vercel.json without deprecated X-XSS-Protection", () => {
+    for (const relPath of ["../vercel.json", "vercel.json"]) {
+      const vercelPath = path.resolve(process.cwd(), relPath);
+      const vercelConfig = JSON.parse(fs.readFileSync(vercelPath, "utf-8"));
+      const headerMap = Object.fromEntries(
+        vercelConfig.headers[0].headers.map((h: { key: string; value: string }) => [h.key, h.value])
+      );
 
-    expect(headerMap["X-Frame-Options"]).toBe("DENY");
-    expect(headerMap["X-Content-Type-Options"]).toBe("nosniff");
-    expect(headerMap["Referrer-Policy"]).toBe("no-referrer");
-    expect(headerMap["Strict-Transport-Security"]).toContain("max-age=31536000");
-    expect(headerMap["Cross-Origin-Opener-Policy"]).toBe("same-origin-allow-popups");
-    expect(headerMap["Permissions-Policy"]).toContain("geolocation=(self)");
-    expect(headerMap["Content-Security-Policy"]).toContain("frame-ancestors 'none'");
-    expect(headerMap["Content-Security-Policy"]).toContain("object-src 'none'");
-    expect(headerMap["X-XSS-Protection"]).toBeUndefined();
+      expect(headerMap["X-Frame-Options"]).toBe("DENY");
+      expect(headerMap["X-Content-Type-Options"]).toBe("nosniff");
+      expect(headerMap["Referrer-Policy"]).toBe("no-referrer");
+      expect(headerMap["Strict-Transport-Security"]).toContain("max-age=31536000");
+      expect(headerMap["Cross-Origin-Opener-Policy"]).toBe("same-origin-allow-popups");
+      expect(headerMap["Permissions-Policy"]).toContain("geolocation=(self)");
+      expect(headerMap["Content-Security-Policy"]).toContain("frame-ancestors 'none'");
+      expect(headerMap["Content-Security-Policy"]).toContain("object-src 'none'");
+      expect(headerMap["X-XSS-Protection"]).toBeUndefined();
+
+      const swRule = vercelConfig.headers.find((r: { source: string }) => r.source === "/sw.js");
+      expect(swRule).toBeDefined();
+      const swHeaders = Object.fromEntries(
+        swRule.headers.map((h: { key: string; value: string }) => [h.key, h.value])
+      );
+      expect(swHeaders["Cache-Control"]).toContain("no-cache");
+      expect(swHeaders["Service-Worker-Allowed"]).toBe("/");
+
+      const rewrites = vercelConfig.rewrites as Array<{ source: string; destination: string }>;
+      const apiIdx = rewrites.findIndex((rw) => rw.source === "/api/(.*)");
+      const swIdx = rewrites.findIndex((rw) => rw.source === "/sw.js");
+      const catchAllIdx = rewrites.findIndex((rw) => rw.source === "/(.*)");
+      expect(apiIdx).toBeGreaterThanOrEqual(0);
+      expect(swIdx).toBeGreaterThanOrEqual(0);
+      expect(catchAllIdx).toBeGreaterThan(apiIdx);
+      expect(catchAllIdx).toBeGreaterThan(swIdx);
+    }
   });
 });

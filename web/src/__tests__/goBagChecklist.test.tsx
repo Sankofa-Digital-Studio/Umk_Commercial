@@ -87,4 +87,28 @@ describe("EscapeGoBagChecklist Component", () => {
     expect(accordionBtn.getAttribute("aria-expanded")).toBe("false");
     expect(screen.queryByText("South African Smart ID Card or Green Barcoded ID Book")).toBeNull();
   });
+
+  it("uses a native dialog instead of window.confirm when resetting checked items", () => {
+    const confirmSpy = vi.spyOn(window, "confirm");
+    render(<EscapeGoBagChecklist />);
+    openChecklist();
+
+    fireEvent.click(screen.getByText("South African Smart ID Card or Green Barcoded ID Book"));
+    expect(screen.getByText("1/8 Ready (13%)")).toBeDefined();
+
+    fireEvent.click(screen.getByRole("button", { name: /Reset/i }));
+    expect(confirmSpy).not.toHaveBeenCalled();
+
+    const dialog = screen.getByRole("dialog", { name: /Reset Go-Bag checklist\?/i });
+    expect(dialog).toBeDefined();
+
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByText("1/8 Ready (13%)")).toBeDefined();
+
+    fireEvent.click(screen.getByRole("button", { name: /Reset/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Reset checklist" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByText("0/8 Ready (0%)")).toBeDefined();
+  });
 });

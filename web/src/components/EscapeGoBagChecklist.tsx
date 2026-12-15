@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Briefcase, ChevronDown, ChevronUp, Check, Plus, Trash2, RotateCcw } from "lucide-react";
 
 export interface GoBagItem {
@@ -71,6 +71,20 @@ export const EscapeGoBagChecklist: React.FC = () => {
 
   const [newItemText, setNewItemText] = useState("");
   const [showAddInput, setShowAddInput] = useState(false);
+  const [showResetDialog, setShowResetDialog] = useState(false);
+  const resetDialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = resetDialogRef.current;
+    if (!dialog || !showResetDialog) return;
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else {
+      dialog.setAttribute("open", "");
+    }
+  }, [showResetDialog]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -109,9 +123,12 @@ export const EscapeGoBagChecklist: React.FC = () => {
   };
 
   const handleResetChecklist = () => {
-    if (window.confirm("Reset all Go-Bag checklist items to uncompleted?")) {
-      setItems((prev) => prev.map((item) => ({ ...item, checked: false })));
-    }
+    setShowResetDialog(true);
+  };
+
+  const confirmResetChecklist = () => {
+    setItems((prev) => prev.map((item) => ({ ...item, checked: false })));
+    setShowResetDialog(false);
   };
 
   const checkedCount = items.filter((i) => i.checked).length;
@@ -261,6 +278,46 @@ export const EscapeGoBagChecklist: React.FC = () => {
             </div>
           )}
         </div>
+      )}
+      {/* Native Reset Confirmation Dialog */}
+      {showResetDialog && (
+        <dialog
+          ref={resetDialogRef}
+          aria-labelledby="gobag-reset-title"
+          onCancel={(e) => {
+            e.preventDefault();
+            setShowResetDialog(false);
+          }}
+          onClick={(e) => {
+            if (e.target === resetDialogRef.current) {
+              setShowResetDialog(false);
+            }
+          }}
+          className="rounded-2xl border border-slate-700 bg-slate-900 text-slate-100 p-5 max-w-sm w-[calc(100%-2rem)] shadow-2xl backdrop:bg-slate-950/80"
+        >
+          <h4 id="gobag-reset-title" className="text-sm font-bold text-white">
+            Reset Go-Bag checklist?
+          </h4>
+          <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+            Reset all Go-Bag checklist items to uncompleted?
+          </p>
+          <div className="mt-4 flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => setShowResetDialog(false)}
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={confirmResetChecklist}
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold"
+            >
+              Reset checklist
+            </button>
+          </div>
+        </dialog>
       )}
     </div>
   );

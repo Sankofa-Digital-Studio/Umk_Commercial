@@ -42,6 +42,8 @@ hs_err_pid*
 .fleet/
 .playwright-cli/
 supabase/.temp/
+.agents/
+AGENTS.md
 
 
 .vercel
