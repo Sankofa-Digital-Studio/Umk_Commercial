@@ -2,9 +2,9 @@ name: Umkhuseli CI Matrix
 
 on:
   push:
-    branches: [ "main", "dev", "uat" ]
+    branches: [ "main", "dev", "preview", "uat" ]
   pull_request:
-    branches: [ "main", "dev", "uat" ]
+    branches: [ "main", "dev", "preview", "uat" ]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
