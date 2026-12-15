@@ -25,6 +25,7 @@ This hub indexes the active commercial documentation (`v2.6.x`) alongside the ar
 | [`SANKOFA_CODING_PRACTICES.md`](./SANKOFA_CODING_PRACTICES.md) | Coding conventions, modular architecture, and safety engineering practices |
 | [`MONOLITHIC_REFACTORING_BLUEPRINT.md`](./MONOLITHIC_REFACTORING_BLUEPRINT.md) | Single Responsibility Principle (SRP) decomposition blueprint |
 | [`v2_6_0_decoy_faces_and_android_launcher_plan.md`](./v2_6_0_decoy_faces_and_android_launcher_plan.md) | Technical design for the 4 Chameleon camouflage facades and Android launcher suite |
+| [`COMMERCIAL_TEST_SUITE.md`](./COMMERCIAL_TEST_SUITE.md) | Current commercial baseline, 40 acceptance cases and UAT gates #77–#81 |
 | [`USER_ACCEPTANCE_TEST_PLAN.md`](./USER_ACCEPTANCE_TEST_PLAN.md) | End-to-end UAT scenarios and verification scripts |
 | [`UAT_FEEDBACK_SHEET.md`](./UAT_FEEDBACK_SHEET.md) | Structured UAT & adviser feedback capture template (synthetic data only) |
 | [`android_test_issues_and_fixes.md`](../android_test_issues_and_fixes.md) | Historical Android Robolectric/Gradle test diagnostics and fixes |
