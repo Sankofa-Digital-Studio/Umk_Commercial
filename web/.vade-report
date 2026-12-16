@@ -1,0 +1,41 @@
+# Vercel Web Analytics Installation Report
+
+## Summary
+Successfully installed and configured Vercel Web Analytics for this Vite + React project following the official Vercel documentation (https://vercel.com/docs/analytics/quickstart).
+
+## Changes Made
+
+### 1. Package Installation
+- **Added**: `@vercel/analytics` v2.0.1 to dependencies
+- **Updated**: `package-lock.json` to reflect the new dependency and its sub-dependencies
+
+### 2. Code Integration (src/App.tsx)
+- **Imported**: `Analytics` component from `@vercel/analytics/react`
+- **Added**: `<Analytics />` component to the main App component's return statement, placed right after the existing `<SpeedInsights />` component for consistency
+
+### Implementation Details
+Following the Vite/React-specific instructions from the official documentation, the Analytics component was added to the root App component. This placement ensures that analytics tracking is active across all routes and modes of the application (DECOY_CALCULATOR, SAFE_HAVEN, and GUARDIAN_TRACKER).
+
+The integration mirrors the existing pattern used for Speed Insights, maintaining code consistency and ensuring both analytics services work together seamlessly.
+
+## Verification Steps Completed
+
+✅ **Build Verification**: Successfully ran `npm run build` - build completed without errors
+✅ **Test Suite**: All 262 tests passed across 35 test files
+✅ **Lock File**: package-lock.json properly updated with all new dependencies
+✅ **Code Style**: Maintained existing import and component placement patterns
+
+## Files Modified
+- `web/package.json` - Added @vercel/analytics dependency
+- `web/package-lock.json` - Updated with new package dependencies
+- `web/src/App.tsx` - Added Analytics import and component
+
+## Next Steps
+Once deployed to Vercel:
+1. Navigate to the project's Analytics section in the Vercel dashboard
+2. Click "Enable" to activate Web Analytics for the project
+3. Verify data collection by checking the browser Network tab for requests to the analytics endpoint
+4. Monitor the analytics dashboard after user traffic accumulates
+
+## Notes
+The project already had `@vercel/speed-insights` installed, so this addition complements the existing Vercel monitoring infrastructure. Both Speed Insights and Web Analytics are now active and will provide comprehensive performance and usage metrics.
