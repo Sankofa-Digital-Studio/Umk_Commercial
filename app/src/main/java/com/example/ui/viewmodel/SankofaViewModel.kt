@@ -18,6 +18,11 @@ import com.example.service.EmergencyDispatchHelper
 import com.example.service.EmergencyService
 import com.example.service.NetworkPolicyHelper
 import com.example.service.VaultEncryptionHelper
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
+import com.example.service.VaultIncidentCodec
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -154,46 +159,38 @@ class SankofaViewModel(
     private val _showNewGuardianModal = MutableStateFlow(false)
     val showNewGuardianModal: StateFlow<Boolean> = _showNewGuardianModal.asStateFlow()
 
-    private val _exportedSummary = MutableStateFlow<String?>(null)
-    val exportedSummary: StateFlow<String?> = _exportedSummary.asStateFlow()
+    private val _showVaultExport = MutableStateFlow(false)
+    val showVaultExport: StateFlow<Boolean> = _showVaultExport.asStateFlow()
 
     // ── PIN (stored in memory only; persisted separately via DataStore in future) ──
     // Default "1234" — users are prompted to change this on first launch
     private var userPin: String = "1234"
 
     // ── Room-backed streams ───────────────────────────────────────────────────
-    private val rawIncidents: StateFlow<List<IncidentEntity>> = incidentDao.getAllIncidents()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
     val guardians: StateFlow<List<GuardianEntity>> = guardianDao.getAllGuardians()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    /**
-     * Decrypted incidents stream. When the vault is locked, sensitive fields are masked.
-     * When unlocked, AES-256-GCM decryption is applied on the fly.
-     */
-    val incidents: StateFlow<List<IncidentEntity>> = combine(
-        rawIncidents,
+    data class VaultRecords(val incidents: List<IncidentEntity>, val unavailable: Int)
+
+    private val incidentCodec = VaultIncidentCodec(vaultEncryptionHelper)
+    val vaultRecords: StateFlow<VaultRecords?> = combine(
+        incidentDao.getAllIncidents(),
         _isVaultBiometricallyUnlocked
-    ) { list, unlocked ->
+    ) { stored, unlocked ->
         if (!unlocked) {
-            list.map {
-                it.copy(
-                    description = "🔒 Content Encrypted (AES-256-GCM). Biometric Authentication Required.",
-                    injuriesOrImpact = "🔒 Encrypted",
-                    witnesses = "🔒 Encrypted"
-                )
-            }
+            null
         } else {
-            list.map {
-                it.copy(
-                    description = vaultEncryptionHelper.decrypt(it.description),
-                    injuriesOrImpact = vaultEncryptionHelper.decrypt(it.injuriesOrImpact),
-                    witnesses = vaultEncryptionHelper.decrypt(it.witnesses)
-                )
+            val readable = stored.mapNotNull { incident ->
+                try {
+                    incidentCodec.decrypt(incident)
+                } catch (failure: Exception) {
+                    if (failure is CancellationException) throw failure
+                    null
+                }
             }
+            VaultRecords(readable, stored.size - readable.size)
         }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    }.flowOn(Dispatchers.IO).stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /** Static national lifeline data from the in-memory repository */
     val nationalLifelines: List<SafetyResource> = SafetyResourcesRepository.nationalLifelines
@@ -202,7 +199,6 @@ class SankofaViewModel(
     init {
         loadApps()
         seedInitialGuardiansIfNeeded()
-        seedInitialIncidentsIfNeeded()
     }
 
     override fun onCleared() {
@@ -240,7 +236,7 @@ class SankofaViewModel(
         _showNewGuardianModal.value = false
         _show5IceModal.value = false
         _showOfflineMapsPrompt.value = false
-        _exportedSummary.value = null
+        _showVaultExport.value = false
         _currentMode.value = AppMode.FACADE_LAUNCHER
     }
 
@@ -267,7 +263,12 @@ class SankofaViewModel(
 
     // ── Safe Haven navigation ─────────────────────────────────────────────────
 
-    fun selectTab(tab: SafeHavenTab) { _currentTab.value = tab }
+    fun selectTab(tab: SafeHavenTab) {
+        if (tab != SafeHavenTab.EVIDENCE_VAULT && _isVaultBiometricallyUnlocked.value) {
+            lockVaultBiometrically()
+        }
+        _currentTab.value = tab
+    }
 
     fun setTccSearchQuery(query: String) { _tccSearchQuery.value = query }
 
@@ -326,14 +327,23 @@ class SankofaViewModel(
     // ── Evidence Vault ────────────────────────────────────────────────────────
 
     fun unlockVaultBiometrically() {
+        if (_currentMode.value != AppMode.SAFE_HAVEN || _currentTab.value != SafeHavenTab.EVIDENCE_VAULT) return
         _isVaultBiometricallyUnlocked.value = true
         emergencyService.triggerVibration()
-        _statusNotification.value = "Evidence Vault unlocked & decrypted."
+        _statusNotification.value = "Evidence Vault unlocked."
+    }
+
+    fun onVaultAuthenticationError() {
+        if (_currentMode.value == AppMode.SAFE_HAVEN) {
+            _statusNotification.value = "The vault is locked. Try authenticating again or check your device security settings."
+        }
     }
 
     fun lockVaultBiometrically() {
         _isVaultBiometricallyUnlocked.value = false
-        _statusNotification.value = "Evidence Vault locked & encrypted."
+        _showNewIncidentModal.value = false
+        _showVaultExport.value = false
+        _statusNotification.value = "Evidence Vault locked."
     }
 
     // ── ICE Contacts (Guardians) ──────────────────────────────────────────────
@@ -418,9 +428,22 @@ class SankofaViewModel(
 
     // ── Incident management ───────────────────────────────────────────────────
 
-    fun openNewIncidentModal() { _showNewIncidentModal.value = true }
+    private val _vaultSaveError = MutableStateFlow<String?>(null)
+    val vaultSaveError: StateFlow<String?> = _vaultSaveError.asStateFlow()
+    private var savingIncident = false
+    private var incidentDraftVersion = 0
 
-    fun closeNewIncidentModal() { _showNewIncidentModal.value = false }
+    fun openNewIncidentModal() {
+        if (!_isVaultBiometricallyUnlocked.value || savingIncident) return
+        incidentDraftVersion++
+        _vaultSaveError.value = null
+        _showNewIncidentModal.value = true
+    }
+
+    fun closeNewIncidentModal() {
+        incidentDraftVersion++
+        _showNewIncidentModal.value = false
+    }
 
     fun saveIncident(
         incidentType: String,
@@ -432,30 +455,53 @@ class SankofaViewModel(
         witnesses: String,
         policeObNumber: String
     ) {
+        if (!_isVaultBiometricallyUnlocked.value || !_showNewIncidentModal.value || savingIncident) return
+        val draftVersion = incidentDraftVersion
+        savingIncident = true
+        _vaultSaveError.value = null
         viewModelScope.launch {
-            val formatter = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault())
-            val formattedDate = formatter.format(Date())
-
-            val incident = IncidentEntity(
-                dateTimeFormatted = formattedDate,
-                incidentType = incidentType,
-                severityLevel = severity,
-                perpetrator = perpetrator.ifBlank { "Not specified" },
-                locationDescription = location.ifBlank { "Unspecified" },
-                description = vaultEncryptionHelper.encrypt(description),
-                injuriesOrImpact = vaultEncryptionHelper.encrypt(injuries),
-                witnesses = vaultEncryptionHelper.encrypt(witnesses),
-                policeObNumber = policeObNumber,
-                photosOrAudioNotes = "ENCRYPTED_VAULT_RECORD"
-            )
-            incidentDao.insertIncident(incident)
-            _showNewIncidentModal.value = false
-            _statusNotification.value = "Incident encrypted with AES-256 and secured in vault."
+            try {
+                val now = Date()
+                val incident = IncidentEntity(
+                    timestamp = now.time,
+                    dateTimeFormatted = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault()).format(now),
+                    incidentType = incidentType,
+                    severityLevel = severity,
+                    perpetrator = perpetrator.ifBlank { "Not specified" },
+                    locationDescription = location.ifBlank { "Unspecified" },
+                    description = description,
+                    injuriesOrImpact = injuries,
+                    witnesses = witnesses,
+                    policeObNumber = policeObNumber
+                )
+                val encrypted = withContext(Dispatchers.IO) { incidentCodec.encrypt(incident) }
+                if (!_isVaultBiometricallyUnlocked.value || !_showNewIncidentModal.value ||
+                    draftVersion != incidentDraftVersion
+                ) return@launch
+                incidentDao.insertIncident(encrypted)
+                if (_showNewIncidentModal.value && draftVersion == incidentDraftVersion) {
+                    closeNewIncidentModal()
+                    _statusNotification.value = "Incident secured in the vault."
+                }
+            } catch (failure: Exception) {
+                if (failure is CancellationException) throw failure
+                if (_showNewIncidentModal.value && draftVersion == incidentDraftVersion) {
+                    _vaultSaveError.value = "The vault could not save this incident. Your draft is still here."
+                }
+            } finally {
+                savingIncident = false
+            }
         }
     }
 
     fun deleteIncident(incident: IncidentEntity) {
-        viewModelScope.launch { incidentDao.deleteIncident(incident) }
+        if (!_isVaultBiometricallyUnlocked.value || vaultRecords.value?.incidents?.contains(incident) != true) return
+        // Room deletes by primary key. Never send a decrypted entity to the DAO.
+        viewModelScope.launch {
+            incidentDao.getIncidentById(incident.id)?.let { stored ->
+                if (_isVaultBiometricallyUnlocked.value) incidentDao.deleteIncident(stored)
+            }
+        }
     }
 
     /**
@@ -463,50 +509,13 @@ class SankofaViewModel(
      * Magistrates Court Protection Order application (Domestic Violence Act, Form 2).
      */
     fun exportProtectionOrderSummary() {
-        viewModelScope.launch {
-            val currentIncidents = incidents.value
-            val sb = StringBuilder()
-            sb.append("====================================================\n")
-            sb.append("INCIDENT RECORD FOR DOMESTIC VIOLENCE PROTECTION ORDER\n")
-            sb.append("Pursuant to the Domestic Violence Act (Act 116 of 1998 / Act 14 of 2021)\n")
-            sb.append("Republic of South Africa\n")
-            sb.append("Generated via Sankofa Safe Vault on: ")
-                .append(SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date()))
-                .append("\n")
-            sb.append("====================================================\n\n")
-
-            if (currentIncidents.isEmpty()) {
-                sb.append("No incidents recorded in this vault yet.\n")
-            } else {
-                currentIncidents.forEachIndexed { index, item ->
-                    sb.append("INCIDENT #").append(index + 1).append("\n")
-                    sb.append("▸ Date & Time: ").append(item.dateTimeFormatted).append("\n")
-                    sb.append("▸ Category of Abuse: ").append(item.incidentType).append("\n")
-                    sb.append("▸ Severity Rating: ").append(item.severityLevel).append(" / 5\n")
-                    sb.append("▸ Alleged Perpetrator: ").append(item.perpetrator).append("\n")
-                    sb.append("▸ Location: ").append(item.locationDescription).append("\n")
-                    if (item.policeObNumber.isNotBlank()) {
-                        sb.append("▸ SAPS Occurrence Book (OB) Number: ").append(item.policeObNumber).append("\n")
-                    }
-                    sb.append("▸ Description of Act: ").append(item.description).append("\n")
-                    if (item.injuriesOrImpact.isNotBlank()) {
-                        sb.append("▸ Physical Injuries / Psychological Trauma: ").append(item.injuriesOrImpact).append("\n")
-                    }
-                    if (item.witnesses.isNotBlank()) {
-                        sb.append("▸ Witness(es): ").append(item.witnesses).append("\n")
-                    }
-                    sb.append("----------------------------------------------------\n\n")
-                }
-            }
-            sb.append("LEGAL NOTICE:\n")
-            sb.append("Present this log to the Clerk of the Court at your nearest Magistrates Court ")
-            sb.append("alongside your completed Form 2 (Notice of Application for Protection Order).\n")
-            sb.append("If medical treatment was received, also request a certified J88 Medical Examination Form.")
-            _exportedSummary.value = sb.toString()
-        }
+        if (!_isVaultBiometricallyUnlocked.value) return
+        val records = vaultRecords.value ?: return
+        if (records.unavailable > 0) return
+        _showVaultExport.value = true
     }
 
-    fun dismissExportDialog() { _exportedSummary.value = null }
+    fun dismissExportDialog() { _showVaultExport.value = false }
 
     fun startOnboardingWizard() { _showOnboardingWizard.value = true }
     fun dismissOnboardingWizard() { _showOnboardingWizard.value = false }
@@ -675,31 +684,6 @@ class SankofaViewModel(
                     )
                 )
             }
-        }
-    }
-
-    private fun seedInitialIncidentsIfNeeded() {
-        viewModelScope.launch {
-            val formatter = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault())
-            val sampleDate = formatter.format(Date(System.currentTimeMillis() - 86_400_000L * 2))
-
-            incidentDao.insertIncident(
-                IncidentEntity(
-                    dateTimeFormatted = sampleDate,
-                    incidentType = "Verbal & Threat of Harm",
-                    severityLevel = 3,
-                    perpetrator = "Partner",
-                    locationDescription = "Shared residence (living room)",
-                    description = vaultEncryptionHelper.encrypt(
-                        "Aggressive verbal assault and threat to break cell phone and cause bodily harm if I left the house."
-                    ),
-                    injuriesOrImpact = vaultEncryptionHelper.encrypt(
-                        "Severe emotional distress; fear of physical escalation."
-                    ),
-                    witnesses = vaultEncryptionHelper.encrypt("Neighbour overheard shouting from passage"),
-                    policeObNumber = ""
-                )
-            )
         }
     }
 }

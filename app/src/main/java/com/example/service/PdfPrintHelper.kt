@@ -38,10 +38,14 @@ class PdfPrintHelper(private val context: Context) {
     ) {
         val htmlContent = generateForm2Html(complainant, incidents, attachComplainantDetails)
 
-        // Detached in-memory WebView pipeline (zero plaintext disk artifacts)
-        val webView = WebView(context)
+        // Keep the print renderer isolated from network and local files.
+        val webView = WebView(context).apply {
+            settings.blockNetworkLoads = true
+            settings.allowFileAccess = false
+            settings.allowContentAccess = false
+        }
         webView.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean = false
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean = true
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 val printManager = context.getSystemService(Context.PRINT_SERVICE) as? PrintManager
@@ -57,7 +61,7 @@ class PdfPrintHelper(private val context: Context) {
             }
         }
 
-        webView.loadDataWithBaseURL("file:///android_asset/", htmlContent, "text/html", "UTF-8", null)
+        webView.loadDataWithBaseURL(null, htmlContent, "text/html", "UTF-8", null)
     }
 
     /**
@@ -77,20 +81,20 @@ class PdfPrintHelper(private val context: Context) {
         // 2. Complainant Particulars (Part A) with Section 4(2) Statutory Address Withholding
         val complainantBlock = if (attachComplainantDetails && complainant != null && complainant.isProfileCompleted) {
             val addressText = if (complainant.isAddressWithheld) {
-                """<span class="danger-badge">[RESIDENTIAL ADDRESS WITHHELD PURSUANT TO SECTION 4(2) OF ACT 116 OF 1998 FOR COMPLAINANT SAFETY]</span><br/>Alternative Service Address: ${complainant.safeServiceAddress.ifBlank { "Local Police Station / Clerk of the Court Registry" }}"""
+                """<span class="danger-badge">[RESIDENTIAL ADDRESS WITHHELD PURSUANT TO SECTION 4(2) OF ACT 116 OF 1998 FOR COMPLAINANT SAFETY]</span><br/>Alternative Service Address: ${htmlText(complainant.safeServiceAddress.ifBlank { "Local Police Station / Clerk of the Court Registry" })}"""
             } else {
-                complainant.safeServiceAddress.ifBlank { "Not specified" }
+                htmlText(complainant.safeServiceAddress.ifBlank { "Not specified" })
             }
 
             """
             <div class="legal-box">
                 <div class="box-title">PART A: PARTICULARS OF COMPLAINANT (APPLICANT)</div>
                 <table class="particulars-table">
-                    <tr><td class="lbl">Full Legal Names:</td><td><strong>${complainant.fullLegalNames.ifBlank { "Confidential Complainant" }}</strong></td></tr>
-                    <tr><td class="lbl">ID / Passport Number:</td><td>${complainant.idOrPassportNumber.ifBlank { "Provided under seal" }}</td></tr>
-                    <tr><td class="lbl">Contact Telephone:</td><td>${complainant.safeContactNumber.ifBlank { "Via Clerk of the Court / Safe Contact" }}</td></tr>
+                    <tr><td class="lbl">Full Legal Names:</td><td><strong>${htmlText(complainant.fullLegalNames.ifBlank { "Confidential Complainant" })}</strong></td></tr>
+                    <tr><td class="lbl">ID / Passport Number:</td><td>${htmlText(complainant.idOrPassportNumber.ifBlank { "Provided under seal" })}</td></tr>
+                    <tr><td class="lbl">Contact Telephone:</td><td>${htmlText(complainant.safeContactNumber.ifBlank { "Via Clerk of the Court / Safe Contact" })}</td></tr>
                     <tr><td class="lbl">Service / Notification Address:</td><td>$addressText</td></tr>
-                    <tr><td class="lbl">Domestic Relationship:</td><td>${complainant.relationshipToRespondent}</td></tr>
+                    <tr><td class="lbl">Domestic Relationship:</td><td>${htmlText(complainant.relationshipToRespondent)}</td></tr>
                 </table>
             </div>
             """
@@ -109,8 +113,8 @@ class PdfPrintHelper(private val context: Context) {
         <div class="legal-box">
             <div class="box-title">PART B: PARTICULARS OF RESPONDENT (ALLEGED PERPETRATOR)</div>
             <table class="particulars-table">
-                <tr><td class="lbl">Full Name / Alias:</td><td><strong>$respondentName</strong></td></tr>
-                <tr><td class="lbl">Domestic Relationship:</td><td>${complainant?.relationshipToRespondent ?: "Intimate Partner / Household Member"}</td></tr>
+                <tr><td class="lbl">Full Name / Alias:</td><td><strong>${htmlText(respondentName)}</strong></td></tr>
+                <tr><td class="lbl">Domestic Relationship:</td><td>${htmlText(complainant?.relationshipToRespondent ?: "Intimate Partner / Household Member")}</td></tr>
                 <tr><td class="lbl">Notice of Service:</td><td>To be served formally by South African Police Service (SAPS) / Sheriff of the Court</td></tr>
             </table>
         </div>
@@ -128,26 +132,26 @@ class PdfPrintHelper(private val context: Context) {
                     else -> "#16a34a"
                 }
                 val obRow = if (item.policeObNumber.isNotBlank()) {
-                    """<tr><td class="lbl">SAPS OB (Occurrence Book) #:</td><td><strong>${item.policeObNumber}</strong></td></tr>"""
+                    """<tr><td class="lbl">SAPS OB (Occurrence Book) #:</td><td><strong>${htmlText(item.policeObNumber)}</strong></td></tr>"""
                 } else ""
 
                 """
                 <div class="incident-card">
                     <div class="incident-header">
-                        <span class="inc-num">INCIDENT #${index + 1} &mdash; ${item.dateTimeFormatted}</span>
+                        <span class="inc-num">INCIDENT #${index + 1} &mdash; ${htmlText(item.dateTimeFormatted)}</span>
                         <span class="sev-badge" style="background-color: $sevColor;">SEVERITY ${item.severityLevel} / 5</span>
                     </div>
                     <table class="particulars-table">
-                        <tr><td class="lbl">Category of Domestic Abuse:</td><td><strong>${item.incidentType}</strong></td></tr>
-                        <tr><td class="lbl">Alleged Perpetrator:</td><td>${item.perpetrator.ifBlank { respondentName }}</td></tr>
-                        <tr><td class="lbl">Incident Location:</td><td>${item.locationDescription.ifBlank { "Shared residence / private domicile" }}</td></tr>
+                        <tr><td class="lbl">Category of Domestic Abuse:</td><td><strong>${htmlText(item.incidentType)}</strong></td></tr>
+                        <tr><td class="lbl">Alleged Perpetrator:</td><td>${htmlText(item.perpetrator.ifBlank { "Not recorded" })}</td></tr>
+                        <tr><td class="lbl">Incident Location:</td><td>${htmlText(item.locationDescription.ifBlank { "Not recorded" })}</td></tr>
                         $obRow
-                        <tr><td class="lbl">Injuries / Trauma Impact:</td><td>${item.injuriesOrImpact.ifBlank { "None recorded / severe emotional trauma" }}</td></tr>
-                        <tr><td class="lbl">Witnesses Present:</td><td>${item.witnesses.ifBlank { "None / private domain" }}</td></tr>
+                        <tr><td class="lbl">Injuries / Trauma Impact:</td><td>${htmlText(item.injuriesOrImpact.ifBlank { "Not recorded" })}</td></tr>
+                        <tr><td class="lbl">Witnesses Present:</td><td>${htmlText(item.witnesses.ifBlank { "Not recorded" })}</td></tr>
                     </table>
                     <div class="narrative-box">
                         <div class="lbl" style="margin-bottom: 4px; font-weight: bold; font-size: 10px; color: #0f172a;">SWORN FACTUAL STATEMENT OF ACTS OF DOMESTIC VIOLENCE:</div>
-                        <div style="font-size: 11px; line-height: 1.5; color: #1e293b;">${item.description}</div>
+                        <div style="font-size: 11px; line-height: 1.5; color: #1e293b;">${htmlText(item.description)}</div>
                     </div>
                 </div>
                 """
@@ -170,7 +174,8 @@ class PdfPrintHelper(private val context: Context) {
         """
 
         // 6. Deponent Certification & Commissioner of Oaths Jurat (Part E - Act 16 of 1963 / R1258)
-        val signatureSection = if (attachComplainantDetails && complainant != null && complainant.digitalSignatureBase64.isNotBlank()) {
+        val signature = complainant?.digitalSignatureBase64?.takeIf(pngDataUri::matches)
+        val signatureSection = if (attachComplainantDetails && signature != null) {
             """
             <div class="signature-block">
                 <div class="box-title">PART E: SWORN AFFIDAVIT & VERIFICATION UNDER OATH</div>
@@ -179,7 +184,7 @@ class PdfPrintHelper(private val context: Context) {
                 </p>
                 <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px;">
                     <div>
-                        <img src="${complainant.digitalSignatureBase64}" style="max-height: 50px; border-bottom: 1px solid #0f172a;" alt="Complainant Signature"/>
+                        <img src="$signature" style="max-height: 50px; border-bottom: 1px solid #0f172a;" alt="Complainant Signature"/>
                         <div style="font-size: 9.5px; color: #475569; margin-top: 4px;">Signature of Complainant / Deponent</div>
                     </div>
                     <div style="text-align: right; font-size: 9.5px; color: #475569;">
@@ -348,3 +353,12 @@ class PdfPrintHelper(private val context: Context) {
         return hashBytes.joinToString("") { "%02x".format(it) }
     }
 }
+
+private val pngDataUri = Regex("data:image/png;base64,[A-Za-z0-9+/]+={0,2}")
+
+internal fun htmlText(value: String): String = value
+    .replace("&", "&amp;")
+    .replace("<", "&lt;")
+    .replace(">", "&gt;")
+    .replace("\"", "&quot;")
+    .replace("'", "&#39;")
