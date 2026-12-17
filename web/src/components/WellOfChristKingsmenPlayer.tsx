@@ -1,3 +1,4 @@
+import { KingsmenArtwork } from "./KingsmenArtwork";
 import React, { useState, useRef } from "react";
 import {
   Play,
@@ -141,7 +142,9 @@ export const WellOfChristKingsmenPlayer: React.FC<WellOfChristKingsmenPlayerProp
     if (tapTimesRef.current.length >= 3) {
       tapTimesRef.current = [];
       onUnlockSafeHaven();
+      return true;
     }
+    return false;
   };
 
   const handleHeartPointerDown = () => {
@@ -249,27 +252,7 @@ export const WellOfChristKingsmenPlayer: React.FC<WellOfChristKingsmenPlayerProp
       {/* Main Audio Player View */}
       <main className="p-4 flex-1 space-y-4 overflow-y-auto">
         <div className="relative bg-gradient-to-b from-slate-900 via-slate-950 to-[#020617] rounded-2xl p-5 border border-amber-500/20 shadow-xl overflow-hidden text-center">
-          <div
-            data-testid="album-art-sensor"
-            onClick={handleAlbumArtClick}
-            className="relative mx-auto w-48 h-48 rounded-2xl shadow-2xl cursor-pointer group transition-transform active:scale-95 flex items-center justify-center overflow-hidden border-2 border-amber-500/30"
-            title="Album Artwork"
-          >
-            <div className={`absolute inset-0 bg-gradient-to-br ${currentTrack.coverGradient} opacity-90`} />
-            <div
-              className={`w-36 h-36 rounded-full border-4 border-slate-950/80 bg-slate-950/90 flex items-center justify-center shadow-inner ${
-                isPlaying ? "animate-spin motion-reduce:animate-none" : ""
-              }`}
-              style={{ animationDuration: "7s" }}
-            >
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-amber-400 to-yellow-600 flex items-center justify-center border-2 border-white/20">
-                <div className="w-3.5 h-3.5 rounded-full bg-slate-950" />
-              </div>
-            </div>
-            <div className="absolute bottom-2 right-2 text-[9px] bg-slate-950/85 text-amber-300 px-2 py-0.5 rounded-md font-mono border border-amber-500/30">
-              {currentTrack.genre}
-            </div>
-          </div>
+          <KingsmenArtwork track={currentTrackIndex} onTap={handleAlbumArtClick} />
 
           <div className="mt-4 flex items-center justify-between">
             <div className="text-left flex-1 min-w-0 pr-2">
