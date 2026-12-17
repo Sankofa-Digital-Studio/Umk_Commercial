@@ -46,7 +46,7 @@ export function useCalculatorEnvironment() {
 
   const [telemetry, setTelemetry] = useState<DeviceTelemetry>({
     isOnline: typeof navigator !== "undefined" ? navigator.onLine : true,
-    connectionType: "Connected",
+    connectionType: typeof navigator !== "undefined" && !navigator.onLine ? "Offline" : "Connected",
     batteryLevel: null,
     isCharging: false,
   });

@@ -106,29 +106,21 @@ export const SAFETY_BRIEFING_SLIDES: InstructionSlide[] = [
   },
 ];
 
-const DISMISS_STORAGE_KEY = "pcalc_briefing_seen";
-const LEGACY_DISMISS_STORAGE_KEY = "umkhuseli_safety_briefing_seen";
-
 interface Props {
   onComplete: () => void;
-  forceShow?: boolean;
+  onPanicLock: () => void;
 }
 
-export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = false }) => {
+export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, onPanicLock }) => {
   const [index, setIndex] = useState(0);
-  const [isFading, setIsFading] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const [dontShowAgain, setDontShowAgain] = useState(true);
+  const dialogRef = React.useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        handleDismiss();
-      }
-    };
-    window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
-  }, [dontShowAgain]);
+  React.useLayoutEffect(() => {
+    const dialog = dialogRef.current!;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
 
   useEffect(() => {
     if (isPaused) return;
@@ -146,26 +138,13 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
     return () => clearInterval(timer);
   }, [isPaused]);
 
-  const handleDismiss = () => {
-    if (dontShowAgain && typeof window !== "undefined") {
-      try {
-        localStorage.setItem(DISMISS_STORAGE_KEY, "true");
-        localStorage.removeItem(LEGACY_DISMISS_STORAGE_KEY);
-      } catch {
-        /* localStorage fallback */
-      }
-    }
-    setIsFading(true);
-    if (onComplete) onComplete();
-  };
-
   const handleNext = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsPaused(true);
     if (index < SAFETY_BRIEFING_SLIDES.length - 1) {
       setIndex(index + 1);
     } else {
-      handleDismiss();
+      onComplete();
     }
   };
 
@@ -180,13 +159,23 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
   const currentSlide = SAFETY_BRIEFING_SLIDES[index];
 
   return (
-    <div
-      role="dialog"
+    <dialog
+      ref={dialogRef}
+      onCancel={onPanicLock}
+      onKeyDown={(event) => {
+        // Tabbing into browser chrome would trigger the window blur panic lock.
+        if (event.key !== "Tab") return;
+        const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>("button:enabled");
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (event.target === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }}
       aria-modal="true"
       aria-label="Umkhuseli Safety Briefing and Distress Code Guide"
-      className={`fixed inset-0 z-[2000] bg-[#030712]/95 backdrop-blur-xl flex flex-col items-center justify-between p-4 sm:p-6 transition-all duration-500 ease-in-out select-none overflow-y-auto ${
-        isFading ? "opacity-0 scale-95 pointer-events-none" : "opacity-100 scale-100"
-      }`}
+      className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-[#030712] text-white flex flex-col items-center justify-between p-4 sm:p-6 overflow-y-auto"
     >
       {/* Top Header Bar */}
       <div className="w-full max-w-xl flex items-center justify-between text-xs text-slate-400 pt-2 pb-4 border-b border-slate-800/80">
@@ -198,10 +187,10 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
         </div>
         <button
           type="button"
-          onClick={handleDismiss}
+          onClick={onPanicLock}
           className="flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-[11px] font-semibold transition-colors"
         >
-          <span>Skip Briefing</span>
+          <span>Panic Hide</span>
           <X className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
       </div>
@@ -314,8 +303,8 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
             type="button"
             onClick={handleNext}
             className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition-colors"
-            title={index === SAFETY_BRIEFING_SLIDES.length - 1 ? "Enter Portal" : "Next instruction"}
-            aria-label={index === SAFETY_BRIEFING_SLIDES.length - 1 ? "Enter Portal" : "Next instruction"}
+            title={index === SAFETY_BRIEFING_SLIDES.length - 1 ? "Close briefing" : "Next instruction"}
+            aria-label={index === SAFETY_BRIEFING_SLIDES.length - 1 ? "Close briefing" : "Next instruction"}
           >
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -332,31 +321,17 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
 
       {/* Bottom Action Footer */}
       <div className="w-full max-w-xl flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-800/80 text-xs">
-        <label className="flex items-center gap-2 cursor-pointer text-slate-400 hover:text-slate-200">
-          <input
-            type="checkbox"
-            checked={dontShowAgain}
-            onChange={(e) => setDontShowAgain(e.target.checked)}
-            className="rounded border-slate-700 bg-slate-900 text-sky-500 focus:ring-sky-500"
-          />
-          <span className="text-[11px]">Don't show automatically on next visit</span>
-        </label>
-
         <button
           type="button"
-          onClick={handleDismiss}
+          onClick={onComplete}
           className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-teal-500 hover:from-sky-500 hover:to-teal-400 text-white font-bold text-xs tracking-wide shadow-lg shadow-sky-600/20 transition-all flex items-center justify-center gap-2"
         >
-          <span>Enter Municipal Utility Portal</span>
+          <span>Close briefing</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      {/* Screen reader compliance */}
-      <span className="sr-only">
-        Umkhuseli covert safety portal is loaded. Use PIN 9999 for duress alarm or 1234 for safe haven.
-      </span>
-    </div>
+    </dialog>
   );
 };
 

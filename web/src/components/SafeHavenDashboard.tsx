@@ -1,3 +1,4 @@
+import SafetyBriefingLoader from "./SafetyBriefingLoader";
 import React, { useState, useEffect } from "react";
 import {
   ShieldAlert,
@@ -154,6 +155,8 @@ export const SafeHavenDashboard: React.FC<Props> = ({
     const s = sec % 60;
     return `${mins}m ${s < 10 ? "0" : ""}${s}s`;
   };
+
+  const [showBriefing, setShowBriefing] = useState(false);
 
   const handlePanicExit = () => {
     triggerTactileHapticPulse(60);
@@ -501,6 +504,18 @@ export const SafeHavenDashboard: React.FC<Props> = ({
 
       {/* Main Tab Content */}
       <main id="safe-haven-scroll-region" className="p-4 flex-1 overflow-y-auto space-y-4">
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setShowBriefing(true)}
+          className="rounded-lg border border-slate-600 px-4 py-3 text-sm text-sky-200"
+        >
+          Safety briefing
+        </button>
+        {showBriefing && (
+          <SafetyBriefingLoader onComplete={() => setShowBriefing(false)} onPanicLock={handlePanicExit} />
+        )}
+
         {/* UAT Live Test Mode Banner */}
         <div
           className={`p-3 rounded-xl border mb-4 text-xs flex items-center justify-between transition-colors ${

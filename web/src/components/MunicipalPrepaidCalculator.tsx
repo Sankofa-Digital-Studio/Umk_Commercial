@@ -56,13 +56,11 @@ function municipalityForLocation(metro: string, province: string): MunicipalityT
 interface Props {
   onUnlockSafeHaven: (source?: "direct" | "covert") => void;
   onDuressTrigger: () => void;
-  onOpenBriefing?: () => void;
 }
 
 export const MunicipalPrepaidCalculator: React.FC<Props> = ({
   onUnlockSafeHaven,
   onDuressTrigger,
-  onOpenBriefing,
 }) => {
   const [selectedMuni, setSelectedMuni] = useState<MunicipalityTariff>(
     () => MUNICIPAL_TARIFFS.find((tariff) => tariff.id === "eskom") || MUNICIPAL_TARIFFS[0]
@@ -214,7 +212,6 @@ export const MunicipalPrepaidCalculator: React.FC<Props> = ({
         activeTab={activeTab}
         onToggleTheme={toggleTheme}
         onCrestClick={handleCrestClick}
-        onOpenBriefing={onOpenBriefing}
         onSelectTab={handleSelectTab}
       />
 
@@ -341,7 +338,6 @@ export const MunicipalPrepaidCalculator: React.FC<Props> = ({
       <CalculatorFooter
         onSelectTab={handleSelectTab}
         onOpenPortalModal={() => setShowPortalModal(true)}
-        onOpenBriefing={onOpenBriefing}
       />
 
       {/* ── MODALS ── */}
