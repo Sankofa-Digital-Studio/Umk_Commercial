@@ -2,11 +2,15 @@
 
 This manual suite covers the React PWA, native Android app, Supabase staging services, and candidate launch materials. It contains **15 positive cases** (“for”), **15 negative cases** (“against”), and **10 false-positive scenarios**. Negative cases deliberately exercise invalid inputs or failures. False-positive scenarios use benign events or ambiguous signals to check whether the app or tester mistakenly reports an alert, success, or defect.
 
+## Reviewer candidate
+
+Based on `8b6b3eb` with the Safe Haven briefing, offline status and tariff fixes. Use the current [routing tests](../web/src/__tests__/routing.test.tsx) for the face mapping. For FOR-05 enter Safe Haven with synthetic data, explicitly open Safety briefing, cycle Tab and Shift+Tab, close and verify focus returns to the trigger. Reopen and press Panic Hide. Require the neutral calculator and zero visible briefing text.
+
 ## Git scope and release evidence
 
-The baseline is `work` at `b433fdd702f36f87253361339a5ee0c7c8b2f3bd`, matching remote `main` and `uat` at review. Android versionCode is 6. Record the tested SHA again for each run. The [active issues](../ISSUES.md) and [release evidence](COMMERCIAL_RELEASE_EVIDENCE.md) govern acceptance. Release status is **Hold**.
+The historical baseline is `work` at `b433fdd702f36f87253361339a5ee0c7c8b2f3bd`, matching remote `main` and `uat` at review. Android versionCode is 6. Record the tested SHA again for each run. The [active issues](../ISSUES.md) and [release evidence](COMMERCIAL_RELEASE_EVIDENCE.md) govern acceptance. Release status is **Hold**.
 
-Remote `dev` and `preview` at `a45dc74` add only a locked Vercel install and preview CI triggers. For FOR-09 on that candidate, attach the preview push or PR check, clean install log for `npm --prefix web ci --include=dev`, build result and deployed SHA before testing offline. Hosted build and installation remain unverified. Treat separate startup-layout, adviser-release and Android vault branches as independent candidates requiring their own run.
+Earlier `dev` and `preview` at `a45dc74` add only a locked Vercel install and preview CI triggers. For FOR-09 on that candidate, attach the preview push or PR check, clean install log for `npm --prefix web ci --include=dev`, build result and deployed SHA before testing offline. Hosted build and installation remain unverified. Treat separate startup-layout, adviser-release and Android vault branches as independent candidates requiring their own run.
 
 ### Required variants for the existing cases
 
@@ -42,7 +46,7 @@ The verification column adds proposed acceptance checks. Use the linked onboardi
 
 | ID | Area | Target | Steps | Expected result | Verification and evidence |
 | --- | --- | --- | --- | --- | --- |
-| FOR-01 | User interface | Web PWA | Open `?face=1` through `?face=4` in separate tabs. Reload each tab. | Each URL consistently displays its matching facade: PowerCalc SA, Coco Bongo Beats, Daily Verse SA, or Ipkiss Launcher. | Before dismissing any overlay, fail if a public launch exposes safety instructions or distress terminology. Record URL and heading before and after reload in fresh contexts. Repeat in reverse order to expose stored-face conflicts. |
+| FOR-01 | User interface | Web PWA | Open `?face=1` through `?face=4` in separate tabs. Reload each tab. | Each URL consistently displays its matching facade: PowerCalc SA, Well of Christ Kingsmen Player, PowerCalc SA (face 3 deferred), or App Launcher, respectively. | Before dismissing any overlay, fail if a public launch exposes safety instructions or distress terminology. Record URL and heading before and after reload in fresh contexts. Repeat in reverse order to expose stored-face conflicts. |
 | FOR-02 | Design | Web PWA, Android app | View the default facade at a 360 CSS px web viewport and on a compact Android handset with default text settings. Read the header, inputs, and primary action. | Labels and actions are fully visible and usable. Essential controls have no clipping, overlap, or horizontal scrolling. | Test 320, 360 and 390 CSS px. Require scrollWidth ≤ clientWidth and unobstructed centre taps on each primary action. Scroll through the tariff table. Fail if floating controls cover any price at a settled scroll position. Save viewport images. |
 | FOR-03 | User experience | Web PWA | Start with a new test user. Complete the three-step setup with an alias, a facade, one ICE contact, and a permission review. | The flow advances from profile to contacts to permissions and opens Safe Haven after completion. | Record step order and completion flag after each transition. Only the last step may mark setup complete. |
 | FOR-04 | Business logic | Web PWA | Save five distinct synthetic ICE contacts, assign an order, and reload under the same session. | All five contacts persist in the saved order with unique entries. | Reverse the order before saving again. Compare all five IDs and positions after a second reload. |
