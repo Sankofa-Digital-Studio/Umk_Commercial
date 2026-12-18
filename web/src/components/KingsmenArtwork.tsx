@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, BookOpen, Pause, Play, Waves, X } from "lucide-react";
 
+const theme = "Seeking God and Knowing His Face";
 const messages = [
-  { name: "Still waters", verse: "Psalm 23:2", link: "The shepherd leads us to water and rest.", sky: "#da813c" },
-  { name: "Praise", verse: "Isaiah 12:3–4", link: "Drawing water with joy leads to thanksgiving.", sky: "#b74363" },
-  { name: "Courage", verse: "Joshua 1:9", link: "God’s presence gives courage on the journey.", sky: "#6657aa" },
-  { name: "Protection", verse: "Psalm 46:4–5", link: "A river brings joy to the city where God dwells.", sky: "#148b84" },
-  { name: "The well", verse: "John 4:14", link: "Jesus describes a spring of water welling up to eternal life.", sky: "#34558e" },
+  { name: "Still waters", verse: "Psalm 23:2", link: "We come to know God as our shepherd when we follow Him to still waters.", image: "/kingsmen-0.webp" },
+  { name: "Praise", verse: "Isaiah 12:3–4", link: "Praise turns our attention to God and helps us remember what He has done.", image: "/kingsmen-1.webp" },
+  { name: "Courage", verse: "Joshua 1:9", link: "The courage to keep watch grows from knowing that God is with us.", image: "/kingsmen-2.webp" },
+  { name: "Protection", verse: "Psalm 46:4–5", link: "The psalmist finds security in the presence of God, even when the earth shakes.", image: "/kingsmen-3.webp" },
+  { name: "The well", verse: "John 4:14", link: "At the well, Jesus invites us to know the One who offers living water.", image: "/kingsmen-4.webp" },
 ];
 const positions = [[50,12],[84,39],[72,82],[28,82],[16,39]];
 const labels = ["Ministry", "Sermon map", "Message art"];
@@ -20,8 +21,8 @@ function Network({ selected, choose }: { selected: number; choose?: (index: numb
         <circle cx={x} cy={y} r="4" fill={i === selected ? "#ffca53" : "#15203b"}/>
       </g>)}
     </svg>
-    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-amber-400 bg-slate-950 p-3 text-xs text-amber-300">
-      2026<br/>Living Water
+    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[39%] rounded-2xl border border-amber-400 bg-slate-950 px-1 py-2 text-[11px] leading-tight text-amber-200">
+      <strong className="block mb-1 text-amber-400">2026</strong>{theme}
     </div>
     {choose && positions.map(([x,y], i) => <button type="button" key={x}
       style={{left:x+'%',top:y+'%'}} aria-pressed={selected === i} onClick={() => choose(i)}
@@ -78,15 +79,12 @@ export function KingsmenArtwork({ track, onTap }: { track: number; onTap: () => 
         <div className="mt-2 text-[10px] tracking-widest text-slate-300">WELKOM · ZA</div>
       </>}
       {slide === 1 && <><Network selected={track}/><span className="absolute right-3 top-3">⛶</span></>}
+      {messages.map((item, index) => (
+        <img key={item.image} src={item.image} alt="" hidden={slide !== 2 || track !== index}
+          className="absolute inset-0 w-full h-full object-cover" />
+      ))}
       {slide === 2 && <>
-        <svg viewBox="0 0 240 240" className="absolute inset-0 w-full" aria-hidden="true">
-          <defs><linearGradient id="sky" x2="0" y2="1"><stop stopColor={message.sky}/><stop offset=".6" stopColor="#ffdda1"/></linearGradient></defs>
-          <path fill="url(#sky)" d="M0 0h240v240H0z"/>
-          <circle cx="120" cy="89" r="34" fill="#fff1bb"/>
-          <path fill="#273754" d="M0 62L98 125 184 84 240 107V240H0Z"/>
-          <path fill="#0a1b2e" d="M0 130L55 97 130 133 240 81V240H0Z"/>
-          <path fill="#dea959" d="M119 130Q63 138 124 143T61 162Q210 152 137 143T119 130"/>
-        </svg>
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
         <div className="absolute bottom-5 w-full font-serif text-2xl">{message.name}<div className="text-sm">{message.verse}</div></div>
       </>}
     </button>
@@ -103,7 +101,7 @@ export function KingsmenArtwork({ track, onTap }: { track: number; onTap: () => 
       className="m-auto w-[94vw] max-w-md rounded-2xl bg-slate-950 text-white p-4 backdrop:bg-black/80">
       <button className="float-right p-2" type="button" aria-label="Close map" onClick={() => dialog.current?.close()}><X/></button>
       <h2 className="text-xl font-serif text-amber-200">Sermon connections</h2>
-      <p className="text-xs text-slate-300">Sample 2026 theme · John 4:14</p>
+      <p className="text-xs text-slate-300">2026 theme · {theme}</p>
       <Network selected={selected} choose={setSelected}/>
       <p className="text-amber-300">{messages[selected].verse}</p>
       <p className="text-sm my-2">{messages[selected].link}</p>
