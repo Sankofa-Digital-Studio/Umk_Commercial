@@ -10,7 +10,7 @@
 [![Project board](https://img.shields.io/badge/roadmap-GitHub%20Project-0969da)](https://github.com/orgs/Sankofa-Digital-Studio/projects/7)
 [![Security Policy](https://img.shields.io/badge/security-policy-2ea44f)](SECURITY.md)
 
-[Live web preview](https://ishekomberera.vercel.app) ·
+[Live web preview](https://umk-commercial.vercel.app) ·
 [Documentation Hub](docs/README.md) ·
 [Releases](https://github.com/Sankofa-Digital-Studio/Umk_Commercial/releases) ·
 [Milestones](https://github.com/Sankofa-Digital-Studio/Umk_Commercial/milestones) ·
