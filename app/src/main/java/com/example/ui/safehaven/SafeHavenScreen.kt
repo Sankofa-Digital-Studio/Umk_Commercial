@@ -232,6 +232,8 @@ fun SafeHavenScreen(
                 }
             }
 
+            UmkGuide(onPanicExit)
+
             // Tab Content
             Box(
                 modifier = Modifier
