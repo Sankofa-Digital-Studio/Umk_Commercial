@@ -25,7 +25,7 @@ jobs:
       - name: Build production bundle
         run: npm --prefix web run build
       - name: Upload built web artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-dist
           path: web/dist
@@ -65,7 +65,7 @@ jobs:
           npx cypress run
       - name: Upload Cypress screenshots on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cypress-screenshots
           path: web/cypress/screenshots
