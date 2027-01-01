@@ -1,42 +1,25 @@
+import { Network, StudyReader } from "./StudyReader";
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, BookOpen, Pause, Play, Waves, X } from "lucide-react";
 
 const theme = "Seeking God and Knowing His Face";
 const messages = [
-  { name: "Still waters", verse: "Psalm 23:2", link: "We come to know God as our shepherd when we follow Him to still waters.", image: "/kingsmen-0.webp" },
-  { name: "Praise", verse: "Isaiah 12:3–4", link: "Praise turns our attention to God and helps us remember what He has done.", image: "/kingsmen-1.webp" },
-  { name: "Courage", verse: "Joshua 1:9", link: "The courage to keep watch grows from knowing that God is with us.", image: "/kingsmen-2.webp" },
-  { name: "Protection", verse: "Psalm 46:4–5", link: "The psalmist finds security in the presence of God, even when the earth shakes.", image: "/kingsmen-3.webp" },
-  { name: "The well", verse: "John 4:14", link: "At the well, Jesus invites us to know the One who offers living water.", image: "/kingsmen-4.webp" },
+  { name: "Still waters", verse: "Psalm 23:2", image: "/kingsmen-0.webp" },
+  { name: "Praise", verse: "Isaiah 12:3–4", image: "/kingsmen-1.webp" },
+  { name: "Courage", verse: "Joshua 1:9", image: "/kingsmen-2.webp" },
+  { name: "Protection", verse: "Psalm 46:4–5", image: "/kingsmen-3.webp" },
+  { name: "The well", verse: "John 4:14", image: "/kingsmen-4.webp" },
 ];
-const positions = [[50,12],[84,39],[72,82],[28,82],[16,39]];
+// Public study snapshot from Sankofa-Digital-Studio/well-of-christ @ 6653cba.
+// These entry points are suggestions for the demo queue, not source relationships.
+const suggestions = ["finding-rest", "deserve-the-glory", "courage-faith", "casting-cares", "solitary-prayer"];
 const labels = ["Ministry", "Sermon map", "Message art"];
-
-function Network({ selected, choose }: { selected: number; choose?: (index: number) => void }) {
-  return <div className="relative w-full aspect-square">
-    <svg viewBox="0 0 100 100" className="absolute inset-0 w-full" aria-hidden="true">
-      <polygon points="50,12 84,39 72,82 28,82 16,39" fill="none" stroke="#506080" strokeWidth=".35"/>
-      {positions.map(([x,y], i) => <g key={x} stroke={i === selected ? "#ffca53" : "#8b9ec2"}>
-        <line x1="50" y1="50" x2={x} y2={y} strokeWidth=".6"/>
-        <circle cx={x} cy={y} r="4" fill={i === selected ? "#ffca53" : "#15203b"}/>
-      </g>)}
-    </svg>
-    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[39%] rounded-2xl border border-amber-400 bg-slate-950 px-1 py-2 text-[11px] leading-tight text-amber-200">
-      <strong className="block mb-1 text-amber-400">2026</strong>{theme}
-    </div>
-    {choose && positions.map(([x,y], i) => <button type="button" key={x}
-      style={{left:x+'%',top:y+'%'}} aria-pressed={selected === i} onClick={() => choose(i)}
-      className="absolute -translate-x-1/2 -translate-y-1/2 w-[31%] min-h-11 rounded-xl bg-slate-800 border border-slate-500 text-xs text-white aria-pressed:bg-amber-400 aria-pressed:text-black">
-      {messages[i].name}
-    </button>)}
-  </div>;
-}
 
 export function KingsmenArtwork({ track, onTap }: { track: number; onTap: () => boolean }) {
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const [selected, setSelected] = useState(track);
+  const [selected, setSelected] = useState(suggestions[track]);
   const dialog = useRef<HTMLDialogElement>(null);
   const pending = useRef<number | undefined>(undefined);
   const message = messages[track];
@@ -51,7 +34,7 @@ export function KingsmenArtwork({ track, onTap }: { track: number; onTap: () => 
   function activate() {
     if (slide === 0) window.location.assign("https://wellofchristministriesza.vercel.app/");
     if (slide === 1) {
-      setSelected(track);
+      setSelected(suggestions[track]);
       setExpanded(true);
       dialog.current?.showModal();
     }
@@ -78,7 +61,7 @@ export function KingsmenArtwork({ track, onTap }: { track: number; onTap: () => 
         <div className="text-[10px] tracking-[.32em]">MINISTRIES</div>
         <div className="mt-2 text-[10px] tracking-widest text-slate-300">WELKOM · ZA</div>
       </>}
-      {slide === 1 && <><Network selected={track}/><span className="absolute right-3 top-3">⛶</span></>}
+      {slide === 1 && <><Network selected={suggestions[track]}/><span className="absolute right-3 top-3">⛶</span></>}
       {messages.map((item, index) => (
         <img key={item.image} src={item.image} alt="" hidden={slide !== 2 || track !== index}
           className="absolute inset-0 w-full h-full object-cover" />
@@ -97,15 +80,17 @@ export function KingsmenArtwork({ track, onTap }: { track: number; onTap: () => 
         {paused ? <Play size={14}/> : <Pause size={14}/>}
       </button>
     </div>
+    <button type="button" className="text-amber-200 text-sm underline py-2" onClick={() => {
+      setExpanded(true);
+      dialog.current?.showModal();
+    }}>Study map &amp; transcripts</button>
     <dialog ref={dialog} onClose={() => setExpanded(false)} aria-label="Sermon connections"
       className="m-auto w-[94vw] max-w-md rounded-2xl bg-slate-950 text-white p-4 backdrop:bg-black/80">
       <button className="float-right p-2" type="button" aria-label="Close map" onClick={() => dialog.current?.close()}><X/></button>
       <h2 className="text-xl font-serif text-amber-200">Sermon connections</h2>
       <p className="text-xs text-slate-300">2026 theme · {theme}</p>
-      <Network selected={selected} choose={setSelected}/>
-      <p className="text-amber-300">{messages[selected].verse}</p>
-      <p className="text-sm my-2">{messages[selected].link}</p>
-      <button type="button" className="underline text-sm p-2" onClick={() => setSelected(track)}>Now playing · {message.name}</button>
+      <StudyReader selected={selected} choose={setSelected}/>
+      <button type="button" className="underline text-sm p-2" onClick={() => setSelected(suggestions[track])}>Suggested for {message.name}</button>
     </dialog>
   </section>;
 }

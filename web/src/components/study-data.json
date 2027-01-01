@@ -1,0 +1,3434 @@
+{
+  "themes": [
+    {
+      "id": "light-darkness",
+      "title": "Walking from Darkness into Light",
+      "inferred": true,
+      "start": "2026-06-03",
+      "end": "2026-06-07",
+      "mainScripture": "Isaiah 42:16; 1 Peter 2:9-10",
+      "scriptureIds": [
+        "sc_1",
+        "sc_2",
+        "sc_3",
+        "sc_4"
+      ],
+      "books": [
+        "1 Peter",
+        "Isaiah",
+        "Matthew",
+        "Proverbs"
+      ],
+      "motifs": [
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "door-of-righteousness",
+      "title": "The Door of Righteousness",
+      "inferred": false,
+      "start": "2026-06-08",
+      "end": "2026-06-14",
+      "mainScripture": "John 10:9",
+      "scriptureIds": [
+        "sc_5",
+        "sc_6",
+        "sc_7",
+        "sc_8",
+        "sc_9",
+        "sc_10"
+      ],
+      "books": [
+        "Acts",
+        "Hebrews",
+        "Isaiah",
+        "John",
+        "Matthew",
+        "Revelation"
+      ],
+      "motifs": [
+        "Obedience & Servanthood"
+      ]
+    },
+    {
+      "id": "purpose-of-god",
+      "title": "The Purpose of God for Your Life",
+      "inferred": false,
+      "start": "2026-06-15",
+      "end": "2026-06-21",
+      "mainScripture": "Ephesians 1:5; Jeremiah 29:11",
+      "scriptureIds": [
+        "sc_11",
+        "sc_12",
+        "sc_13",
+        "sc_14",
+        "sc_15",
+        "sc_16"
+      ],
+      "books": [
+        "1 Peter",
+        "Colossians",
+        "Ephesians",
+        "Jeremiah",
+        "Romans"
+      ],
+      "motifs": [
+        "Purpose & Calling"
+      ]
+    },
+    {
+      "id": "purpose-saved-chosen",
+      "title": "The Purpose of the Saved and Chosen Nation",
+      "inferred": false,
+      "start": "2026-06-22",
+      "end": "2026-06-28",
+      "mainScripture": "Isaiah 43:7-10",
+      "scriptureIds": [
+        "sc_17",
+        "sc_18",
+        "sc_19",
+        "sc_20",
+        "sc_21",
+        "sc_22"
+      ],
+      "books": [
+        "1 Peter",
+        "Ephesians",
+        "Exodus",
+        "Isaiah",
+        "John",
+        "Titus"
+      ],
+      "motifs": [
+        "Purpose & Calling"
+      ]
+    },
+    {
+      "id": "servanthood",
+      "title": "The Purpose of the Saved & Chosen as Servants of God (Servanthood)",
+      "inferred": false,
+      "start": "2026-06-29",
+      "end": "2026-07-05",
+      "mainScripture": "Mark 10:43-45; Philippians 2:5-8",
+      "scriptureIds": [
+        "sc_23",
+        "sc_24",
+        "sc_25",
+        "sc_26",
+        "sc_27",
+        "sc_28",
+        "sc_29",
+        "sc_30",
+        "sc_31",
+        "sc_32",
+        "sc_33",
+        "sc_34",
+        "sc_35"
+      ],
+      "books": [
+        "John",
+        "Mark",
+        "Philippians",
+        "Psalm"
+      ],
+      "motifs": [
+        "Purpose & Calling",
+        "Obedience & Servanthood",
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "courage-faith",
+      "title": "Be Courageous and Have Faith in God",
+      "inferred": false,
+      "start": "2026-07-06",
+      "end": "2026-07-12",
+      "mainScripture": "Joshua 1:9",
+      "scriptureIds": [
+        "sc_36",
+        "sc_37",
+        "sc_38",
+        "sc_39",
+        "sc_40",
+        "sc_41",
+        "sc_42",
+        "sc_43",
+        "sc_44"
+      ],
+      "books": [
+        "1 Samuel",
+        "Daniel",
+        "Genesis",
+        "Hebrews",
+        "Joshua"
+      ],
+      "motifs": [
+        "Faith & Courage"
+      ]
+    },
+    {
+      "id": "sacrificing-for-others",
+      "title": "Sacrificing for Others (Interceding on Behalf of Others)",
+      "inferred": false,
+      "start": "2026-07-13",
+      "end": "2026-07-19",
+      "mainScripture": "John 15:9-17; 1 John 3:16; Philippians 2:3-4",
+      "scriptureIds": [
+        "sc_45",
+        "sc_46",
+        "sc_47",
+        "sc_48",
+        "sc_49",
+        "sc_50",
+        "sc_51",
+        "sc_52",
+        "sc_53",
+        "sc_54",
+        "sc_55"
+      ],
+      "books": [
+        "1 John",
+        "Colossians",
+        "James",
+        "John",
+        "Luke",
+        "Philippians"
+      ],
+      "motifs": [
+        "Love, Mercy & Sacrifice"
+      ]
+    },
+    {
+      "id": "finding-rest",
+      "title": "Finding Rest in God",
+      "inferred": false,
+      "start": "2026-07-20",
+      "end": "2026-07-26",
+      "mainScripture": "Psalm 16:8-9",
+      "scriptureIds": [
+        "sc_56",
+        "sc_57",
+        "sc_58",
+        "sc_59",
+        "sc_60",
+        "sc_61",
+        "sc_62",
+        "sc_63",
+        "sc_64",
+        "sc_65",
+        "sc_66",
+        "sc_67",
+        "sc_68",
+        "sc_69",
+        "sc_70",
+        "sc_71",
+        "sc_72",
+        "sc_73",
+        "sc_74",
+        "sc_75",
+        "sc_76",
+        "sc_77",
+        "sc_78",
+        "sc_79",
+        "sc_80",
+        "sc_81",
+        "sc_82",
+        "sc_83"
+      ],
+      "books": [
+        "1 Kings",
+        "Acts",
+        "Deuteronomy",
+        "Habakkuk",
+        "Hebrews",
+        "James",
+        "Jonah",
+        "Luke",
+        "Mark",
+        "Matthew",
+        "Psalm",
+        "Romans"
+      ],
+      "motifs": [
+        "Rest & Peace"
+      ]
+    },
+    {
+      "id": "solitary-prayer",
+      "title": "The Power of a Prayer in a Solitary Place",
+      "inferred": false,
+      "start": "2026-07-27",
+      "end": "2026-08-02",
+      "mainScripture": "Matthew 6:6",
+      "scriptureIds": [
+        "sc_84",
+        "sc_85",
+        "sc_86",
+        "sc_87",
+        "sc_88",
+        "sc_89",
+        "sc_90",
+        "sc_91"
+      ],
+      "books": [
+        "Exodus",
+        "Genesis",
+        "Mark",
+        "Matthew"
+      ],
+      "motifs": [
+        "Rest & Peace"
+      ]
+    },
+    {
+      "id": "tending-garden",
+      "title": "Tending to My Own Garden",
+      "inferred": false,
+      "start": "2026-08-03",
+      "end": "2026-08-09",
+      "mainScripture": "Genesis 2:15",
+      "scriptureIds": [
+        "sc_92",
+        "sc_93",
+        "sc_94",
+        "sc_95",
+        "sc_96",
+        "sc_97",
+        "sc_98"
+      ],
+      "books": [
+        "Colossians",
+        "Ephesians",
+        "Genesis",
+        "Proverbs",
+        "Romans"
+      ],
+      "motifs": [
+        "Purpose & Calling"
+      ]
+    },
+    {
+      "id": "radical-u-turn",
+      "title": "Radical U-Turn of the Heart",
+      "inferred": false,
+      "start": "2026-08-10",
+      "end": "2026-08-16",
+      "mainScripture": "Jeremiah 4:3",
+      "scriptureIds": [
+        "sc_99",
+        "sc_100",
+        "sc_101",
+        "sc_102",
+        "sc_103"
+      ],
+      "books": [
+        "Acts",
+        "Genesis",
+        "Hebrews",
+        "Jeremiah",
+        "Ruth"
+      ],
+      "motifs": [
+        "Obedience & Servanthood"
+      ]
+    },
+    {
+      "id": "casting-cares",
+      "title": "Casting Cares & Peace Over Anxiety",
+      "inferred": true,
+      "start": "2026-08-17",
+      "end": "2026-08-23",
+      "mainScripture": "1 Peter 5:7; Matthew 11:28-30; Philippians 4:6-7",
+      "scriptureIds": [
+        "sc_104",
+        "sc_105",
+        "sc_106",
+        "sc_107",
+        "sc_108",
+        "sc_109"
+      ],
+      "books": [
+        "1 Peter",
+        "2 Kings",
+        "Matthew",
+        "Philippians",
+        "Psalm"
+      ],
+      "motifs": [
+        "Rest & Peace"
+      ]
+    },
+    {
+      "id": "consequences-turning-back",
+      "title": "Consequences of Turning Back When Called to Move Forward",
+      "inferred": false,
+      "start": "2026-08-24",
+      "end": "2026-08-30",
+      "mainScripture": "Genesis 19:17-19",
+      "scriptureIds": [
+        "sc_110",
+        "sc_111",
+        "sc_112",
+        "sc_113",
+        "sc_114",
+        "sc_115",
+        "sc_116"
+      ],
+      "books": [
+        "1 John",
+        "Genesis",
+        "Hebrews",
+        "Luke"
+      ],
+      "motifs": [
+        "Purpose & Calling",
+        "Faith & Courage"
+      ]
+    },
+    {
+      "id": "hearts-minds-focus",
+      "title": "Our Hearts, Our Minds and Our Thoughts Must Focus on God",
+      "inferred": false,
+      "start": "2026-08-31",
+      "end": "2026-09-06",
+      "mainScripture": "2 Corinthians 10:5",
+      "scriptureIds": [
+        "sc_117",
+        "sc_118",
+        "sc_119",
+        "sc_120",
+        "sc_121",
+        "sc_122",
+        "sc_123"
+      ],
+      "books": [
+        "1 Corinthians",
+        "2 Corinthians",
+        "2 Peter",
+        "John",
+        "Philippians",
+        "Psalm"
+      ],
+      "motifs": [
+        "Obedience & Servanthood"
+      ]
+    },
+    {
+      "id": "love-your-neighbour",
+      "title": "Love Your Neighbour as Yourself",
+      "inferred": false,
+      "start": "2026-09-07",
+      "end": "2026-09-13",
+      "mainScripture": "Mark 12:30-31",
+      "scriptureIds": [
+        "sc_124",
+        "sc_125",
+        "sc_126",
+        "sc_127",
+        "sc_128",
+        "sc_129",
+        "sc_130"
+      ],
+      "books": [
+        "1 John",
+        "James",
+        "Leviticus",
+        "Luke",
+        "Mark",
+        "Proverbs"
+      ],
+      "motifs": [
+        "Love, Mercy & Sacrifice"
+      ]
+    },
+    {
+      "id": "obedience-better-than-sacrifice",
+      "title": "Obedience of God's Precepts Is Better Than Sacrifice",
+      "inferred": false,
+      "start": "2026-09-14",
+      "end": "2026-09-20",
+      "mainScripture": "1 Samuel 3:14",
+      "scriptureIds": [
+        "sc_131",
+        "sc_132",
+        "sc_133",
+        "sc_134",
+        "sc_135",
+        "sc_136",
+        "sc_137",
+        "sc_138",
+        "sc_139",
+        "sc_140",
+        "sc_141",
+        "sc_142",
+        "sc_143"
+      ],
+      "books": [
+        "1 Samuel",
+        "Colossians",
+        "Ecclesiastes",
+        "Ephesians",
+        "Hosea",
+        "John",
+        "Luke",
+        "Matthew",
+        "Proverbs",
+        "Psalm"
+      ],
+      "motifs": [
+        "Rest & Peace",
+        "Love, Mercy & Sacrifice",
+        "Obedience & Servanthood"
+      ]
+    },
+    {
+      "id": "power-of-agreement",
+      "title": "The Power of Agreement with God",
+      "inferred": false,
+      "start": "2026-09-21",
+      "end": "2026-09-27",
+      "mainScripture": "1 Samuel 1:10",
+      "scriptureIds": [
+        "sc_144",
+        "sc_145",
+        "sc_146",
+        "sc_147",
+        "sc_148",
+        "sc_149",
+        "sc_150"
+      ],
+      "books": [
+        "1 Samuel",
+        "2 Chronicles",
+        "2 Kings",
+        "Genesis",
+        "Isaiah",
+        "Joshua"
+      ],
+      "motifs": [
+        "Faith & Courage"
+      ]
+    },
+    {
+      "id": "gods-mercy-and-love",
+      "title": "Learnings from God's Mercy and Love",
+      "inferred": false,
+      "start": "2026-09-28",
+      "end": "2026-10-04",
+      "mainScripture": "Micah 6:8",
+      "scriptureIds": [
+        "sc_151",
+        "sc_152",
+        "sc_153",
+        "sc_154",
+        "sc_155",
+        "sc_156"
+      ],
+      "books": [
+        "2 Chronicles",
+        "Colossians",
+        "Exodus",
+        "Micah",
+        "Psalm"
+      ],
+      "motifs": [
+        "Love, Mercy & Sacrifice"
+      ]
+    },
+    {
+      "id": "entitlement-denies-glory",
+      "title": "Entitlement Denies God His Glory",
+      "inferred": false,
+      "start": "2026-10-05",
+      "end": "2026-10-11",
+      "mainScripture": "Luke 17:11-19",
+      "scriptureIds": [
+        "sc_157",
+        "sc_158",
+        "sc_159",
+        "sc_160",
+        "sc_161",
+        "sc_162"
+      ],
+      "books": [
+        "1 Samuel",
+        "Acts",
+        "John",
+        "Luke",
+        "Matthew"
+      ],
+      "motifs": [
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "deserve-the-glory",
+      "title": "My God, You Deserve the Glory",
+      "inferred": false,
+      "start": "2026-10-12",
+      "end": "2026-10-18",
+      "mainScripture": "1 Chronicles 16:8-12",
+      "scriptureIds": [
+        "sc_163",
+        "sc_164",
+        "sc_165",
+        "sc_166",
+        "sc_167",
+        "sc_168"
+      ],
+      "books": [
+        "1 Chronicles",
+        "1 Corinthians",
+        "Colossians",
+        "Matthew",
+        "Psalm"
+      ],
+      "motifs": [
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "lamb-of-god",
+      "title": "The Significance of Knowing and Recognizing the Lamb of God",
+      "inferred": false,
+      "start": "2026-10-19",
+      "end": "2026-10-25",
+      "mainScripture": "John 1:29-31",
+      "scriptureIds": [
+        "sc_169",
+        "sc_170",
+        "sc_171",
+        "sc_172",
+        "sc_173"
+      ],
+      "books": [
+        "1 Peter",
+        "Isaiah",
+        "John",
+        "Revelation",
+        "Romans"
+      ],
+      "motifs": [
+        "Love, Mercy & Sacrifice"
+      ]
+    },
+    {
+      "id": "unshakeable-belief",
+      "title": "The Unshakeable Belief in God Brings Results",
+      "inferred": false,
+      "start": "2026-10-26",
+      "end": "2026-11-01",
+      "mainScripture": "1 Corinthians 15:57-58",
+      "scriptureIds": [
+        "sc_174",
+        "sc_175",
+        "sc_176",
+        "sc_177",
+        "sc_178"
+      ],
+      "books": [
+        "1 Corinthians",
+        "1 Peter",
+        "Colossians",
+        "James",
+        "Jeremiah"
+      ],
+      "motifs": [
+        "Faith & Courage"
+      ]
+    },
+    {
+      "id": "seeking-first-kingdom",
+      "title": "Seeking First the Kingdom of God",
+      "inferred": false,
+      "start": "2026-11-02",
+      "end": "2026-11-08",
+      "mainScripture": "Matthew 6:33-34",
+      "scriptureIds": [
+        "sc_179",
+        "sc_180",
+        "sc_181",
+        "sc_182",
+        "sc_183",
+        "sc_184"
+      ],
+      "books": [
+        "Luke",
+        "Matthew"
+      ],
+      "motifs": [
+        "Purpose & Calling",
+        "Glory & Light"
+      ]
+    }
+  ],
+  "scriptures": [
+    {
+      "id": "sc_1",
+      "ref": "Isaiah 42:16",
+      "book": "Isaiah",
+      "testament": "Old Testament",
+      "dayShort": "Wed",
+      "date": "2026-06-03",
+      "themeId": "light-darkness"
+    },
+    {
+      "id": "sc_2",
+      "ref": "Matthew 6:22-23",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-06-04",
+      "themeId": "light-darkness"
+    },
+    {
+      "id": "sc_3",
+      "ref": "Proverbs 4:18",
+      "book": "Proverbs",
+      "testament": "Old Testament",
+      "dayShort": "Fri",
+      "date": "2026-06-05",
+      "themeId": "light-darkness"
+    },
+    {
+      "id": "sc_4",
+      "ref": "1 Peter 2:9-10",
+      "book": "1 Peter",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-06-06",
+      "themeId": "light-darkness"
+    },
+    {
+      "id": "sc_5",
+      "ref": "John 10:9",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-06-08",
+      "themeId": "door-of-righteousness"
+    },
+    {
+      "id": "sc_6",
+      "ref": "Isaiah 26:2",
+      "book": "Isaiah",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-06-09",
+      "themeId": "door-of-righteousness"
+    },
+    {
+      "id": "sc_7",
+      "ref": "Revelation 3:8",
+      "book": "Revelation",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-06-10",
+      "themeId": "door-of-righteousness"
+    },
+    {
+      "id": "sc_8",
+      "ref": "Hebrews 10:19-20",
+      "book": "Hebrews",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-06-11",
+      "themeId": "door-of-righteousness"
+    },
+    {
+      "id": "sc_9",
+      "ref": "Acts 14:27",
+      "book": "Acts",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-06-12",
+      "themeId": "door-of-righteousness"
+    },
+    {
+      "id": "sc_10",
+      "ref": "Matthew 7:13-14",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-06-13",
+      "themeId": "door-of-righteousness"
+    },
+    {
+      "id": "sc_11",
+      "ref": "Ephesians 1:5",
+      "book": "Ephesians",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-06-15",
+      "themeId": "purpose-of-god"
+    },
+    {
+      "id": "sc_12",
+      "ref": "Jeremiah 29:11",
+      "book": "Jeremiah",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-06-16",
+      "themeId": "purpose-of-god"
+    },
+    {
+      "id": "sc_13",
+      "ref": "Romans 8:29",
+      "book": "Romans",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-06-17",
+      "themeId": "purpose-of-god"
+    },
+    {
+      "id": "sc_14",
+      "ref": "Ephesians 2:10",
+      "book": "Ephesians",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-06-18",
+      "themeId": "purpose-of-god"
+    },
+    {
+      "id": "sc_15",
+      "ref": "1 Peter 2:9",
+      "book": "1 Peter",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-06-19",
+      "themeId": "purpose-of-god"
+    },
+    {
+      "id": "sc_16",
+      "ref": "Colossians 1:16",
+      "book": "Colossians",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-06-20",
+      "themeId": "purpose-of-god"
+    },
+    {
+      "id": "sc_17",
+      "ref": "Isaiah 43:7-10",
+      "book": "Isaiah",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-06-22",
+      "themeId": "purpose-saved-chosen"
+    },
+    {
+      "id": "sc_18",
+      "ref": "Ephesians 2:10",
+      "book": "Ephesians",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-06-23",
+      "themeId": "purpose-saved-chosen"
+    },
+    {
+      "id": "sc_19",
+      "ref": "Exodus 19:4-6",
+      "book": "Exodus",
+      "testament": "Old Testament",
+      "dayShort": "Wed",
+      "date": "2026-06-24",
+      "themeId": "purpose-saved-chosen"
+    },
+    {
+      "id": "sc_20",
+      "ref": "John 15:16",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-06-25",
+      "themeId": "purpose-saved-chosen"
+    },
+    {
+      "id": "sc_21",
+      "ref": "Titus 2:14",
+      "book": "Titus",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-06-26",
+      "themeId": "purpose-saved-chosen"
+    },
+    {
+      "id": "sc_22",
+      "ref": "1 Peter 2:9",
+      "book": "1 Peter",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-06-27",
+      "themeId": "purpose-saved-chosen"
+    },
+    {
+      "id": "sc_23",
+      "ref": "Psalm 24:3",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-06-29",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_24",
+      "ref": "Psalm 24:4",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-06-29",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_25",
+      "ref": "Mark 10:43-45",
+      "book": "Mark",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-06-29",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_26",
+      "ref": "Philippians 2:5",
+      "book": "Philippians",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-06-30",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_27",
+      "ref": "Philippians 2:7",
+      "book": "Philippians",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-06-30",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_28",
+      "ref": "Philippians 2:8",
+      "book": "Philippians",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-01",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_29",
+      "ref": "John 12:23",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-02",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_30",
+      "ref": "John 12:24",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-02",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_31",
+      "ref": "John 13:3",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-07-03",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_32",
+      "ref": "John 13:4",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-07-03",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_33",
+      "ref": "John 13:5",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-07-03",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_34",
+      "ref": "Psalm 1:1",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Sat",
+      "date": "2026-07-04",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_35",
+      "ref": "Psalm 1:2",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Sat",
+      "date": "2026-07-04",
+      "themeId": "servanthood"
+    },
+    {
+      "id": "sc_36",
+      "ref": "Joshua 1:9",
+      "book": "Joshua",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-07-06",
+      "themeId": "courage-faith"
+    },
+    {
+      "id": "sc_37",
+      "ref": "Genesis 3:9",
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-07-07",
+      "themeId": "courage-faith"
+    },
+    {
+      "id": "sc_38",
+      "ref": "Genesis 3:10",
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-07-07",
+      "themeId": "courage-faith"
+    },
+    {
+      "id": "sc_39",
+      "ref": "Daniel 3:15",
+      "book": "Daniel",
+      "testament": "Old Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-08",
+      "themeId": "courage-faith"
+    },
+    {
+      "id": "sc_40",
+      "ref": "Daniel 3:17",
+      "book": "Daniel",
+      "testament": "Old Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-08",
+      "themeId": "courage-faith"
+    },
+    {
+      "id": "sc_41",
+      "ref": "1 Samuel 17:33",
+      "book": "1 Samuel",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-09",
+      "themeId": "courage-faith"
+    },
+    {
+      "id": "sc_42",
+      "ref": "1 Samuel 17:37",
+      "book": "1 Samuel",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-09",
+      "themeId": "courage-faith"
+    },
+    {
+      "id": "sc_43",
+      "ref": "Hebrews 11:6",
+      "book": "Hebrews",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-07-10",
+      "themeId": "courage-faith"
+    },
+    {
+      "id": "sc_44",
+      "ref": "Hebrews 11:8",
+      "book": "Hebrews",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-07-11",
+      "themeId": "courage-faith"
+    },
+    {
+      "id": "sc_45",
+      "ref": "John 15:9-17",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-07-13",
+      "themeId": "sacrificing-for-others"
+    },
+    {
+      "id": "sc_46",
+      "ref": "1 John 3:16",
+      "book": "1 John",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-07-13",
+      "themeId": "sacrificing-for-others"
+    },
+    {
+      "id": "sc_47",
+      "ref": "Philippians 2:3-4",
+      "book": "Philippians",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-07-13",
+      "themeId": "sacrificing-for-others"
+    },
+    {
+      "id": "sc_48",
+      "ref": "James 1:26-27",
+      "book": "James",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-07-13",
+      "themeId": "sacrificing-for-others"
+    },
+    {
+      "id": "sc_49",
+      "ref": "John 15:9-17",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-07-14",
+      "themeId": "sacrificing-for-others"
+    },
+    {
+      "id": "sc_50",
+      "ref": "John 15:9-10",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-07-14",
+      "themeId": "sacrificing-for-others"
+    },
+    {
+      "id": "sc_51",
+      "ref": "John 15:12-13",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-07-14",
+      "themeId": "sacrificing-for-others"
+    },
+    {
+      "id": "sc_52",
+      "ref": "Colossians 3:12",
+      "book": "Colossians",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-15",
+      "themeId": "sacrificing-for-others"
+    },
+    {
+      "id": "sc_53",
+      "ref": "Philippians 3:10",
+      "book": "Philippians",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-16",
+      "themeId": "sacrificing-for-others"
+    },
+    {
+      "id": "sc_54",
+      "ref": "Philippians 2:3-5",
+      "book": "Philippians",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-07-17",
+      "themeId": "sacrificing-for-others"
+    },
+    {
+      "id": "sc_55",
+      "ref": "Luke 23:34",
+      "book": "Luke",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-07-18",
+      "themeId": "sacrificing-for-others"
+    },
+    {
+      "id": "sc_56",
+      "ref": "Psalm 16:8-9",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-07-20",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_57",
+      "ref": "1 Kings 19:4-5,7",
+      "book": "1 Kings",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-07-20",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_58",
+      "ref": "Psalm 16:8-9",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-07-21",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_59",
+      "ref": "Matthew 4:1-4",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-07-21",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_60",
+      "ref": "Deuteronomy 8:2-3",
+      "book": "Deuteronomy",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-07-21",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_61",
+      "ref": "Psalm 16:8-9",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-22",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_62",
+      "ref": "Hebrews 4:11",
+      "book": "Hebrews",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-22",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_63",
+      "ref": "Jonah 1:1-5",
+      "book": "Jonah",
+      "testament": "Old Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-22",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_64",
+      "ref": "Jonah 3:18-19",
+      "book": "Jonah",
+      "testament": "Old Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-22",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_65",
+      "ref": "Hebrews 3:18-19",
+      "book": "Hebrews",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-22",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_66",
+      "ref": "Matthew 11:28-30",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-22",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_67",
+      "ref": "James 5:16",
+      "book": "James",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-22",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_68",
+      "ref": "Matthew 5:23-24",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-22",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_69",
+      "ref": "Luke 19:8-10",
+      "book": "Luke",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-22",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_70",
+      "ref": "Mark 4:35-41",
+      "book": "Mark",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-22",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_71",
+      "ref": "Psalm 16:8-9",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-23",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_72",
+      "ref": "Acts 9:40,42",
+      "book": "Acts",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-23",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_73",
+      "ref": "Hebrews 7:25",
+      "book": "Hebrews",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-23",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_74",
+      "ref": "Mark 5:35-43",
+      "book": "Mark",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-23",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_75",
+      "ref": "Hebrews 4:11",
+      "book": "Hebrews",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-23",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_76",
+      "ref": "Romans 8:18-23",
+      "book": "Romans",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-23",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_77",
+      "ref": "Romans 8:34",
+      "book": "Romans",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-23",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_78",
+      "ref": "Matthew 5:23-24",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-23",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_79",
+      "ref": "Psalm 16:8-9",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Fri",
+      "date": "2026-07-24",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_80",
+      "ref": "Habakkuk 3:17-19",
+      "book": "Habakkuk",
+      "testament": "Old Testament",
+      "dayShort": "Fri",
+      "date": "2026-07-24",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_81",
+      "ref": "Psalm 131:1-3",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Fri",
+      "date": "2026-07-24",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_82",
+      "ref": "Psalm 16:8-9",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Sat",
+      "date": "2026-07-25",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_83",
+      "ref": "Hebrews 4:9-10,16",
+      "book": "Hebrews",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-07-25",
+      "themeId": "finding-rest"
+    },
+    {
+      "id": "sc_84",
+      "ref": "Matthew 6:6",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-07-27",
+      "themeId": "solitary-prayer"
+    },
+    {
+      "id": "sc_85",
+      "ref": "Exodus 3:1",
+      "book": "Exodus",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-07-28",
+      "themeId": "solitary-prayer"
+    },
+    {
+      "id": "sc_86",
+      "ref": "Exodus 3:2",
+      "book": "Exodus",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-07-28",
+      "themeId": "solitary-prayer"
+    },
+    {
+      "id": "sc_87",
+      "ref": "Mark 1:35",
+      "book": "Mark",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-07-29",
+      "themeId": "solitary-prayer"
+    },
+    {
+      "id": "sc_88",
+      "ref": "Genesis 28:10",
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-30",
+      "themeId": "solitary-prayer"
+    },
+    {
+      "id": "sc_89",
+      "ref": "Genesis 28:11",
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-07-30",
+      "themeId": "solitary-prayer"
+    },
+    {
+      "id": "sc_90",
+      "ref": "Matthew 26:36",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-07-31",
+      "themeId": "solitary-prayer"
+    },
+    {
+      "id": "sc_91",
+      "ref": "Matthew 11:28",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-08-01",
+      "themeId": "solitary-prayer"
+    },
+    {
+      "id": "sc_92",
+      "ref": "Genesis 2:15",
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-08-03",
+      "themeId": "tending-garden"
+    },
+    {
+      "id": "sc_93",
+      "ref": "Genesis 2:15",
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-08-03",
+      "themeId": "tending-garden"
+    },
+    {
+      "id": "sc_94",
+      "ref": "Colossians 2:7",
+      "book": "Colossians",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-08-04",
+      "themeId": "tending-garden"
+    },
+    {
+      "id": "sc_95",
+      "ref": "Genesis 2:8",
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "dayShort": "Wed",
+      "date": "2026-08-05",
+      "themeId": "tending-garden"
+    },
+    {
+      "id": "sc_96",
+      "ref": "Proverbs 24:30-31",
+      "book": "Proverbs",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-08-06",
+      "themeId": "tending-garden"
+    },
+    {
+      "id": "sc_97",
+      "ref": "Ephesians 6:13",
+      "book": "Ephesians",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-08-07",
+      "themeId": "tending-garden"
+    },
+    {
+      "id": "sc_98",
+      "ref": "Romans 8:28",
+      "book": "Romans",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-08-08",
+      "themeId": "tending-garden"
+    },
+    {
+      "id": "sc_99",
+      "ref": "Jeremiah 4:3",
+      "book": "Jeremiah",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-08-10",
+      "themeId": "radical-u-turn"
+    },
+    {
+      "id": "sc_100",
+      "ref": "Genesis 12:1-2",
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-08-11",
+      "themeId": "radical-u-turn"
+    },
+    {
+      "id": "sc_101",
+      "ref": "Acts 9:4-6",
+      "book": "Acts",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-08-12",
+      "themeId": "radical-u-turn"
+    },
+    {
+      "id": "sc_102",
+      "ref": "Hebrews 11:24-25",
+      "book": "Hebrews",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-08-13",
+      "themeId": "radical-u-turn"
+    },
+    {
+      "id": "sc_103",
+      "ref": "Ruth 1:16",
+      "book": "Ruth",
+      "testament": "Old Testament",
+      "dayShort": "Fri",
+      "date": "2026-08-14",
+      "themeId": "radical-u-turn"
+    },
+    {
+      "id": "sc_104",
+      "ref": "1 Peter 5:7",
+      "book": "1 Peter",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-08-17",
+      "themeId": "casting-cares"
+    },
+    {
+      "id": "sc_105",
+      "ref": "Matthew 11:28-30",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-08-18",
+      "themeId": "casting-cares"
+    },
+    {
+      "id": "sc_106",
+      "ref": "Philippians 4:6-7",
+      "book": "Philippians",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-08-19",
+      "themeId": "casting-cares"
+    },
+    {
+      "id": "sc_107",
+      "ref": "2 Kings 20:1-3",
+      "book": "2 Kings",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-08-20",
+      "themeId": "casting-cares"
+    },
+    {
+      "id": "sc_108",
+      "ref": "Psalm 37:7",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Fri",
+      "date": "2026-08-21",
+      "themeId": "casting-cares"
+    },
+    {
+      "id": "sc_109",
+      "ref": "Matthew 6:25-27",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-08-22",
+      "themeId": "casting-cares"
+    },
+    {
+      "id": "sc_110",
+      "ref": "Genesis 19:17-19",
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-08-24",
+      "themeId": "consequences-turning-back"
+    },
+    {
+      "id": "sc_111",
+      "ref": "Genesis 19:17-19",
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-08-24",
+      "themeId": "consequences-turning-back"
+    },
+    {
+      "id": "sc_112",
+      "ref": "Genesis 19:26-27,29",
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-08-25",
+      "themeId": "consequences-turning-back"
+    },
+    {
+      "id": "sc_113",
+      "ref": "Luke 17:32-33",
+      "book": "Luke",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-08-26",
+      "themeId": "consequences-turning-back"
+    },
+    {
+      "id": "sc_114",
+      "ref": "1 John 2:15,17",
+      "book": "1 John",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-08-27",
+      "themeId": "consequences-turning-back"
+    },
+    {
+      "id": "sc_115",
+      "ref": "Luke 9:61-62",
+      "book": "Luke",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-08-28",
+      "themeId": "consequences-turning-back"
+    },
+    {
+      "id": "sc_116",
+      "ref": "Hebrews 10:38-39",
+      "book": "Hebrews",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-08-29",
+      "themeId": "consequences-turning-back"
+    },
+    {
+      "id": "sc_117",
+      "ref": "2 Corinthians 10:5",
+      "book": "2 Corinthians",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-08-31",
+      "themeId": "hearts-minds-focus"
+    },
+    {
+      "id": "sc_118",
+      "ref": "2 Corinthians 10:3,5",
+      "book": "2 Corinthians",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-08-31",
+      "themeId": "hearts-minds-focus"
+    },
+    {
+      "id": "sc_119",
+      "ref": "John 3:3",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-09-01",
+      "themeId": "hearts-minds-focus"
+    },
+    {
+      "id": "sc_120",
+      "ref": "2 Peter 1:3",
+      "book": "2 Peter",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-09-02",
+      "themeId": "hearts-minds-focus"
+    },
+    {
+      "id": "sc_121",
+      "ref": "1 Corinthians 2:16",
+      "book": "1 Corinthians",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-09-03",
+      "themeId": "hearts-minds-focus"
+    },
+    {
+      "id": "sc_122",
+      "ref": "Philippians 4:8",
+      "book": "Philippians",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-09-04",
+      "themeId": "hearts-minds-focus"
+    },
+    {
+      "id": "sc_123",
+      "ref": "Psalm 119:11",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Sat",
+      "date": "2026-09-05",
+      "themeId": "hearts-minds-focus"
+    },
+    {
+      "id": "sc_124",
+      "ref": "Mark 12:30-31",
+      "book": "Mark",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-09-07",
+      "themeId": "love-your-neighbour"
+    },
+    {
+      "id": "sc_125",
+      "ref": "Mark 12:30-31",
+      "book": "Mark",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-09-07",
+      "themeId": "love-your-neighbour"
+    },
+    {
+      "id": "sc_126",
+      "ref": "Leviticus 19:18",
+      "book": "Leviticus",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-09-08",
+      "themeId": "love-your-neighbour"
+    },
+    {
+      "id": "sc_127",
+      "ref": "Luke 10:25-27",
+      "book": "Luke",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-09-09",
+      "themeId": "love-your-neighbour"
+    },
+    {
+      "id": "sc_128",
+      "ref": "James 2:8",
+      "book": "James",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-09-10",
+      "themeId": "love-your-neighbour"
+    },
+    {
+      "id": "sc_129",
+      "ref": "1 John 4:20-21",
+      "book": "1 John",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-09-11",
+      "themeId": "love-your-neighbour"
+    },
+    {
+      "id": "sc_130",
+      "ref": "Proverbs 3:28",
+      "book": "Proverbs",
+      "testament": "Old Testament",
+      "dayShort": "Sat",
+      "date": "2026-09-12",
+      "themeId": "love-your-neighbour"
+    },
+    {
+      "id": "sc_131",
+      "ref": "1 Samuel 3:14",
+      "book": "1 Samuel",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-09-14",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_132",
+      "ref": "1 Samuel 3:14",
+      "book": "1 Samuel",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-09-14",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_133",
+      "ref": "Hosea 6:6",
+      "book": "Hosea",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-09-15",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_134",
+      "ref": "Colossians 4:2",
+      "book": "Colossians",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-09-15",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_135",
+      "ref": "John 15:5",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-09-15",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_136",
+      "ref": "Ephesians 1:17-18",
+      "book": "Ephesians",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-09-15",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_137",
+      "ref": "Luke 12:35-38",
+      "book": "Luke",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-09-15",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_138",
+      "ref": "Ephesians 3:16",
+      "book": "Ephesians",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-09-15",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_139",
+      "ref": "John 16:13",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-09-15",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_140",
+      "ref": "Psalm 40:6",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Wed",
+      "date": "2026-09-16",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_141",
+      "ref": "Proverbs 21:3",
+      "book": "Proverbs",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-09-17",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_142",
+      "ref": "Matthew 9:13",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-09-18",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_143",
+      "ref": "Ecclesiastes 5:1",
+      "book": "Ecclesiastes",
+      "testament": "Old Testament",
+      "dayShort": "Sat",
+      "date": "2026-09-19",
+      "themeId": "obedience-better-than-sacrifice"
+    },
+    {
+      "id": "sc_144",
+      "ref": "1 Samuel 1:10",
+      "book": "1 Samuel",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-09-21",
+      "themeId": "power-of-agreement"
+    },
+    {
+      "id": "sc_145",
+      "ref": "1 Samuel 1:10-11",
+      "book": "1 Samuel",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-09-21",
+      "themeId": "power-of-agreement"
+    },
+    {
+      "id": "sc_146",
+      "ref": "Isaiah 41:10",
+      "book": "Isaiah",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-09-22",
+      "themeId": "power-of-agreement"
+    },
+    {
+      "id": "sc_147",
+      "ref": "Genesis 28:15",
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "dayShort": "Wed",
+      "date": "2026-09-23",
+      "themeId": "power-of-agreement"
+    },
+    {
+      "id": "sc_148",
+      "ref": "2 Kings 2:6",
+      "book": "2 Kings",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-09-24",
+      "themeId": "power-of-agreement"
+    },
+    {
+      "id": "sc_149",
+      "ref": "Joshua 1:5-6",
+      "book": "Joshua",
+      "testament": "Old Testament",
+      "dayShort": "Fri",
+      "date": "2026-09-25",
+      "themeId": "power-of-agreement"
+    },
+    {
+      "id": "sc_150",
+      "ref": "2 Chronicles (2 Dikronike) 7:14",
+      "book": "2 Chronicles",
+      "testament": "Old Testament",
+      "dayShort": "Sat",
+      "date": "2026-09-26",
+      "themeId": "power-of-agreement"
+    },
+    {
+      "id": "sc_151",
+      "ref": "Micah 6:8",
+      "book": "Micah",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-09-28",
+      "themeId": "gods-mercy-and-love"
+    },
+    {
+      "id": "sc_152",
+      "ref": "Psalm 103:8",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Tue",
+      "date": "2026-09-29",
+      "themeId": "gods-mercy-and-love"
+    },
+    {
+      "id": "sc_153",
+      "ref": "Colossians 3:12",
+      "book": "Colossians",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-09-30",
+      "themeId": "gods-mercy-and-love"
+    },
+    {
+      "id": "sc_154",
+      "ref": "Exodus 34:6",
+      "book": "Exodus",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-10-01",
+      "themeId": "gods-mercy-and-love"
+    },
+    {
+      "id": "sc_155",
+      "ref": "2 Chronicles 30:9",
+      "book": "2 Chronicles",
+      "testament": "Old Testament",
+      "dayShort": "Fri",
+      "date": "2026-10-02",
+      "themeId": "gods-mercy-and-love"
+    },
+    {
+      "id": "sc_156",
+      "ref": "Psalm 51:1",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Sat",
+      "date": "2026-10-03",
+      "themeId": "gods-mercy-and-love"
+    },
+    {
+      "id": "sc_157",
+      "ref": "Luke 17:11-19",
+      "book": "Luke",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-10-05",
+      "themeId": "entitlement-denies-glory"
+    },
+    {
+      "id": "sc_158",
+      "ref": "Matthew 7:21",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-10-06",
+      "themeId": "entitlement-denies-glory"
+    },
+    {
+      "id": "sc_159",
+      "ref": "Matthew 19:16,21-22",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-10-07",
+      "themeId": "entitlement-denies-glory"
+    },
+    {
+      "id": "sc_160",
+      "ref": "1 Samuel 2:22",
+      "book": "1 Samuel",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-10-08",
+      "themeId": "entitlement-denies-glory"
+    },
+    {
+      "id": "sc_161",
+      "ref": "Acts 12:21-23",
+      "book": "Acts",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-10-09",
+      "themeId": "entitlement-denies-glory"
+    },
+    {
+      "id": "sc_162",
+      "ref": "John 9:21-22",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-10-10",
+      "themeId": "entitlement-denies-glory"
+    },
+    {
+      "id": "sc_163",
+      "ref": "1 Chronicles 16:8-12",
+      "book": "1 Chronicles",
+      "testament": "Old Testament",
+      "dayShort": "Mon",
+      "date": "2026-10-12",
+      "themeId": "deserve-the-glory"
+    },
+    {
+      "id": "sc_164",
+      "ref": "Colossians 3:23",
+      "book": "Colossians",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-10-13",
+      "themeId": "deserve-the-glory"
+    },
+    {
+      "id": "sc_165",
+      "ref": "Psalm 115:1",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Wed",
+      "date": "2026-10-14",
+      "themeId": "deserve-the-glory"
+    },
+    {
+      "id": "sc_166",
+      "ref": "1 Corinthians 10:31",
+      "book": "1 Corinthians",
+      "testament": "New Testament",
+      "dayShort": "Thu",
+      "date": "2026-10-15",
+      "themeId": "deserve-the-glory"
+    },
+    {
+      "id": "sc_167",
+      "ref": "Psalm 23:1",
+      "book": "Psalm",
+      "testament": "Old Testament",
+      "dayShort": "Fri",
+      "date": "2026-10-16",
+      "themeId": "deserve-the-glory"
+    },
+    {
+      "id": "sc_168",
+      "ref": "Matthew 5:16",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Sat",
+      "date": "2026-10-17",
+      "themeId": "deserve-the-glory"
+    },
+    {
+      "id": "sc_169",
+      "ref": "John 1:29-31",
+      "book": "John",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-10-19",
+      "themeId": "lamb-of-god"
+    },
+    {
+      "id": "sc_170",
+      "ref": "1 Peter 1:18-19",
+      "book": "1 Peter",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-10-20",
+      "themeId": "lamb-of-god"
+    },
+    {
+      "id": "sc_171",
+      "ref": "Romans 1:21-23",
+      "book": "Romans",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-10-21",
+      "themeId": "lamb-of-god"
+    },
+    {
+      "id": "sc_172",
+      "ref": "Isaiah 53:7,10",
+      "book": "Isaiah",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-10-22",
+      "themeId": "lamb-of-god"
+    },
+    {
+      "id": "sc_173",
+      "ref": "Revelation 7:14-15",
+      "book": "Revelation",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-10-23",
+      "themeId": "lamb-of-god"
+    },
+    {
+      "id": "sc_174",
+      "ref": "1 Corinthians 15:57-58",
+      "book": "1 Corinthians",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-10-26",
+      "themeId": "unshakeable-belief"
+    },
+    {
+      "id": "sc_175",
+      "ref": "James 1:12",
+      "book": "James",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-10-27",
+      "themeId": "unshakeable-belief"
+    },
+    {
+      "id": "sc_176",
+      "ref": "1 Peter 5:10",
+      "book": "1 Peter",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-10-28",
+      "themeId": "unshakeable-belief"
+    },
+    {
+      "id": "sc_177",
+      "ref": "Jeremiah 17:7-8",
+      "book": "Jeremiah",
+      "testament": "Old Testament",
+      "dayShort": "Thu",
+      "date": "2026-10-29",
+      "themeId": "unshakeable-belief"
+    },
+    {
+      "id": "sc_178",
+      "ref": "Colossians 3:15",
+      "book": "Colossians",
+      "testament": "New Testament",
+      "dayShort": "Fri",
+      "date": "2026-10-30",
+      "themeId": "unshakeable-belief"
+    },
+    {
+      "id": "sc_179",
+      "ref": "Matthew 6:33-34",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-11-02",
+      "themeId": "seeking-first-kingdom"
+    },
+    {
+      "id": "sc_180",
+      "ref": "Matthew 6:33-34",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Mon",
+      "date": "2026-11-02",
+      "themeId": "seeking-first-kingdom"
+    },
+    {
+      "id": "sc_181",
+      "ref": "Matthew 6:33-34",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-11-03",
+      "themeId": "seeking-first-kingdom"
+    },
+    {
+      "id": "sc_182",
+      "ref": "Luke 17:20-21",
+      "book": "Luke",
+      "testament": "New Testament",
+      "dayShort": "Tue",
+      "date": "2026-11-03",
+      "themeId": "seeking-first-kingdom"
+    },
+    {
+      "id": "sc_183",
+      "ref": "Matthew 6:33-34",
+      "book": "Matthew",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-11-04",
+      "themeId": "seeking-first-kingdom"
+    },
+    {
+      "id": "sc_184",
+      "ref": "Luke 13:18-21",
+      "book": "Luke",
+      "testament": "New Testament",
+      "dayShort": "Wed",
+      "date": "2026-11-04",
+      "themeId": "seeking-first-kingdom"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_finding-rest__casting-cares",
+      "source": "finding-rest",
+      "target": "casting-cares",
+      "sharedVerses": [
+        "Matthew 11:28-30"
+      ],
+      "sharedBooks": [
+        "Matthew",
+        "Psalm"
+      ],
+      "sharedMotifs": [
+        "Rest & Peace"
+      ]
+    },
+    {
+      "id": "e_purpose-of-god__purpose-saved-chosen",
+      "source": "purpose-of-god",
+      "target": "purpose-saved-chosen",
+      "sharedVerses": [
+        "1 Peter 2:9",
+        "Ephesians 2:10"
+      ],
+      "sharedBooks": [
+        "1 Peter",
+        "Ephesians"
+      ],
+      "sharedMotifs": [
+        "Purpose & Calling"
+      ]
+    },
+    {
+      "id": "e_finding-rest__solitary-prayer",
+      "source": "finding-rest",
+      "target": "solitary-prayer",
+      "sharedVerses": [
+        "Matthew 11:28"
+      ],
+      "sharedBooks": [
+        "Mark",
+        "Matthew"
+      ],
+      "sharedMotifs": [
+        "Rest & Peace"
+      ]
+    },
+    {
+      "id": "e_courage-faith__power-of-agreement",
+      "source": "courage-faith",
+      "target": "power-of-agreement",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 Samuel",
+        "Genesis",
+        "Joshua"
+      ],
+      "sharedMotifs": [
+        "Faith & Courage"
+      ]
+    },
+    {
+      "id": "e_finding-rest__obedience-better-than-sacrifice",
+      "source": "finding-rest",
+      "target": "obedience-better-than-sacrifice",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Luke",
+        "Matthew",
+        "Psalm"
+      ],
+      "sharedMotifs": [
+        "Rest & Peace"
+      ]
+    },
+    {
+      "id": "e_light-darkness__purpose-saved-chosen",
+      "source": "light-darkness",
+      "target": "purpose-saved-chosen",
+      "sharedVerses": [
+        "1 Peter 2:9"
+      ],
+      "sharedBooks": [
+        "1 Peter",
+        "Isaiah"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_obedience-better-than-sacrifice__entitlement-denies-glory",
+      "source": "obedience-better-than-sacrifice",
+      "target": "entitlement-denies-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 Samuel",
+        "John",
+        "Luke",
+        "Matthew"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_purpose-of-god__tending-garden",
+      "source": "purpose-of-god",
+      "target": "tending-garden",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Colossians",
+        "Ephesians",
+        "Romans"
+      ],
+      "sharedMotifs": [
+        "Purpose & Calling"
+      ]
+    },
+    {
+      "id": "e_sacrificing-for-others__gods-mercy-and-love",
+      "source": "sacrificing-for-others",
+      "target": "gods-mercy-and-love",
+      "sharedVerses": [
+        "Colossians 3:12"
+      ],
+      "sharedBooks": [
+        "Colossians"
+      ],
+      "sharedMotifs": [
+        "Love, Mercy & Sacrifice"
+      ]
+    },
+    {
+      "id": "e_sacrificing-for-others__love-your-neighbour",
+      "source": "sacrificing-for-others",
+      "target": "love-your-neighbour",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 John",
+        "James",
+        "Luke"
+      ],
+      "sharedMotifs": [
+        "Love, Mercy & Sacrifice"
+      ]
+    },
+    {
+      "id": "e_sacrificing-for-others__obedience-better-than-sacrifice",
+      "source": "sacrificing-for-others",
+      "target": "obedience-better-than-sacrifice",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Colossians",
+        "John",
+        "Luke"
+      ],
+      "sharedMotifs": [
+        "Love, Mercy & Sacrifice"
+      ]
+    },
+    {
+      "id": "e_servanthood__hearts-minds-focus",
+      "source": "servanthood",
+      "target": "hearts-minds-focus",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "John",
+        "Philippians",
+        "Psalm"
+      ],
+      "sharedMotifs": [
+        "Obedience & Servanthood"
+      ]
+    },
+    {
+      "id": "e_servanthood__sacrificing-for-others",
+      "source": "servanthood",
+      "target": "sacrificing-for-others",
+      "sharedVerses": [
+        "Philippians 2:5"
+      ],
+      "sharedBooks": [
+        "John",
+        "Philippians"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_solitary-prayer__casting-cares",
+      "source": "solitary-prayer",
+      "target": "casting-cares",
+      "sharedVerses": [
+        "Matthew 11:28"
+      ],
+      "sharedBooks": [
+        "Matthew"
+      ],
+      "sharedMotifs": [
+        "Rest & Peace"
+      ]
+    },
+    {
+      "id": "e_casting-cares__obedience-better-than-sacrifice",
+      "source": "casting-cares",
+      "target": "obedience-better-than-sacrifice",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew",
+        "Psalm"
+      ],
+      "sharedMotifs": [
+        "Rest & Peace"
+      ]
+    },
+    {
+      "id": "e_courage-faith__consequences-turning-back",
+      "source": "courage-faith",
+      "target": "consequences-turning-back",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Genesis",
+        "Hebrews"
+      ],
+      "sharedMotifs": [
+        "Faith & Courage"
+      ]
+    },
+    {
+      "id": "e_door-of-righteousness__entitlement-denies-glory",
+      "source": "door-of-righteousness",
+      "target": "entitlement-denies-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Acts",
+        "John",
+        "Matthew"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_door-of-righteousness__finding-rest",
+      "source": "door-of-righteousness",
+      "target": "finding-rest",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Acts",
+        "Hebrews",
+        "Matthew"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_door-of-righteousness__lamb-of-god",
+      "source": "door-of-righteousness",
+      "target": "lamb-of-god",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Isaiah",
+        "John",
+        "Revelation"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_door-of-righteousness__obedience-better-than-sacrifice",
+      "source": "door-of-righteousness",
+      "target": "obedience-better-than-sacrifice",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "John",
+        "Matthew"
+      ],
+      "sharedMotifs": [
+        "Obedience & Servanthood"
+      ]
+    },
+    {
+      "id": "e_door-of-righteousness__radical-u-turn",
+      "source": "door-of-righteousness",
+      "target": "radical-u-turn",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Acts",
+        "Hebrews"
+      ],
+      "sharedMotifs": [
+        "Obedience & Servanthood"
+      ]
+    },
+    {
+      "id": "e_entitlement-denies-glory__seeking-first-kingdom",
+      "source": "entitlement-denies-glory",
+      "target": "seeking-first-kingdom",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Luke",
+        "Matthew"
+      ],
+      "sharedMotifs": [
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "e_finding-rest__entitlement-denies-glory",
+      "source": "finding-rest",
+      "target": "entitlement-denies-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Acts",
+        "Luke",
+        "Matthew"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_finding-rest__love-your-neighbour",
+      "source": "finding-rest",
+      "target": "love-your-neighbour",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "James",
+        "Luke",
+        "Mark"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_hearts-minds-focus__obedience-better-than-sacrifice",
+      "source": "hearts-minds-focus",
+      "target": "obedience-better-than-sacrifice",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "John",
+        "Psalm"
+      ],
+      "sharedMotifs": [
+        "Obedience & Servanthood"
+      ]
+    },
+    {
+      "id": "e_light-darkness__purpose-of-god",
+      "source": "light-darkness",
+      "target": "purpose-of-god",
+      "sharedVerses": [
+        "1 Peter 2:9"
+      ],
+      "sharedBooks": [
+        "1 Peter"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_love-your-neighbour__obedience-better-than-sacrifice",
+      "source": "love-your-neighbour",
+      "target": "obedience-better-than-sacrifice",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Luke",
+        "Proverbs"
+      ],
+      "sharedMotifs": [
+        "Love, Mercy & Sacrifice"
+      ]
+    },
+    {
+      "id": "e_obedience-better-than-sacrifice__deserve-the-glory",
+      "source": "obedience-better-than-sacrifice",
+      "target": "deserve-the-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Colossians",
+        "Matthew",
+        "Psalm"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_obedience-better-than-sacrifice__gods-mercy-and-love",
+      "source": "obedience-better-than-sacrifice",
+      "target": "gods-mercy-and-love",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Colossians",
+        "Psalm"
+      ],
+      "sharedMotifs": [
+        "Love, Mercy & Sacrifice"
+      ]
+    },
+    {
+      "id": "e_purpose-of-god__unshakeable-belief",
+      "source": "purpose-of-god",
+      "target": "unshakeable-belief",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 Peter",
+        "Colossians",
+        "Jeremiah"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_purpose-saved-chosen__lamb-of-god",
+      "source": "purpose-saved-chosen",
+      "target": "lamb-of-god",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 Peter",
+        "Isaiah",
+        "John"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_purpose-saved-chosen__sacrificing-for-others",
+      "source": "purpose-saved-chosen",
+      "target": "sacrificing-for-others",
+      "sharedVerses": [
+        "John 15:16"
+      ],
+      "sharedBooks": [
+        "John"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_servanthood__obedience-better-than-sacrifice",
+      "source": "servanthood",
+      "target": "obedience-better-than-sacrifice",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "John",
+        "Psalm"
+      ],
+      "sharedMotifs": [
+        "Obedience & Servanthood"
+      ]
+    },
+    {
+      "id": "e_tending-garden__obedience-better-than-sacrifice",
+      "source": "tending-garden",
+      "target": "obedience-better-than-sacrifice",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Colossians",
+        "Ephesians",
+        "Proverbs"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_casting-cares__deserve-the-glory",
+      "source": "casting-cares",
+      "target": "deserve-the-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew",
+        "Psalm"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_casting-cares__hearts-minds-focus",
+      "source": "casting-cares",
+      "target": "hearts-minds-focus",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Philippians",
+        "Psalm"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_consequences-turning-back__love-your-neighbour",
+      "source": "consequences-turning-back",
+      "target": "love-your-neighbour",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 John",
+        "Luke"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_consequences-turning-back__power-of-agreement",
+      "source": "consequences-turning-back",
+      "target": "power-of-agreement",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Genesis"
+      ],
+      "sharedMotifs": [
+        "Faith & Courage"
+      ]
+    },
+    {
+      "id": "e_consequences-turning-back__seeking-first-kingdom",
+      "source": "consequences-turning-back",
+      "target": "seeking-first-kingdom",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Luke"
+      ],
+      "sharedMotifs": [
+        "Purpose & Calling"
+      ]
+    },
+    {
+      "id": "e_courage-faith__radical-u-turn",
+      "source": "courage-faith",
+      "target": "radical-u-turn",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Genesis",
+        "Hebrews"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_deserve-the-glory__seeking-first-kingdom",
+      "source": "deserve-the-glory",
+      "target": "seeking-first-kingdom",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew"
+      ],
+      "sharedMotifs": [
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "e_deserve-the-glory__unshakeable-belief",
+      "source": "deserve-the-glory",
+      "target": "unshakeable-belief",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 Corinthians",
+        "Colossians"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_door-of-righteousness__hearts-minds-focus",
+      "source": "door-of-righteousness",
+      "target": "hearts-minds-focus",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "John"
+      ],
+      "sharedMotifs": [
+        "Obedience & Servanthood"
+      ]
+    },
+    {
+      "id": "e_door-of-righteousness__purpose-saved-chosen",
+      "source": "door-of-righteousness",
+      "target": "purpose-saved-chosen",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Isaiah",
+        "John"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_door-of-righteousness__servanthood",
+      "source": "door-of-righteousness",
+      "target": "servanthood",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "John"
+      ],
+      "sharedMotifs": [
+        "Obedience & Servanthood"
+      ]
+    },
+    {
+      "id": "e_entitlement-denies-glory__deserve-the-glory",
+      "source": "entitlement-denies-glory",
+      "target": "deserve-the-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew"
+      ],
+      "sharedMotifs": [
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "e_finding-rest__consequences-turning-back",
+      "source": "finding-rest",
+      "target": "consequences-turning-back",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Hebrews",
+        "Luke"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_finding-rest__deserve-the-glory",
+      "source": "finding-rest",
+      "target": "deserve-the-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew",
+        "Psalm"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_finding-rest__radical-u-turn",
+      "source": "finding-rest",
+      "target": "radical-u-turn",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Acts",
+        "Hebrews"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_finding-rest__seeking-first-kingdom",
+      "source": "finding-rest",
+      "target": "seeking-first-kingdom",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Luke",
+        "Matthew"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_gods-mercy-and-love__deserve-the-glory",
+      "source": "gods-mercy-and-love",
+      "target": "deserve-the-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Colossians",
+        "Psalm"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_hearts-minds-focus__deserve-the-glory",
+      "source": "hearts-minds-focus",
+      "target": "deserve-the-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 Corinthians",
+        "Psalm"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_light-darkness__casting-cares",
+      "source": "light-darkness",
+      "target": "casting-cares",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 Peter",
+        "Matthew"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_light-darkness__deserve-the-glory",
+      "source": "light-darkness",
+      "target": "deserve-the-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew"
+      ],
+      "sharedMotifs": [
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "e_light-darkness__door-of-righteousness",
+      "source": "light-darkness",
+      "target": "door-of-righteousness",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Isaiah",
+        "Matthew"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_light-darkness__entitlement-denies-glory",
+      "source": "light-darkness",
+      "target": "entitlement-denies-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew"
+      ],
+      "sharedMotifs": [
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "e_light-darkness__lamb-of-god",
+      "source": "light-darkness",
+      "target": "lamb-of-god",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 Peter",
+        "Isaiah"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_light-darkness__obedience-better-than-sacrifice",
+      "source": "light-darkness",
+      "target": "obedience-better-than-sacrifice",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew",
+        "Proverbs"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_light-darkness__seeking-first-kingdom",
+      "source": "light-darkness",
+      "target": "seeking-first-kingdom",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew"
+      ],
+      "sharedMotifs": [
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "e_obedience-better-than-sacrifice__lamb-of-god",
+      "source": "obedience-better-than-sacrifice",
+      "target": "lamb-of-god",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "John"
+      ],
+      "sharedMotifs": [
+        "Love, Mercy & Sacrifice"
+      ]
+    },
+    {
+      "id": "e_obedience-better-than-sacrifice__seeking-first-kingdom",
+      "source": "obedience-better-than-sacrifice",
+      "target": "seeking-first-kingdom",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Luke",
+        "Matthew"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_purpose-of-god__lamb-of-god",
+      "source": "purpose-of-god",
+      "target": "lamb-of-god",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 Peter",
+        "Romans"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_purpose-of-god__obedience-better-than-sacrifice",
+      "source": "purpose-of-god",
+      "target": "obedience-better-than-sacrifice",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Colossians",
+        "Ephesians"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_purpose-saved-chosen__obedience-better-than-sacrifice",
+      "source": "purpose-saved-chosen",
+      "target": "obedience-better-than-sacrifice",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Ephesians",
+        "John"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_purpose-saved-chosen__servanthood",
+      "source": "purpose-saved-chosen",
+      "target": "servanthood",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "John"
+      ],
+      "sharedMotifs": [
+        "Purpose & Calling"
+      ]
+    },
+    {
+      "id": "e_purpose-saved-chosen__tending-garden",
+      "source": "purpose-saved-chosen",
+      "target": "tending-garden",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Ephesians"
+      ],
+      "sharedMotifs": [
+        "Purpose & Calling"
+      ]
+    },
+    {
+      "id": "e_radical-u-turn__consequences-turning-back",
+      "source": "radical-u-turn",
+      "target": "consequences-turning-back",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Genesis",
+        "Hebrews"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_sacrificing-for-others__consequences-turning-back",
+      "source": "sacrificing-for-others",
+      "target": "consequences-turning-back",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 John",
+        "Luke"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_sacrificing-for-others__entitlement-denies-glory",
+      "source": "sacrificing-for-others",
+      "target": "entitlement-denies-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "John",
+        "Luke"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_sacrificing-for-others__finding-rest",
+      "source": "sacrificing-for-others",
+      "target": "finding-rest",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "James",
+        "Luke"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_sacrificing-for-others__hearts-minds-focus",
+      "source": "sacrificing-for-others",
+      "target": "hearts-minds-focus",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "John",
+        "Philippians"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_sacrificing-for-others__lamb-of-god",
+      "source": "sacrificing-for-others",
+      "target": "lamb-of-god",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "John"
+      ],
+      "sharedMotifs": [
+        "Love, Mercy & Sacrifice"
+      ]
+    },
+    {
+      "id": "e_sacrificing-for-others__unshakeable-belief",
+      "source": "sacrificing-for-others",
+      "target": "unshakeable-belief",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Colossians",
+        "James"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_servanthood__casting-cares",
+      "source": "servanthood",
+      "target": "casting-cares",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Philippians",
+        "Psalm"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_servanthood__deserve-the-glory",
+      "source": "servanthood",
+      "target": "deserve-the-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Psalm"
+      ],
+      "sharedMotifs": [
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "e_servanthood__entitlement-denies-glory",
+      "source": "servanthood",
+      "target": "entitlement-denies-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "John"
+      ],
+      "sharedMotifs": [
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "e_servanthood__finding-rest",
+      "source": "servanthood",
+      "target": "finding-rest",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Mark",
+        "Psalm"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_servanthood__seeking-first-kingdom",
+      "source": "servanthood",
+      "target": "seeking-first-kingdom",
+      "sharedVerses": [],
+      "sharedBooks": [],
+      "sharedMotifs": [
+        "Glory & Light",
+        "Purpose & Calling"
+      ]
+    },
+    {
+      "id": "e_solitary-prayer__obedience-better-than-sacrifice",
+      "source": "solitary-prayer",
+      "target": "obedience-better-than-sacrifice",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew"
+      ],
+      "sharedMotifs": [
+        "Rest & Peace"
+      ]
+    },
+    {
+      "id": "e_tending-garden__consequences-turning-back",
+      "source": "tending-garden",
+      "target": "consequences-turning-back",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Genesis"
+      ],
+      "sharedMotifs": [
+        "Purpose & Calling"
+      ]
+    },
+    {
+      "id": "e_casting-cares__seeking-first-kingdom",
+      "source": "casting-cares",
+      "target": "seeking-first-kingdom",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_courage-faith__entitlement-denies-glory",
+      "source": "courage-faith",
+      "target": "entitlement-denies-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 Samuel"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_courage-faith__solitary-prayer",
+      "source": "courage-faith",
+      "target": "solitary-prayer",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Genesis"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_lamb-of-god__unshakeable-belief",
+      "source": "lamb-of-god",
+      "target": "unshakeable-belief",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "1 Peter"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_light-darkness__servanthood",
+      "source": "light-darkness",
+      "target": "servanthood",
+      "sharedVerses": [],
+      "sharedBooks": [],
+      "sharedMotifs": [
+        "Glory & Light"
+      ]
+    },
+    {
+      "id": "e_power-of-agreement__gods-mercy-and-love",
+      "source": "power-of-agreement",
+      "target": "gods-mercy-and-love",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "2 Chronicles"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_radical-u-turn__unshakeable-belief",
+      "source": "radical-u-turn",
+      "target": "unshakeable-belief",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Jeremiah"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_servanthood__consequences-turning-back",
+      "source": "servanthood",
+      "target": "consequences-turning-back",
+      "sharedVerses": [],
+      "sharedBooks": [],
+      "sharedMotifs": [
+        "Purpose & Calling"
+      ]
+    },
+    {
+      "id": "e_servanthood__solitary-prayer",
+      "source": "servanthood",
+      "target": "solitary-prayer",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Mark"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_solitary-prayer__deserve-the-glory",
+      "source": "solitary-prayer",
+      "target": "deserve-the-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_solitary-prayer__entitlement-denies-glory",
+      "source": "solitary-prayer",
+      "target": "entitlement-denies-glory",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Matthew"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_tending-garden__lamb-of-god",
+      "source": "tending-garden",
+      "target": "lamb-of-god",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Romans"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_tending-garden__radical-u-turn",
+      "source": "tending-garden",
+      "target": "radical-u-turn",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Genesis"
+      ],
+      "sharedMotifs": []
+    },
+    {
+      "id": "e_tending-garden__unshakeable-belief",
+      "source": "tending-garden",
+      "target": "unshakeable-belief",
+      "sharedVerses": [],
+      "sharedBooks": [
+        "Colossians"
+      ],
+      "sharedMotifs": []
+    }
+  ]
+}
