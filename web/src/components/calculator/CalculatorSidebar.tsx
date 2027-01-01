@@ -103,7 +103,7 @@ export const CalculatorSidebar: React.FC<CalculatorSidebarProps> = ({
             from <span className="font-bold text-slate-900 dark:text-slate-100">1 July 2026</span>.
             All prices inclusive of 15% VAT.
           </p>
-          <div className="space-y-2">
+          <div className="space-y-2 pr-14">
             {MUNICIPAL_TARIFFS.slice(0, 5).map((m) => (
               <div key={m.name} className="flex justify-between text-[11px]">
                 <span className="text-slate-700 dark:text-slate-300 truncate pr-2 font-medium">

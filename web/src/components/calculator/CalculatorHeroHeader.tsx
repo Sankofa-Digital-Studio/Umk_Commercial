@@ -23,7 +23,6 @@ interface CalculatorHeroHeaderProps {
   activeTab: UtilityTab;
   onToggleTheme: () => void;
   onCrestClick: () => void;
-  onOpenBriefing?: () => void;
   onSelectTab: (tab: UtilityTab) => void;
 }
 
@@ -35,7 +34,6 @@ export const CalculatorHeroHeader: React.FC<CalculatorHeroHeaderProps> = ({
   activeTab,
   onToggleTheme,
   onCrestClick,
-  onOpenBriefing,
   onSelectTab,
 }) => {
   const tabs: { id: UtilityTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [

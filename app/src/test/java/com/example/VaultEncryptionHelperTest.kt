@@ -1,93 +1,128 @@
 package com.example
 
+import com.example.data.local.entity.IncidentEntity
 import com.example.service.VaultEncryptionHelper
+import com.example.service.VaultIncidentCodec
+import com.example.service.htmlText
+import java.security.KeyStoreException
+import java.util.Base64
+import javax.crypto.AEADBadTagException
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Test
 
+internal fun testVaultEncryption(
+    key: (Boolean) -> SecretKey = KeyGenerator.getInstance("AES").run {
+        init(256)
+        val secret = generateKey()
+        val provider: (Boolean) -> SecretKey = { secret }
+        provider
+    }
+) = VaultEncryptionHelper(key, Base64.getEncoder()::encodeToString, Base64.getDecoder()::decode)
+
 class VaultEncryptionHelperTest {
+    private val helper = testVaultEncryption()
+    private val incident = IncidentEntity(
+        dateTimeFormatted = "01 Jan 2026, 10:00",
+        incidentType = "Synthetic incident",
+        severityLevel = 2,
+        perpetrator = "Example person",
+        locationDescription = "Example address",
+        description = "Synthetic statement 🔒",
+        injuriesOrImpact = "",
+        witnesses = "Example witness",
+        policeObNumber = "EXAMPLE-123"
+    )
 
-    private lateinit var helper: VaultEncryptionHelper
-
-    @Before
-    fun setUp() {
-        helper = VaultEncryptionHelper()
+    @Test
+    fun `print export preserves punctuation as text`() {
+        assertEquals("A &amp; B &lt; 5 &gt; 1 &quot;note&quot; &#39;é&#39;", htmlText("A & B < 5 > 1 \"note\" 'é'"))
     }
 
     @Test
-    fun `encrypt empty string returns empty string`() {
-        val encrypted = helper.encrypt("")
-        assertEquals("", encrypted)
+    fun `encrypts even empty fields and preserves Unicode`() {
+        listOf("", incident.description).forEach { plain ->
+            val encrypted = helper.encrypt(plain)
+            assertTrue(encrypted.startsWith("ENC:"))
+            assertNotEquals(plain, encrypted)
+            assertEquals(plain, helper.decrypt(encrypted))
+        }
     }
 
     @Test
-    fun `decrypt unencrypted plain text returns unchanged text`() {
-        val plain = "Unencrypted legacy record notes without ENC prefix."
-        val result = helper.decrypt(plain)
-        assertEquals(plain, result)
+    fun `identical inputs use distinct GCM nonces`() {
+        val nonces = List(32) {
+            val payload = Base64.getDecoder().decode(helper.encrypt("Example").removePrefix("ENC:"))
+            payload.take(12)
+        }
+        assertEquals(32, nonces.toSet().size)
     }
 
     @Test
-    fun `encrypt produces ENC prefix and ciphertext differing from plaintext`() {
-        val narrative = "Respondent arrived intoxicated and breached interim protection order."
-        val encrypted = helper.encrypt(narrative)
-        assertTrue(encrypted.startsWith("ENC:"))
-        assertNotEquals(narrative, encrypted)
+    fun `key lookup or generation failure never returns a value`() {
+        val failing = testVaultEncryption { throw KeyStoreException("Unavailable") }
+        assertThrows(KeyStoreException::class.java) { failing.encrypt(incident.description) }
+        assertThrows(KeyStoreException::class.java) { failing.encrypt("") }
+        assertThrows(KeyStoreException::class.java) { failing.decrypt(helper.encrypt(incident.description)) }
     }
 
     @Test
-    fun `encrypting identical text produces different ciphertexts due to unique IV nonces`() {
-        val statement = "Medical examination report completed at Thuthuzela Care Centre."
-        val enc1 = helper.encrypt(statement)
-        val enc2 = helper.encrypt(statement)
-        assertNotEquals(enc1, enc2)
-        // Decrypting both must yield the exact same original statement
-        assertEquals(statement, helper.decrypt(enc1))
-        assertEquals(statement, helper.decrypt(enc2))
+    fun `decrypt requests an existing key and rejects malformed or tampered ciphertext`() {
+        val requests = mutableListOf<Boolean>()
+        val key = KeyGenerator.getInstance("AES").run { init(256); generateKey() }
+        val crypto = testVaultEncryption {
+            requests.add(it)
+            key
+        }
+        val encrypted = crypto.encrypt("Example")
+        assertEquals("Example", crypto.decrypt(encrypted))
+        assertEquals(listOf(true, false), requests)
+        val bytes = Base64.getDecoder().decode(encrypted.removePrefix("ENC:"))
+        bytes[bytes.lastIndex] = (bytes.last().toInt() xor 1).toByte()
+        assertThrows(AEADBadTagException::class.java) {
+            crypto.decrypt("ENC:" + Base64.getEncoder().encodeToString(bytes))
+        }
+        assertThrows(AEADBadTagException::class.java) { helper.decrypt(encrypted) }
+        listOf("Raw text", "ENC:!", "ENC:QUJD").forEach { raw ->
+            assertThrows(IllegalArgumentException::class.java) { crypto.decrypt(raw) }
+        }
     }
 
     @Test
-    fun `roundtrip encryption and decryption preserves South African victim narrative and J88 clinical notes`() {
-        val detailedVictimNarrative = """
-            CONFIDENTIAL COMPLAINANT STATEMENT:
-            Date: 24 October 2026, 21:45
-            Location: Protea Glen Ext 4, Soweto, Gauteng
-            SAPS OB Number: OB 842/10/2026
-            J88 Medical Report: Severe bruising to upper thorax, laceration to left forearm.
-            Attending Clinician: Dr. M. Dlamini, Chris Hani Baragwanath TCC.
-            Statutory Reference: Section 4(1) of Domestic Violence Act 116 of 1998 as amended by Act 14 of 2021.
-            IsiZulu Statement: "Umsolwa ungene ngenkani endlini engiphoqa, engisongela ngokuthi uzongilimaza."
-        """.trimIndent()
-
-        val encrypted = helper.encrypt(detailedVictimNarrative)
-        assertTrue(encrypted.startsWith("ENC:"))
-
-        val decrypted = helper.decrypt(encrypted)
-        assertEquals(detailedVictimNarrative, decrypted)
+    fun `new incident stores encrypted text in every user text field`() {
+        val codec = VaultIncidentCodec(helper)
+        val stored = codec.encrypt(incident)
+        val fields = with(stored) {
+            listOf(dateTimeFormatted, incidentType, perpetrator, locationDescription,
+                description, injuriesOrImpact, witnesses, policeObNumber)
+        }
+        assertTrue(fields.all { it.startsWith("ENC:") })
+        assertFalse(stored.toString().contains(incident.description))
+        assertEquals(incident, codec.decrypt(stored).copy(photosOrAudioNotes = ""))
+        assertThrows(IllegalArgumentException::class.java) {
+            codec.decrypt(stored.copy(locationDescription = incident.locationDescription))
+        }
     }
 
     @Test
-    fun `roundtrip encryption handles non-ASCII unicode and emoji characters`() {
-        val textWithSpecialChars = "Sankofa: Se wo were fi na wosankofa a yenkyi 🛡️ 🇿🇦 - Ubuntu: Umuntu ngumuntu ngabantu."
-        val encrypted = helper.encrypt(textWithSpecialChars)
-        val decrypted = helper.decrypt(encrypted)
-        assertEquals(textWithSpecialChars, decrypted)
-    }
-
-    @Test
-    fun `decrypt corrupted ciphertext gracefully returns fallback without crashing`() {
-        val corrupted = "ENC:ThisIsNotValidBase64Data!!"
-        val result = helper.decrypt(corrupted)
-        assertEquals(corrupted, result)
-    }
-
-    @Test
-    fun `decrypt short base64 payload returns original text`() {
-        // Less than or equal to 12 bytes IV
-        val shortEncrypted = "ENC:QUJDREVGR0g=" // "ABCDEFGH" (8 bytes)
-        val result = helper.decrypt(shortEncrypted)
-        assertEquals(shortEncrypted, result)
+    fun `legacy authenticated rows remain readable and failed rows cannot be displayed`() {
+        val codec = VaultIncidentCodec(helper)
+        val legacy = incident.copy(
+            description = helper.encrypt(incident.description),
+            witnesses = helper.encrypt(incident.witnesses)
+        )
+        assertEquals(incident, codec.decrypt(legacy))
+        assertThrows(IllegalArgumentException::class.java) { codec.decrypt(incident) }
+        assertThrows(IllegalArgumentException::class.java) {
+            codec.decrypt(legacy.copy(witnesses = incident.witnesses))
+        }
+        assertThrows(AEADBadTagException::class.java) {
+            VaultIncidentCodec(testVaultEncryption()).decrypt(legacy)
+        }
     }
 }

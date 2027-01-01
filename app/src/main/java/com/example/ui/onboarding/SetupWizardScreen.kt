@@ -335,6 +335,7 @@ fun GatewayChoiceView(
                 .padding(vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            com.example.ui.safehaven.UmkGuide(onLimitedAccess)
             Button(
                 onClick = onStartWizard,
                 modifier = Modifier

@@ -186,6 +186,7 @@ describe('Camouflage Secret Unlock & Duress Emergency Triggers', () => {
   describe('App Component Camouflage Integration & Evasion Controls', () => {
     it('starts in DECOY_CALCULATOR mode by default', () => {
       render(<App />);
+      expect(screen.queryByText(/Distress Codes|Distress Numbers Guide/i)).not.toBeInTheDocument();
       expect(screen.getByText('Prepaid Electricity Portal')).toBeInTheDocument();
       expect(screen.queryByText(/Safe Haven/i)).not.toBeInTheDocument();
     });

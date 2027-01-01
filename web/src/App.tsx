@@ -26,7 +26,6 @@ import { requestPersistentStorage } from "./services/storagePersistence";
 import { applyTheme, getInitialTheme } from "./services/themeManager";
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { getCachedLiveLocation } from "./services/liveLocationService";
-const SafetyBriefingLoader = lazy(() => import("./components/SafetyBriefingLoader"));
 
 export const App: React.FC = () => {
   const [mode, setMode] = useState<"DECOY_CALCULATOR" | "SAFE_HAVEN" | "GUARDIAN_TRACKER">(() => {
@@ -50,8 +49,6 @@ export const App: React.FC = () => {
   const facadeSequenceRef = useRef<string>("");
   const facadeSequenceTimerRef = useRef<number | null>(null);
 
-  // Safety briefing is NEVER auto-opened on cold landing to prevent adversarial shoulder-surfing exposure.
-  const [showBriefing, setShowBriefing] = useState<boolean>(false);
 
   // Root Double-Tap Timing Reference
   const lastRootTapRef = useRef<number>(0);
@@ -415,7 +412,7 @@ export const App: React.FC = () => {
     <div
       data-testid="root-panic-container"
       onClick={handleRootClick}
-      className="w-full min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-200"
+      className="w-full min-h-dvh bg-slate-50 dark:bg-slate-950 transition-colors duration-200"
     >
       {mode === "DECOY_CALCULATOR" && (
         <>
@@ -436,15 +433,7 @@ export const App: React.FC = () => {
               <MunicipalPrepaidCalculator
                 onUnlockSafeHaven={handleSafeHavenUnlock}
                 onDuressTrigger={handleDuressTrigger}
-                onOpenBriefing={() => setShowBriefing(true)}
               />
-
-              {/* PowerCalc-only Onboarding & iOS Install Guide (never rendered on Kingsmen Player or App Launcher) */}
-              {showBriefing && (
-                <Suspense fallback={null}>
-                  <SafetyBriefingLoader onComplete={() => setShowBriefing(false)} />
-                </Suspense>
-              )}
 
               <IosInstallGuideModal />
             </>

@@ -25,139 +25,108 @@ export interface InstructionSlide {
 
 export const SAFETY_BRIEFING_SLIDES: InstructionSlide[] = [
   {
-    badge: "STEP 1 · AUTHENTIC MUNICIPAL DECOY",
+    badge: "Step 1 of 8",
     badgeColor: "text-sky-400 border-sky-500/40 bg-sky-950/60",
-    title: "Legitimate Municipal Utility Camouflage",
-    instruction: "PowerCalc SA is engineered as a fully functional South African municipal utility portal. It features real stepped residential tariffs for City of Joburg, Cape Town, Tshwane, and eThekwini, Eskom loadshedding schedules, water conservation tiers, appliance wattage benchmarks, and official STS meter rollover (KRN2) diagnostics. Any partner or bystander inspecting your device sees a 100% useful, realistic municipal engineering tool.",
-    distressCode: "NORMAL USE",
-    codeAction: "Calculate Eskom & Metro tariffs, water consumption, solar payback, or STS token generation",
-    inputLocation: "Main utility calculator & sub-nav tabs on landing screen",
+    title: "Getting started",
+    instruction: "Open the guide in private. Use the arrows to move between topics. You can return here at any time.",
+    distressCode: "Panic Hide",
+    codeAction: "Return to the everyday screen.",
+    inputLocation: "Close briefing takes you back to where you started.",
     icon: "zap",
   },
   {
-    badge: "STEP 2 · PORTAL LAYOUT & TOOLS",
+    badge: "Step 2 of 8",
     badgeColor: "text-blue-400 border-blue-500/40 bg-blue-950/60",
-    title: "Prepaid Electricity & Utility Layout",
-    instruction: "Explore the top navigation tabs: Electricity (stepped Incline Block Tariffs), Water (conservation tiers 0-30+ kL), Energy (CSIR appliance cost audits), Solar (PV payback & battery autonomy), and STS Meter Guide (IEC 62055-41 Error 30 diagnostics). This functional depth guarantees zero suspicion during unexpected searches.",
-    distressCode: "TABS & TOOLS",
-    codeAction: "Real municipal engineering audits & loadshedding grid metrics",
-    inputLocation: "Utility navigation bar across the top of the portal",
+    title: "Everyday screens",
+    instruction: "PowerCalc estimates electricity units. Kingsmen displays messages and artwork. The launcher gives you an alternative home screen.",
+    distressCode: "PowerCalc",
+    codeAction: "Enter an amount and select Calculate Units & Generate Token.",
+    inputLocation: "Sample tokens cannot recharge a meter.",
     icon: "zap",
   },
   {
-    badge: "STEP 3 · SAFE HAVEN ACCESS",
+    badge: "Step 3 of 8",
     badgeColor: "text-emerald-400 border-emerald-500/40 bg-emerald-950/60",
-    title: "Access the Encrypted Evidence Vault",
-    instruction: "Unlocks the biometric evidence diary, Section 4(2) safe address protection order generator, and offline 9-province Thuthuzela Care Centre directory.",
-    distressCode: "PIN 1234 or 8426",
-    codeAction: "Unlocks the covert Safe Haven with zero visible transitions",
-    inputLocation: "Type 1234 or 8426 into 'Purchase Amount (ZAR)', or triple-tap the top Shield Crest",
+    title: "Find Safe Haven",
+    instruction: "On PowerCalc, enter 8426 as the purchase amount and submit. In the full Kingsmen player, tap the album cover three times within 800 milliseconds.",
+    distressCode: "App Launcher",
+    codeAction: "Type 8426 in the launcher search field.",
+    inputLocation: "The standalone player demo only includes media controls.",
     icon: "vault",
   },
   {
-    badge: "STEP 4 · FIRST-TIME SAFETY SETUP",
+    badge: "Step 4 of 8",
     badgeColor: "text-indigo-400 border-indigo-500/40 bg-indigo-950/60",
-    title: "Survivor Profile, ICE Guardians & Permissions",
-    instruction: "On your first Safe Haven visit, complete your legal particulars (name, SA ID, safe service address) and register your 5 emergency ICE guardians. Enable Geolocation, Camera/Mic, and Storage permissions so high-precision live GPS coordinates and local AES-256-GCM vault persistence operate seamlessly during emergencies.",
-    distressCode: "FIRST-TIME SETUP",
-    codeAction: "Configure emergency particulars, ICE portals (WhatsApp/SMS/Socials) & device permissions",
-    inputLocation: "Safety Plan & Profile tab in Safe Haven",
+    title: "Your safety network",
+    instruction: "Follow the setup prompts. Choose an alias and private safe word, add at least one trusted emergency contact, then review permissions.",
+    distressCode: "ICE contacts",
+    codeAction: "Use a number you have verified with the contact.",
+    inputLocation: "Check that changes were saved before relying on them.",
     icon: "shield",
   },
   {
-    badge: "STEP 5 · SILENT DURESS BROADCAST",
+    badge: "Step 5 of 8",
     badgeColor: "text-rose-400 border-rose-500/40 bg-rose-950/60",
-    title: "Emergency Beacon Under Duress (PIN 9999)",
-    instruction: "If forced to open the app under duress: entering PIN 9999 silently transmits high-precision live GPS coordinates and battery telemetry to all saved ICE contacts across WhatsApp (72h live links), SMS, Email, and Social Media (Instagram, Facebook, TikTok), while immediately popping up an authentic 'Error 30: KRN2 Rollover' meter diagnostic terminal.",
-    distressCode: "PIN 9999",
-    codeAction: "Silently transmits SOS across WhatsApp, SMS, Email, IG, FB, TK + renders STS Error 30 terminal",
-    inputLocation: "Type 9999 into 'Purchase Amount (ZAR)' or meter ending in 9999",
+    title: "Plan ahead",
+    instruction: "Use the planning area to review essentials and locate a care centre. Check its address and opening hours before travel.",
+    distressCode: "Location",
+    codeAction: "A nearby result depends on available coordinates.",
+    inputLocation: "Browse by province if your location is unavailable.",
     icon: "duress",
   },
   {
-    badge: "STEP 6 · GUARDIAN ACKNOWLEDGMENT",
+    badge: "Step 6 of 8",
     badgeColor: "text-cyan-400 border-cyan-500/40 bg-cyan-950/60",
-    title: "Covert Visual Confirmation via Light Mode Flip",
-    instruction: "When your designated guardian opens their live tracking link and taps 'Acknowledge Distress: I Am Responding', a covert cross-device trigger immediately flips your Safe Haven UI from dark mode to light mode and emits a tactile haptic pulse—providing silent proof that help is on the way without making a sound.",
-    distressCode: "BIDIRECTIONAL SIGNAL",
-    codeAction: "Flips Safe Haven theme from Dark to Light mode upon guardian acknowledgment",
-    inputLocation: "Automatic background synchronization (BroadcastChannel / LocalStorage / Cloud)",
+    title: "Keep records private",
+    instruction: "Open Vault and complete the unlock prompt. Review each incident before saving. Use fictional details for practice.",
+    distressCode: "Exports",
+    codeAction: "Files saved outside the vault may remain visible.",
+    inputLocation: "Check the destination and recipient before sharing.",
     icon: "shield",
   },
   {
-    badge: "STEP 7 · 0ms PANIC ESCAPE",
+    badge: "Step 7 of 8",
     badgeColor: "text-amber-400 border-amber-500/40 bg-amber-950/60",
-    title: "Instant 0ms Camouflage Wipe & Memory Scrub",
-    instruction: "If an adversary enters the room: immediately purges decrypted memory from RAM, clears clipboard traces, and returns to the innocent electricity calculator. Multi-sensor evasion triggers on app switching or phone placed face down.",
-    distressCode: "DOUBLE-TAP / ESC",
-    codeAction: "0-millisecond memory scrub with zero recents or task-switcher footprints",
-    inputLocation: "Rapid double-tap anywhere on screen, press Escape key, or browser Back",
+    title: "Understand SOS",
+    instruction: "Location, permissions, coverage and provider availability affect delivery. Avoid live triggers during practice.",
+    distressCode: "Simulation",
+    codeAction: "A simulation cannot confirm live delivery.",
+    inputLocation: "A queued message or screen colour change cannot prove help is coming.",
     icon: "shield",
   },
   {
-    badge: "STEP 8 · ZERO-AIRTIME LIFELINES",
+    badge: "Step 8 of 8",
     badgeColor: "text-teal-400 border-teal-500/40 bg-teal-950/60",
-    title: "South African Emergency Lifelines (*120*7867#)",
-    instruction: "All lifelines function offline and during Stage 6 loadshedding without consuming mobile data or cellular airtime bundles.",
-    distressCode: "*120*7867# & 0800 428 428",
-    codeAction: "Free USSD callback request (*120*7867#) & 24/7 GBV Command Centre toll-free voice call",
-    inputLocation: "Dial direct on any SA mobile network (Vodacom, MTN, Telkom, Cell C)",
+    title: "Get urgent help",
+    instruction: "In immediate danger in South Africa, call emergency services if safe to do so.",
+    distressCode: "112 mobile · 10111 police",
+    codeAction: "GBV Command Centre 0800 428 428",
+    inputLocation: "Calling requires an available network.",
     icon: "phone",
   },
 ];
 
-const DISMISS_STORAGE_KEY = "pcalc_briefing_seen";
-const LEGACY_DISMISS_STORAGE_KEY = "umkhuseli_safety_briefing_seen";
-
 interface Props {
   onComplete: () => void;
-  forceShow?: boolean;
+  onPanicLock: () => void;
 }
 
-export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = false }) => {
+export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, onPanicLock }) => {
   const [index, setIndex] = useState(0);
-  const [isFading, setIsFading] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const [dontShowAgain, setDontShowAgain] = useState(true);
+  const dialogRef = React.useRef<HTMLDialogElement>(null);
+
+  React.useLayoutEffect(() => {
+    const dialog = dialogRef.current!;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
 
   useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        handleDismiss();
-      }
-    };
-    window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
-  }, [dontShowAgain]);
-
-  useEffect(() => {
-    if (isPaused) return;
-
-    const timer = setInterval(() => {
-      setIndex((prev) => {
-        if (prev === SAFETY_BRIEFING_SLIDES.length - 1) {
-          clearInterval(timer);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, 4500);
-
-    return () => clearInterval(timer);
-  }, [isPaused]);
-
-  const handleDismiss = () => {
-    if (dontShowAgain && typeof window !== "undefined") {
-      try {
-        localStorage.setItem(DISMISS_STORAGE_KEY, "true");
-        localStorage.removeItem(LEGACY_DISMISS_STORAGE_KEY);
-      } catch {
-        /* localStorage fallback */
-      }
-    }
-    setIsFading(true);
-    if (onComplete) onComplete();
-  };
+    if (isPaused || index === SAFETY_BRIEFING_SLIDES.length - 1) return;
+    const timer = window.setTimeout(() => setIndex(index + 1), 12000);
+    return () => window.clearTimeout(timer);
+  }, [isPaused, index]);
 
   const handleNext = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -165,7 +134,7 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
     if (index < SAFETY_BRIEFING_SLIDES.length - 1) {
       setIndex(index + 1);
     } else {
-      handleDismiss();
+      onComplete();
     }
   };
 
@@ -180,39 +149,49 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
   const currentSlide = SAFETY_BRIEFING_SLIDES[index];
 
   return (
-    <div
-      role="dialog"
+    <dialog
+      ref={dialogRef}
+      onCancel={onPanicLock}
+      onKeyDown={(event) => {
+        // Tabbing into browser chrome would trigger the window blur panic lock.
+        if (event.key !== "Tab") return;
+        const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>("button:enabled");
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (event.target === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }}
       aria-modal="true"
-      aria-label="Umkhuseli Safety Briefing and Distress Code Guide"
-      className={`fixed inset-0 z-[2000] bg-[#030712]/95 backdrop-blur-xl flex flex-col items-center justify-between p-4 sm:p-6 transition-all duration-500 ease-in-out select-none overflow-y-auto ${
-        isFading ? "opacity-0 scale-95 pointer-events-none" : "opacity-100 scale-100"
-      }`}
+      aria-label="Umkhuseli Safety briefing"
+      className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-[#030712] text-white flex flex-col items-center gap-4 overflow-y-auto overscroll-contain px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6"
     >
       {/* Top Header Bar */}
-      <div className="w-full max-w-xl flex items-center justify-between text-xs text-slate-400 pt-2 pb-4 border-b border-slate-800/80">
+      <div className="w-full max-w-xl flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pb-3 border-b border-slate-800/80">
         <div className="flex items-center gap-2">
           <Shield className="w-4 h-4 text-sky-400" />
           <span className="font-bold text-white tracking-wide uppercase text-[11px]">
-            Umkhuseli: Safety Briefing & Distress Codes
+            Umkhuseli: How to use Umkhuseli
           </span>
         </div>
         <button
           type="button"
-          onClick={handleDismiss}
+          onClick={onPanicLock}
           className="flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-[11px] font-semibold transition-colors"
         >
-          <span>Skip Briefing</span>
+          <span>Panic Hide</span>
           <X className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
       </div>
 
       {/* Center Interactive Anchor & Content */}
-      <div className="w-full max-w-xl my-auto py-6 flex flex-col items-center text-center space-y-5">
+      <div className="w-full max-w-xl flex flex-col items-center text-center space-y-3">
         {/* Visual Anchor: Rotating Hexagon with Glowing Symbol */}
-        <div className="relative w-24 h-24 flex items-center justify-center">
+        <div className="relative flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20">
           <div className="absolute inset-0 bg-sky-500/15 blur-2xl rounded-full animate-pulse" />
           <div className="absolute inset-0 flex items-center justify-center">
-            <Hexagon className="w-20 h-20 text-sky-500/60 animate-[spin_18s_linear_infinite]" />
+            <Hexagon className="h-full w-full text-sky-500/60 animate-[spin_18s_linear_infinite]" />
           </div>
           <div className="relative z-10 w-12 h-12 rounded-full bg-slate-900 border border-sky-400/50 flex items-center justify-center shadow-lg shadow-sky-500/20">
             {currentSlide.icon === "zap" && <Zap className="w-6 h-6 text-amber-400 fill-amber-400/40" />}
@@ -246,7 +225,7 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
               <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
-                Distress Code / Action
+                Key point
               </span>
               <span className="font-mono text-base font-black text-amber-400 tracking-wider">
                 {currentSlide.distressCode}
@@ -254,7 +233,7 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
             </div>
             <div className="text-right sm:text-right">
               <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
-                Trigger Outcome
+                What to expect
               </span>
               <span className="text-xs font-semibold text-sky-300">
                 {currentSlide.codeAction}
@@ -264,7 +243,7 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
 
           <div>
             <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider mb-1">
-              Where to Enter / How to Trigger
+              Remember
             </span>
             <div className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-mono text-emerald-400 flex items-center gap-2">
               <span className="text-slate-500">▶</span>
@@ -274,7 +253,7 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
         </div>
 
         {/* Slide Indicators & Manual Step Controls (WCAG 2.5.8 Compliant Touch Targets >= 32px) */}
-        <div className="flex items-center justify-between w-full pt-1">
+        <div className="flex w-full flex-wrap items-center justify-center gap-1 pt-1 sm:justify-between">
           <button
             type="button"
             onClick={handlePrev}
@@ -287,7 +266,7 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
           </button>
 
           {/* Dots with 32x32px Accessible Touch Targets */}
-          <div className="flex items-center gap-1">
+          <div className="flex min-w-0 flex-wrap items-center justify-center gap-0.5">
             {SAFETY_BRIEFING_SLIDES.map((_, i) => (
               <button
                 type="button"
@@ -314,14 +293,22 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
             type="button"
             onClick={handleNext}
             className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition-colors"
-            title={index === SAFETY_BRIEFING_SLIDES.length - 1 ? "Enter Portal" : "Next instruction"}
-            aria-label={index === SAFETY_BRIEFING_SLIDES.length - 1 ? "Enter Portal" : "Next instruction"}
+            title={index === SAFETY_BRIEFING_SLIDES.length - 1 ? "Close briefing" : "Next instruction"}
+            aria-label={index === SAFETY_BRIEFING_SLIDES.length - 1 ? "Close briefing" : "Next instruction"}
           >
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Progress Bar */}
+        <button type="button" className="py-2 text-sm text-sky-200" onClick={() => {
+          if (index === SAFETY_BRIEFING_SLIDES.length - 1) {
+            setIndex(0);
+            setIsPaused(false);
+          } else setIsPaused(!isPaused);
+        }}>
+          {index === SAFETY_BRIEFING_SLIDES.length - 1 ? "Replay guide" : isPaused ? "Resume slides" : "Pause slides"}
+        </button>
         <div className="relative w-48 h-1 mx-auto overflow-hidden bg-slate-800 rounded-full">
           <div
             className="absolute inset-y-0 left-0 bg-gradient-to-r from-sky-500 via-teal-400 to-amber-400 transition-all duration-500 rounded-full"
@@ -332,31 +319,17 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, forceShow = 
 
       {/* Bottom Action Footer */}
       <div className="w-full max-w-xl flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-800/80 text-xs">
-        <label className="flex items-center gap-2 cursor-pointer text-slate-400 hover:text-slate-200">
-          <input
-            type="checkbox"
-            checked={dontShowAgain}
-            onChange={(e) => setDontShowAgain(e.target.checked)}
-            className="rounded border-slate-700 bg-slate-900 text-sky-500 focus:ring-sky-500"
-          />
-          <span className="text-[11px]">Don't show automatically on next visit</span>
-        </label>
-
         <button
           type="button"
-          onClick={handleDismiss}
+          onClick={onComplete}
           className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-teal-500 hover:from-sky-500 hover:to-teal-400 text-white font-bold text-xs tracking-wide shadow-lg shadow-sky-600/20 transition-all flex items-center justify-center gap-2"
         >
-          <span>Enter Municipal Utility Portal</span>
+          <span>Close briefing</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      {/* Screen reader compliance */}
-      <span className="sr-only">
-        Umkhuseli covert safety portal is loaded. Use PIN 9999 for duress alarm or 1234 for safe haven.
-      </span>
-    </div>
+    </dialog>
   );
 };
 

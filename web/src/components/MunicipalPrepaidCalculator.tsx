@@ -56,13 +56,11 @@ function municipalityForLocation(metro: string, province: string): MunicipalityT
 interface Props {
   onUnlockSafeHaven: (source?: "direct" | "covert") => void;
   onDuressTrigger: () => void;
-  onOpenBriefing?: () => void;
 }
 
 export const MunicipalPrepaidCalculator: React.FC<Props> = ({
   onUnlockSafeHaven,
   onDuressTrigger,
-  onOpenBriefing,
 }) => {
   const [selectedMuni, setSelectedMuni] = useState<MunicipalityTariff>(
     () => MUNICIPAL_TARIFFS.find((tariff) => tariff.id === "eskom") || MUNICIPAL_TARIFFS[0]
@@ -204,7 +202,7 @@ export const MunicipalPrepaidCalculator: React.FC<Props> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#05080f] dark:text-slate-100 flex flex-col transition-colors duration-200">
+    <div className="min-h-dvh bg-slate-50 text-slate-900 dark:bg-[#05080f] dark:text-slate-100 flex flex-col transition-colors duration-200">
       {/* ── TOP STATUS BAR & HERO HEADER ── */}
       <CalculatorHeroHeader
         currentTime={currentTime}
@@ -214,7 +212,6 @@ export const MunicipalPrepaidCalculator: React.FC<Props> = ({
         activeTab={activeTab}
         onToggleTheme={toggleTheme}
         onCrestClick={handleCrestClick}
-        onOpenBriefing={onOpenBriefing}
         onSelectTab={handleSelectTab}
       />
 
@@ -252,7 +249,7 @@ export const MunicipalPrepaidCalculator: React.FC<Props> = ({
       <main
         id="main-calculator"
         tabIndex={-1}
-        className={`flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 grid grid-cols-1 ${isSidebarOpen ? "lg:grid-cols-[1fr_360px]" : "lg:grid-cols-[1fr_56px]"} gap-6`}
+        className={`flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 grid grid-cols-1 ${isSidebarOpen ? "lg:grid-cols-[minmax(0,1fr)_360px]" : "lg:grid-cols-[minmax(0,1fr)_56px]"} gap-6`}
       >
         <div className="space-y-4">
           {activeTab === "electricity" && (
@@ -341,7 +338,6 @@ export const MunicipalPrepaidCalculator: React.FC<Props> = ({
       <CalculatorFooter
         onSelectTab={handleSelectTab}
         onOpenPortalModal={() => setShowPortalModal(true)}
-        onOpenBriefing={onOpenBriefing}
       />
 
       {/* ── MODALS ── */}

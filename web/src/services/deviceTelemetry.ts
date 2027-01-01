@@ -20,7 +20,7 @@ export async function getDeviceTelemetry(): Promise<DeviceTelemetry> {
   if (typeof navigator !== "undefined") {
     const navAny = navigator as any;
     const conn = navAny.connection || navAny.mozConnection || navAny.webkitConnection;
-    if (conn) {
+    if (isOnline && conn) {
       if (conn.effectiveType) {
         connectionType = `${conn.effectiveType.toUpperCase()} · Connected`;
       } else if (conn.type) {

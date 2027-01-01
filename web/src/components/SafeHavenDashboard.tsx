@@ -1,3 +1,4 @@
+import SafetyBriefingLoader from "./SafetyBriefingLoader";
 import React, { useState, useEffect } from "react";
 import {
   ShieldAlert,
@@ -154,6 +155,8 @@ export const SafeHavenDashboard: React.FC<Props> = ({
     const s = sec % 60;
     return `${mins}m ${s < 10 ? "0" : ""}${s}s`;
   };
+
+  const [showBriefing, setShowBriefing] = useState(false);
 
   const handlePanicExit = () => {
     triggerTactileHapticPulse(60);
@@ -431,13 +434,13 @@ export const SafeHavenDashboard: React.FC<Props> = ({
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between max-w-md mx-auto select-none border-x border-slate-800">
+    <div className="min-h-dvh w-full bg-slate-950 text-slate-100 flex flex-col max-w-md mx-auto select-none border-x border-slate-800">
       {/* Real-Time Standardized HTTP Toast Feedback */}
       <HttpToastNotification toasts={toasts} onDismiss={removeToast} />
 
-      {!isProfileLoading && showCompletionGate && incompleteSetupStep && (
+      {!showBriefing && !isProfileLoading && showCompletionGate && incompleteSetupStep && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" role="presentation">
-          <section role="dialog" aria-modal="true" aria-labelledby="completion-gate-title" data-entry-source={entrySource} className="w-full max-w-sm rounded-3xl border-2 border-amber-500/60 bg-slate-950 p-5 text-slate-100 shadow-2xl">
+          <section role="dialog" aria-modal="true" aria-labelledby="completion-gate-title" data-entry-source={entrySource} className="w-full max-w-sm max-h-full overflow-y-auto rounded-3xl border-2 border-amber-500/60 bg-slate-950 p-5 text-slate-100 shadow-2xl">
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-400">
               Step {incompleteSetupStep === "profile" ? 1 : incompleteSetupStep === "ice" ? 2 : 3} of 3 · Required setup
             </p>
@@ -466,6 +469,10 @@ export const SafeHavenDashboard: React.FC<Props> = ({
               className="mt-3 w-full rounded-xl border border-rose-500/60 bg-rose-950/70 px-3 py-2.5 text-xs font-black text-rose-200"
             >
               Use emergency SOS now
+            </button>
+            <button type="button" aria-haspopup="dialog" onClick={() => setShowBriefing(true)}
+              className="mt-2 w-full rounded-xl border border-sky-600 py-3 text-sm text-sky-200">
+              How to use Umkhuseli
             </button>
             <p className="mt-3 text-[10px] text-slate-500">SOS remains immediately available. Secondary Safe Haven areas unlock after all three persisted steps are complete.</p>
           </section>
@@ -501,6 +508,18 @@ export const SafeHavenDashboard: React.FC<Props> = ({
 
       {/* Main Tab Content */}
       <main id="safe-haven-scroll-region" className="p-4 flex-1 overflow-y-auto space-y-4">
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setShowBriefing(true)}
+          className="rounded-lg border border-slate-600 px-4 py-3 text-sm text-sky-200"
+        >
+          How to use Umkhuseli · Safety briefing
+        </button>
+        {showBriefing && (
+          <SafetyBriefingLoader onComplete={() => setShowBriefing(false)} onPanicLock={handlePanicExit} />
+        )}
+
         {/* UAT Live Test Mode Banner */}
         <div
           className={`p-3 rounded-xl border mb-4 text-xs flex items-center justify-between transition-colors ${
