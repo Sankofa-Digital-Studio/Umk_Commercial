@@ -165,10 +165,10 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, onPanicLock 
       }}
       aria-modal="true"
       aria-label="Umkhuseli Safety briefing"
-      className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-[#030712] text-white flex flex-col items-center justify-between p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-[#030712] text-white flex flex-col items-center gap-4 overflow-y-auto overscroll-contain px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6"
     >
       {/* Top Header Bar */}
-      <div className="w-full max-w-xl flex items-center justify-between text-xs text-slate-400 pt-2 pb-4 border-b border-slate-800/80">
+      <div className="w-full max-w-xl flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pb-3 border-b border-slate-800/80">
         <div className="flex items-center gap-2">
           <Shield className="w-4 h-4 text-sky-400" />
           <span className="font-bold text-white tracking-wide uppercase text-[11px]">
@@ -186,12 +186,12 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, onPanicLock 
       </div>
 
       {/* Center Interactive Anchor & Content */}
-      <div className="w-full max-w-xl my-auto py-6 flex flex-col items-center text-center space-y-5">
+      <div className="w-full max-w-xl flex flex-col items-center text-center space-y-3">
         {/* Visual Anchor: Rotating Hexagon with Glowing Symbol */}
-        <div className="relative w-24 h-24 flex items-center justify-center">
+        <div className="relative flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20">
           <div className="absolute inset-0 bg-sky-500/15 blur-2xl rounded-full animate-pulse" />
           <div className="absolute inset-0 flex items-center justify-center">
-            <Hexagon className="w-20 h-20 text-sky-500/60 animate-[spin_18s_linear_infinite]" />
+            <Hexagon className="h-full w-full text-sky-500/60 animate-[spin_18s_linear_infinite]" />
           </div>
           <div className="relative z-10 w-12 h-12 rounded-full bg-slate-900 border border-sky-400/50 flex items-center justify-center shadow-lg shadow-sky-500/20">
             {currentSlide.icon === "zap" && <Zap className="w-6 h-6 text-amber-400 fill-amber-400/40" />}
@@ -253,7 +253,7 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, onPanicLock 
         </div>
 
         {/* Slide Indicators & Manual Step Controls (WCAG 2.5.8 Compliant Touch Targets >= 32px) */}
-        <div className="flex items-center justify-between w-full pt-1">
+        <div className="flex w-full flex-wrap items-center justify-center gap-1 pt-1 sm:justify-between">
           <button
             type="button"
             onClick={handlePrev}
@@ -266,7 +266,7 @@ export const SafetyBriefingLoader: React.FC<Props> = ({ onComplete, onPanicLock 
           </button>
 
           {/* Dots with 32x32px Accessible Touch Targets */}
-          <div className="flex items-center gap-1">
+          <div className="flex min-w-0 flex-wrap items-center justify-center gap-0.5">
             {SAFETY_BRIEFING_SLIDES.map((_, i) => (
               <button
                 type="button"

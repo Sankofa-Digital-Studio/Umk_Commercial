@@ -412,7 +412,7 @@ export const App: React.FC = () => {
     <div
       data-testid="root-panic-container"
       onClick={handleRootClick}
-      className="w-full min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-200"
+      className="w-full min-h-dvh bg-slate-50 dark:bg-slate-950 transition-colors duration-200"
     >
       {mode === "DECOY_CALCULATOR" && (
         <>

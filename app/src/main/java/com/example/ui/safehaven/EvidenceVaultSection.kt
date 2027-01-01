@@ -78,6 +78,8 @@ import com.example.data.local.entity.UserProfileEntity
 @Composable
 fun EvidenceVaultSection(
     incidents: List<IncidentEntity>,
+    unavailableRecords: Int = 0,
+    saveError: String? = null,
     isVaultUnlocked: Boolean,
     onTriggerBiometricAuth: () -> Unit,
     onLockVault: () -> Unit,
@@ -96,7 +98,7 @@ fun EvidenceVaultSection(
         witnesses: String,
         policeObNumber: String
     ) -> Unit,
-    exportedSummary: String?,
+    showVaultExport: Boolean,
     onDismissExportDialog: () -> Unit,
     userProfile: UserProfileEntity? = null,
     onSaveUserProfile: (UserProfileEntity) -> Unit = {}
@@ -140,7 +142,7 @@ fun EvidenceVaultSection(
                         }
 
                         Text(
-                            text = "EVIDENCE VAULT ENCRYPTED",
+                            text = "EVIDENCE VAULT LOCKED",
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontWeight = FontWeight.ExtraBold,
                                 color = TextPrimary,
@@ -149,7 +151,7 @@ fun EvidenceVaultSection(
                         )
 
                         Text(
-                            text = "Sensitive incident logs, witness statements, and legal records are encrypted with AES-256-GCM. Biometric authentication (Fingerprint, Face, or PIN) is required to decrypt.",
+                            text = "Authenticate with your device to open the vault.",
                             style = MaterialTheme.typography.bodySmall.copy(
                                 color = TextSecondary,
                                 textAlign = TextAlign.Center
@@ -220,14 +222,14 @@ fun EvidenceVaultSection(
                             }
                             Column {
                                 Text(
-                                    text = "Vault Unlocked & Decrypted",
+                                    text = "Vault Unlocked",
                                     style = MaterialTheme.typography.titleSmall.copy(
                                         fontWeight = FontWeight.Bold,
                                         color = TextPrimary
                                     )
                                 )
                                 Text(
-                                    text = "AES-256 protected session active",
+                                    text = "Incident records are visible in this session.",
                                     style = MaterialTheme.typography.bodySmall.copy(color = SafetyGreen)
                                 )
                             }
@@ -242,6 +244,17 @@ fun EvidenceVaultSection(
                         }
                     }
                 }
+            }
+        }
+
+        if (!isVaultUnlocked) return@LazyColumn
+
+        if (unavailableRecords > 0) {
+            item {
+                Text(
+                    text = "Some records could not be opened. They are still stored on this device. Export is unavailable.",
+                    color = SafetyAmber
+                )
             }
         }
 
@@ -270,6 +283,7 @@ fun EvidenceVaultSection(
 
                 OutlinedButton(
                     onClick = onExportSummary,
+                    enabled = unavailableRecords == 0,
                     shape = RoundedCornerShape(14.dp),
                     border = CardDefaults.outlinedCardBorder().copy(
                         brush = Brush.linearGradient(listOf(SankofaGold, Color(0x33D6A84F)))
@@ -300,7 +314,7 @@ fun EvidenceVaultSection(
             )
         }
 
-        if (incidents.isEmpty()) {
+        if (incidents.isEmpty() && unavailableRecords == 0) {
             item {
                 Card(
                     shape = RoundedCornerShape(16.dp),
@@ -326,15 +340,16 @@ fun EvidenceVaultSection(
     }
 
     // Modal: Add New Incident
-    if (showAddModal) {
+    if (isVaultUnlocked && showAddModal) {
         AddIncidentDialog(
             onDismiss = onCloseAddModal,
+            saveError = saveError,
             onSave = onSaveIncident
         )
     }
 
     // Modal: Swipeable Form 2 Protection Order Record Viewer & PDF Exporter
-    if (exportedSummary != null) {
+    if (isVaultUnlocked && unavailableRecords == 0 && showVaultExport) {
         Form2RecordViewer(
             incidents = incidents,
             userProfile = userProfile,
@@ -462,6 +477,7 @@ fun IncidentItemCard(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddIncidentDialog(
+    saveError: String? = null,
     onDismiss: () -> Unit,
     onSave: (
         incidentType: String,
@@ -651,26 +667,31 @@ fun AddIncidentDialog(
             }
         },
         confirmButton = {
-            Button(
-                onClick = {
-                    if (description.isNotBlank()) {
-                        onSave(
-                            selectedType,
-                            severitySlider.toInt(),
-                            perpetrator,
-                            location,
-                            description,
-                            injuries,
-                            witnesses,
-                            policeObNumber
-                        )
-                    }
-                },
-                enabled = description.isNotBlank(),
-                colors = ButtonDefaults.buttonColors(containerColor = SankofaGold),
-                modifier = Modifier.testTag("save_incident_button")
-            ) {
-                Text("Save to Vault", color = Color(0xFF141006), fontWeight = FontWeight.Bold)
+            Column(horizontalAlignment = Alignment.End) {
+                if (saveError != null) {
+                    Text(saveError, color = SafetyRed, modifier = Modifier.padding(bottom = 8.dp))
+                }
+                Button(
+                    onClick = {
+                        if (description.isNotBlank()) {
+                            onSave(
+                                selectedType,
+                                severitySlider.toInt(),
+                                perpetrator,
+                                location,
+                                description,
+                                injuries,
+                                witnesses,
+                                policeObNumber
+                            )
+                        }
+                    },
+                    enabled = description.isNotBlank(),
+                    colors = ButtonDefaults.buttonColors(containerColor = SankofaGold),
+                    modifier = Modifier.testTag("save_incident_button")
+                ) {
+                    Text("Save to Vault", color = Color(0xFF141006), fontWeight = FontWeight.Bold)
+                }
             }
         },
         dismissButton = {
